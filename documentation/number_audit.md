@@ -1,6 +1,6 @@
 # Number audit for report/main.tex
 
-Written by scripts/10_number_audit.R on 2026-12-18 11:17 EST. Every number in the body of report/main.tex is listed with the saved output(s) that contain it.
+Written by scripts/10_number_audit.R on 2026-12-18 11:19 EST. Every number in the body of report/main.tex is listed with the saved output(s) that contain it.
 
 **Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so approximate wording in the analyst's sentences is flagged with a note instead. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
 
@@ -267,7 +267,7 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 206 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
 | 207 | 6,668.00 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
 | 207 | 97.00 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; +1 more |  |
-| 207 | 112.07 | FLAGGED (derived) |  | Robust SE is 112.0654 (recomputed); model_1 coefficients CSV stores it to 6 significant figures (112.065). Note: model_expectations_vs_estimates.csv shows 112.06 because 08_models.R rounds twice. |
+| 207 | 112.07 | FLAGGED (derived) | model_expectations_vs_estimates.csv | Robust SE is 112.0654 (recomputed); model_1 coefficients CSV stores it to 6 significant figures (112.065). Note: model_expectations_vs_estimates.csv shows 112.06 because 08_models.R rounds twice. |
 | 208 | 1,769.48 | match | model_1_total_system_cost_coefficients.csv |  |
 | 208 | 497.41 | match | model_1_total_system_cost_coefficients.csv |  |
 | 208 | 714.03 | match | model_1_total_system_cost_coefficients.csv |  |
@@ -348,7 +348,7 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 267 | 5,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_03_system_size_spread.csv; +5 more |  |
 | 268 | 6,668 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
 | 268 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 269 | 21.5 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv |  |
+| 269 | 21.5 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv |  |
 | 270 | 11,953 | match | model_fit_stats.csv |  |
 | 270 | 17 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +9 more | Derived: 5,759 / 33,923 = 16.98% of third-party rows predicted third-party (model_2_classification_0_5.csv); rounds to 17%. |
 | 271 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |

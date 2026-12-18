@@ -38,6 +38,7 @@ fit_model <- function(dat, outcome, label, file_stub) {
   coefs <- rbind(coefs[match(top, coefs$term), ], coefs[!coefs$term %in% top, ])
   zn <- table(dat$zip)
   coefs$rows_in_zip <- ifelse(grepl("^ZIP ", coefs$term), as.integer(zn[sub("^ZIP ", "", coefs$term)]), NA)
+  coefs_raw <- coefs   # unrounded, used for the expectations table so values are rounded only once
   coefs <- coefs %>% mutate(across(c(estimate, se, se_robust_hc1, t), ~ signif(.x, 6)), p = signif(p, 4))
   write_csv(coefs, file.path(out_dir, paste0(file_stub, "_coefficients.csv")), na = "")
   fit <- data.frame(model = label, outcome = outcome, rows_n = n, coefficients = k,
@@ -49,7 +50,7 @@ fit_model <- function(dat, outcome, label, file_stub) {
   cat("ZIPs grouped as Other:", if (length(zg$small)) paste(zg$small, collapse = ", ") else "none", "\n")
   print(head(coefs, 3), row.names = FALSE)
   cat("Saved:", file.path(out_dir, paste0(file_stub, "_coefficients.csv")), "\n")
-  list(m = m, fit = fit, coefs = coefs, dat = dat)
+  list(m = m, fit = fit, coefs = coefs, coefs_raw = coefs_raw, dat = dat)
 }
 
 # ---- Model 1 -----------------------------------------------------------------------
@@ -84,7 +85,7 @@ cat("\n=== Model 2: fitted values outside 0-1 ===\n"); print(rng, row.names = FA
 cat(sprintf("Fitted range: %.4f to %.4f\n", min(p2), max(p2)))
 
 # ---- Expectations next to estimates (no interpretation) -------------------------------
-g <- function(r, t) r$coefs[r$coefs$term == t, ]
+g <- function(r, t) r$coefs_raw[r$coefs_raw$term == t, ]
 fmt <- function(x, digits = 2) formatC(x, format = "f", digits = digits, big.mark = ",")
 e1s <- g(m1, "system_size_ac_kw"); e1a <- g(m1, "after_cutoff"); e2s <- g(m2, "system_size_ac_kw"); e2a <- g(m2, "after_cutoff")
 cmp <- data.frame(

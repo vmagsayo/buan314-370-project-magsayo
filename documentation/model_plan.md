@@ -27,7 +27,7 @@ Numbers only. SE = conventional OLS standard error; robust = heteroskedasticity-
 | 1 | roughly $4,000–$5,000 per additional kW | Model 1, system size: $4,280.01 per kW AC (SE 12.90; robust 45.28); n = 90,477 |
 | 2 | total cost higher after the cutoff, size held constant | Model 1, after_cutoff: $6,668.00 (SE 97.00; robust 112.07); n = 90,477 |
 | 3 | larger systems less likely to be third-party owned | Model 2, system size: −1.162 percentage points per kW AC (SE 0.038; robust 0.036); n = 127,548 |
-| 4 | third-party probability up around 20–25 percentage points after the cutoff, size held constant | Model 2, after_cutoff: 21.45 percentage points (SE 0.259; robust 0.284); n = 127,548 |
+| 4 | third-party probability up around 20–25 percentage points after the cutoff, size held constant | Model 2, after_cutoff: 21.46 percentage points (SE 0.259; robust 0.284); n = 127,548 |
 | 5 | after-cutoff indicator only, no monthly trend | Specification used in both models |
 | 6 | ZIP dummies in both models | Model 1: 102 ZIP groups (reference 91901; 14 ZIPs with 164 rows in Other). Model 2: 105 ZIP groups (reference 91901; 11 ZIPs with 153 rows in Other) |
 
