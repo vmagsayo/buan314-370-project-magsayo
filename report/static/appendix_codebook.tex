@@ -1,0 +1,27 @@
+% Written by scripts/11_report_appendix.R from the project documentation; do not edit by hand.
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.11\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.15\textwidth}p{0.17\textwidth}p{0.07\textwidth}p{0.18\textwidth}@{}}
+\caption{Codebook for the processed file (127,548 rows, 11 columns), from \texttt{documentation/codebook.md}. Definitions quoted from the Data Key, with sheet rows, are in that file's Notes column.}\label{tab:codebook}\\
+\toprule
+Name & Label & Type & Units & Allowed values or range & Missing & Transformation \\
+\midrule
+\endfirsthead
+\toprule
+Name & Label & Type & Units & Allowed values or range & Missing & Transformation \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{application\_id} & Application ID & text & none & Text: unique; pattern SDGE-INT- followed by digits (observed 127,548 distinct) & 0.0\% (0) & Renamed (step 12). \\
+\texttt{total\_system\_cost} & Total system cost reported by the applicant (customer-owned systems) & numeric & US dollars (author's determination: the Data Key does not state units; the middle half of customer-owned systems runs \$3.77 to \$5.82 per watt AC, median \$4.61, n = 90,477) & Range: more than 100, up to 1,000,000 (observed 797 to 642,870) & 29.1\% (37,071) & Values at or below \$100 (74) and above \$1,000,000 (53) set to missing (steps 3--4); renamed (step 12); set to missing on customer-owned rows with cost per watt AC below \$1 (1,862) or above \$15 (959) (step 19). \\
+\texttt{third\_party\_owned} & Whether the system is owned by a third party (Yes/No) & text & none & Values: Yes, No (observed Yes 33,923; No 93,625) & 0.0\% (0) & Rows with a blank value (942, all nonNEMPV) dropped (step 6); renamed (step 12). \\
+\texttt{system\_size\_ac\_kw} & System size in kilowatts AC & numeric & kW AC & Range: more than 0, up to 50 (observed 0.29 to 50) & 0.0\% (0) & Rows above 50 kW dropped (step 5); renamed (step 12). \\
+\texttt{app\_received\_date} & Date the application was received & date & YYYY-MM-DD & Range: from 2021-09-01 to 2026-07-31 (observed 2021-09-01 to 2026-07-31) & 0.0\% (0) & Rows outside 2021-09-01 to 2026-07-31 dropped (step 2); renamed (step 12). \\
+\texttt{service\_zip} & ZIP code of the installation site & category (factor) & none & Values: the 115 ZIP codes listed below the table (observed 115 distinct) & 0.0\% (0) & Stored as a category, not a number (step 11); renamed (step 12). \\
+\texttt{after\_cutoff} & Received after April 14, 2023 (1 = yes, 0 = no) & integer & none & Values: 0, 1 (observed 0 = 91,056; 1 = 36,492) & 0.0\% (0) & 1 if app\_received\_date > 2023-04-14, else 0 (step 14). \\
+\texttt{tpo} & Third-party owned (1 = yes, 0 = no) & integer & none & Values: 0, 1 (observed 1 = 33,923; 0 = 93,625) & 0.0\% (0) & 1 if Yes, 0 if No (step 15). \\
+\texttt{cost\_per\_watt\_ac} & Total system cost per watt AC (customer-owned systems) & numeric & US dollars per watt AC (same basis) & Range: at least 1, up to 15 (observed 1.002 to 15.00) & 29.1\% (37,071) & total\_system\_cost $\div$ (system\_size\_ac\_kw $\times$ 1,000) (step 16); set to missing outside \$1--\$15 on customer-owned rows (step 19). \\
+\texttt{received\_year} & Year the application was received & integer & year & Range: at least 2021, up to 2026 (observed 2021 to 2026) & 0.0\% (0) & Year of app\_received\_date (step 17). \\
+\texttt{received\_month} & Month the application was received & integer & month number (1 = January) & Range: at least 1, up to 12 (observed 1 to 12) & 0.0\% (0) & Month of app\_received\_date (step 17). \\
+\end{longtable}
+}

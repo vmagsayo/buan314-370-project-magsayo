@@ -1,0 +1,17 @@
+Report shows,Computed,Formula,Source,Rows (n)
+28%,27.73,"(after median - before median) / before median x 100, cost per watt AC",table_06_cost_per_watt_ac_by_period.csv,NA
+"$17,000",17213,25th percentile of customer-owned total system cost,table_01_total_system_cost_spread.csv,90477
+$6.00,5.99,"median cost per watt AC, August 2023 (fourth full month after the cutoff)",table_08_cost_per_watt_ac_by_month.csv,326
+"around 3,000 per month",2941,"mean monthly applications, Sep 2021 to Dec 2022 (16 months; range 2,046 to 3,665)",table_09_third_party_share_by_month.csv,47053
+"90,190",90190,before rows + after rows in the 12 size bands with 30+ rows in both periods,check_6a_cost_per_watt_by_size_band_period.csv,90190
+"125,522",125522,before rows + after rows in the 89 ZIP codes without a fewer-than-30 flag,table_12_by_zip_and_period.csv,125522
+112.07,112.0654,"Model 1 after_cutoff robust (HC1) standard error, unrounded",scripts/08_models.R (model fit),90477
+"95,683",95683,correctly classified rows at 0.5: customer-owned predicted 0 + third-party predicted 1,model_2_classification_0_5.csv,127548
+75.02%,75.02,correctly classified rows / all rows x 100,model_2_classification_0_5.csv,127548
+17%,16.98,third-party rows predicted third-party / all third-party rows x 100,model_2_classification_0_5.csv,33923
+"roughly $23,500",23454,"mean half-width of the three scenario 95% prediction intervals (23,448, 23,454, 23,459)",model_scenarios.csv,90477
+about 3.5x,3.51,Model 1 size coefficient: robust SE / usual SE,model_1_total_system_cost_coefficients.csv,90477
+-0.4398,-0.4398,minimum Model 2 fitted value,scripts/08_models.R (model fit),127548
+73.40%,73.4,customer-owned rows / all rows x 100 (accuracy of always predicting customer-owned),model_2_classification_0_5.csv,127548
+"82,002 of 90,477 rows shown",82002,rows in the Figure 7 bins with at least 30 rows,model_fig07_bins.csv,90477
+"127,363 of 127,548 rows shown",127363,rows in the Figure 9 bins with at least 30 rows,model_fig09_bins.csv,127548

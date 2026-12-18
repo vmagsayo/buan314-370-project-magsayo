@@ -1,386 +1,417 @@
-# Number audit for report/main.tex
+# Number audit for report/static/main.tex
 
-Written by scripts/10_number_audit.R on 2026-12-18 11:40 EST. Every number in the body of report/main.tex is listed with the saved output(s) that contain it.
+Written by scripts/10_number_audit.R on 2026-12-18 13:26 EST. Every number in the body of report/static/main.tex is listed with the saved output(s) that contain it.
 
-**Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so approximate wording in the analyst's sentences is flagged with a note instead. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
+**Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so numbers computed from saved outputs (ratios, sums, and values the analyst's sentences round) are marked "derived (sourced)" and cite output/tables/report_derived_numbers.csv, which records the exact value, formula and source. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
 
 ## Summary
 
 | Status | Count |
 |---|---|
-| FLAGGED (derived) | 18 |
-| match | 325 |
-| **Total checked** | **343** |
+| derived (sourced) | 20 |
+| match | 371 |
+| **Total checked** | **391** |
 
-Flagged: 18. Each flagged number is listed below with an explanation where it is derived from saved outputs.
+Flagged: 0. Each flagged number is listed below with an explanation where it is derived from saved outputs.
 
 ## Flagged numbers
 
 | Line | Number | Note |
 |---|---|---|
-| 35 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 104 | 17,000 | Sentence in main.tex (Exploratory findings, item 1): 'The median system cost was $25,333, with the middle half ranging from $17,000 to $36,000, which matched my expectations.' Source document: documentation/eda_plan.md, What I found, sub-question 1 (analyst's wording). Derived from: output/tables/table_01_total_system_cost_spread.csv, 25th percentile of customer-owned total system cost = $17,213 (n = 90,477); the sentence rounds it to $17,000. |
-| 109 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 111 | 6.00 | Sentence in main.tex (Exploratory findings, item 8): 'I expected a gradual increase in cost per watt, but it rose from around $4.40 to $6.00 within four months of the cutoff, although early application counts were low.' Source document: documentation/eda_plan.md, What I found, sub-question 8 (analyst's wording). Derived from: output/tables/table_08_cost_per_watt_ac_by_month.csv, monthly median cost per watt AC for customer-owned systems = $5.99 in August 2023 (n = 326), the fourth full month after the cutoff; $4.40 is the before-period median (table_06_cost_per_watt_ac_by_period.csv, n = 70,767). The sentence rounds 5.99 to $6.00. |
-| 112 | 3,000 | Analyst's 'around 3,000 per month': monthly applications before 2023 ranged 2,046 to 3,665 (table_09). |
-| 132 | 90,190 | Derived: sum of before and after rows in the 12 bands with 30+ rows in both periods (check_6a_cost_per_watt_by_size_band_period.csv); also printed by 06_checks.R. |
-| 142 | 125,522 | Derived: sum of before and after rows for the 89 unflagged ZIPs (table_12_by_zip_and_period.csv). |
-| 209 | 112.07 | Robust SE is 112.0654 (recomputed); model_1 coefficients CSV stores it to 6 significant figures (112.065). Note: model_expectations_vs_estimates.csv shows 112.06 because 08_models.R rounds twice. |
-| 233 | 95,683 | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 233 | 75.02 | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 272 | 17 | Derived: 5,759 / 33,923 = 16.98% of third-party rows predicted third-party (model_2_classification_0_5.csv); rounds to 17%. |
-| 274 | 23,500 | Derived: Model 1 95% prediction-interval half-widths are 23,448, 23,454 and 23,459 (model_scenarios.csv); the analyst's sentence says roughly $23,500. |
-| 280 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 296 | 3.5 | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
-| 297 | -0.4398 | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
-| 298 | 75.02 | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 298 | 95,683 | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 298 | 73.40 | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
+| | none | |
 
 ## All numbers
 
 | Line | Number | Status | Found in | Note |
 |---|---|---|---|---|
-| 33 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 33 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 33 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 35 | 28 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 35 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 35 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 35 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; model_2_tpo_lpm_coefficients.csv; table_07_third_party_share_by_period.csv |  |
-| 35 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 42 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 42 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 42 | 2021 | match | check_7a_third_party_share_by_installer.csv; table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; +4 more |  |
-| 42 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 42 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; table_03_system_size_spread.csv; table_09_third_party_share_by_month.csv; +5 more |  |
-| 44 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +25 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 44 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 44 | 2021 | match | check_7a_third_party_share_by_installer.csv; table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; +4 more |  |
-| 44 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 44 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; table_03_system_size_spread.csv; table_09_third_party_share_by_month.csv; +5 more |  |
-| 46 | 2021 | match | check_7a_third_party_share_by_installer.csv; table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; +4 more |  |
-| 46 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 46 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; table_03_system_size_spread.csv; table_09_third_party_share_by_month.csv; +5 more |  |
-| 51 | 31 | match | check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; table_09_third_party_share_by_month.csv; +2 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 51 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 51 | 414,578 | match | wrangling_log.md; cleaning_plan.md; data_provenance.md |  |
-| 51 | 122 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv; +3 more |  |
-| 53 | 2016 | match | data_provenance.md |  |
-| 58 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 58 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 58 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 58 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 58 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 58 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +10 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 58 | 90,477 | match | model_fit_stats.csv; model_scenarios.csv; table_01_total_system_cost_spread.csv; +6 more |  |
-| 58 | 17 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +9 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 68 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 68 | 414,578 | match | wrangling_log.md; cleaning_plan.md; data_provenance.md |  |
-| 69 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 69 | 2021 | match | check_7a_third_party_share_by_installer.csv; table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; +4 more |  |
+| 31 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 32 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 34 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 35 | 314 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig08_bins.csv |  |
+| 35 | 370 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +1 more |  |
+| 36 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 37 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 51 | 250 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
+| 58 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 58 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 58 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 60 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 60 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 60 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
+| 60 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
+| 60 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
+| 69 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 69 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 69 | 2021 | match | check_7a_third_party_share_by_installer.csv; report_derived_numbers.csv; table_08_cost_per_watt_ac_by_month.csv; +5 more |  |
 | 69 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 69 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
-| 70 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 70 | 100 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +25 more |  |
-| 70 | 74 | match | table_12_by_zip_and_period.csv; wrangling_log.md; codebook.md; +2 more |  |
-| 70 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
-| 71 | 4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 71 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 71 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 71 | 53 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; table_09_third_party_share_by_month.csv; +4 more |  |
-| 71 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
-| 72 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 72 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; table_03_system_size_spread.csv; table_09_third_party_share_by_month.csv; +5 more |  |
-| 72 | 128,490 | match | wrangling_log.md |  |
-| 73 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 73 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 74 | 18 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 74 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 75 | 19 | match | model_2_tpo_lpm_coefficients.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 75 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 75 | 15 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 75 | 1,862 | match | wrangling_log.md; codebook.md; cleaning_plan.md |  |
-| 75 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 75 | 959 | match | model_1_total_system_cost_coefficients.csv; wrangling_log.md; codebook.md; +1 more |  |
-| 75 | 15 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 75 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 83 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 83 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 87 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 87 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 87 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 91 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 91 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 91 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 91 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 95 | 24,000 | match | table_05_total_system_cost_by_period.csv |  |
-| 95 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 95 | 30,000 | match | model_1_total_system_cost_coefficients.csv; table_05_total_system_cost_by_period.csv |  |
-| 95 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 96 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 96 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 96 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 96 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 97 | 19.89 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv |  |
-| 97 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 97 | 43.32 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv |  |
-| 97 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 104 | 25,333 | match | table_01_total_system_cost_spread.csv |  |
-| 104 | 17,000 | FLAGGED (derived) | table_05_total_system_cost_by_period.csv | Sentence in main.tex (Exploratory findings, item 1): 'The median system cost was $25,333, with the middle half ranging from $17,000 to $36,000, which matched my expectations.' Source document: documentation/eda_plan.md, What I found, sub-question 1 (analyst's wording). Derived from: output/tables/table_01_total_system_cost_spread.csv, 25th percentile of customer-owned total system cost = $17,213 (n = 90,477); the sentence rounds it to $17,000. |
-| 104 | 36,000 | match | check_7a_third_party_share_by_installer.csv; table_01_total_system_cost_spread.csv |  |
-| 105 | 4.61 | match | table_02_cost_per_watt_ac_spread.csv; table_08_cost_per_watt_ac_by_month.csv; table_12_by_zip_and_period.csv; +1 more |  |
-| 105 | 3.77 | match | model_1_total_system_cost_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; codebook.md |  |
-| 105 | 5.82 | match | model_2_tpo_lpm_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; table_12_by_zip_and_period.csv; +1 more |  |
-| 106 | 5.04 | match | table_03_system_size_spread.csv |  |
-| 106 | 3.6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
-| 106 | 7.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; table_03_system_size_spread.csv; +8 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 107 | 26.6 | match | table_04_third_party_share.csv; table_12_by_zip_and_period.csv |  |
-| 108 | 24,000 | match | table_05_total_system_cost_by_period.csv |  |
-| 108 | 30,000 | match | model_1_total_system_cost_coefficients.csv; table_05_total_system_cost_by_period.csv |  |
-| 108 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 108 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 109 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 109 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 109 | 28 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 110 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; model_2_tpo_lpm_coefficients.csv; table_07_third_party_share_by_period.csv |  |
-| 110 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 110 | 23.4 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +2 more |  |
-| 111 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 111 | 6.00 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_08_cost_per_watt_ac_by_month.csv; +8 more | Sentence in main.tex (Exploratory findings, item 8): 'I expected a gradual increase in cost per watt, but it rose from around $4.40 to $6.00 within four months of the cutoff, although early application counts were low.' Source document: documentation/eda_plan.md, What I found, sub-question 8 (analyst's wording). Derived from: output/tables/table_08_cost_per_watt_ac_by_month.csv, monthly median cost per watt AC for customer-owned systems = $5.99 in August 2023 (n = 326), the fourth full month after the cutoff; $4.40 is the before-period median (table_06_cost_per_watt_ac_by_period.csv, n = 70,767). The sentence rounds 5.99 to $6.00. |
-| 112 | 3,000 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; table_11_total_system_cost_by_size_band_period.csv; data_provenance.md; +1 more | Analyst's 'around 3,000 per month': monthly applications before 2023 ranged 2,046 to 3,665 (table_09). |
-| 112 | 18,028 | match | table_09_third_party_share_by_month.csv |  |
-| 112 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 112 | 140 | match | table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv |  |
-| 112 | 59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
-| 112 | 2024 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; cleaning_plan.md |  |
-| 112 | 25 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv; +6 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 112 | 2025 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; cleaning_plan.md |  |
-| 112 | 45 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_09_third_party_share_by_month.csv; +3 more |  |
-| 112 | 48 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
-| 112 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
-| 113 | 4.4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
-| 113 | 5.4 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
-| 113 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 114 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 114 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 114 | 4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 114 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 114 | 21,888 | match | table_11_total_system_cost_by_size_band_period.csv |  |
-| 114 | 30,325 | match | table_11_total_system_cost_by_size_band_period.csv |  |
-| 115 | 89 | match | table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv |  |
-| 115 | 3.6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
-| 115 | 92128 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
-| 115 | 37 | match | model_1_total_system_cost_coefficients.csv; table_12_by_zip_and_period.csv; codebook.md |  |
-| 115 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 115 | 92067 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
-| 122 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 127 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 132 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 132 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 132 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 132 | 90,190 | FLAGGED (derived) |  | Derived: sum of before and after rows in the 12 bands with 30+ rows in both periods (check_6a_cost_per_watt_by_size_band_period.csv); also printed by 06_checks.R. |
-| 137 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 142 | 89 | match | table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv |  |
-| 142 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 142 | 125,522 | FLAGGED (derived) |  | Derived: sum of before and after rows for the 89 unflagged ZIPs (table_12_by_zip_and_period.csv). |
-| 147 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 147 | 90,477 | match | model_fit_stats.csv; model_scenarios.csv; table_01_total_system_cost_spread.csv; +6 more |  |
-| 152 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 0.59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
-| 152 | 1.70 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 152 | 23.43 | match | check_7a_within_between_decomposition.csv; table_07_third_party_share_by_period.csv |  |
-| 152 | 10 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 152 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 152 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 156 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 156 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 156 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 156 | 942 | match | check_7c_third_party_share_before_without_rush.csv; codebook.md; cleaning_plan.md |  |
-| 162 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 162 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 162 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 162 | 19.89 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv |  |
-| 163 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 163 | 45,641 | match | check_6c_cost_per_watt_before_without_rush.csv |  |
-| 163 | 4.42 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_08_cost_per_watt_ac_by_month.csv; +1 more |  |
-| 163 | 59,423 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 163 | 21.63 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 164 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 164 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 164 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
-| 164 | 25,126 | match | check_6c_cost_per_watt_before_without_rush.csv |  |
-| 164 | 4.37 | match | check_6c_cost_per_watt_before_without_rush.csv; table_08_cost_per_watt_ac_by_month.csv; table_12_by_zip_and_period.csv |  |
-| 164 | 31,633 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 164 | 16.63 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 165 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; table_05_total_system_cost_by_period.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 165 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 165 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 165 | 43.32 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv |  |
-| 166 | 942 | match | check_7c_third_party_share_before_without_rush.csv; codebook.md; cleaning_plan.md |  |
-| 166 | 37,434 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 166 | 42.23 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 173 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +10 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 173 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 173 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
-| 179 | 12.22 | match | check_7a_within_between_decomposition.csv |  |
-| 179 | 52.17 | match | check_7a_within_between_decomposition.csv |  |
-| 180 | 10.36 | match | check_7a_within_between_decomposition.csv |  |
-| 180 | 44.20 | match | check_7a_within_between_decomposition.csv |  |
-| 181 | 0.85 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
-| 181 | 3.64 | match | check_7a_within_between_decomposition.csv; table_12_by_zip_and_period.csv |  |
-| 182 | 23.43 | match | check_7a_within_between_decomposition.csv; table_07_third_party_share_by_period.csv |  |
-| 182 | 100.00 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +25 more |  |
-| 189 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +12 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 189 | 0.59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
-| 189 | 1.70 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 190 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 190 | 4.42 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_08_cost_per_watt_ac_by_month.csv; +1 more |  |
-| 191 | 21.6 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 191 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 191 | 42.2 | match | check_7c_third_party_share_before_without_rush.csv |  |
-| 192 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
-| 192 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; table_09_third_party_share_by_month.csv; +3 more |  |
-| 198 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 90,477 | match | model_fit_stats.csv; model_scenarios.csv; table_01_total_system_cost_spread.csv; +6 more |  |
-| 198 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 198 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +16 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 164 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; model_fit_stats.csv; +1 more |  |
-| 198 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +10 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 153 | match | model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv; model_fit_stats.csv; +1 more |  |
-| 198 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 198 | 91901 | match | model_expectations_vs_estimates.csv; model_fit_stats.csv; table_12_by_zip_and_period.csv; +1 more |  |
-| 202 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 202 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 202 | 0.01 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; cleaning_plan.md |  |
-| 202 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 208 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 208 | 4,280.01 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 208 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
-| 208 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 209 | 6,668.00 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 209 | 97.00 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; +1 more |  |
-| 209 | 112.07 | FLAGGED (derived) | model_expectations_vs_estimates.csv | Robust SE is 112.0654 (recomputed); model_1 coefficients CSV stores it to 6 significant figures (112.065). Note: model_expectations_vs_estimates.csv shows 112.06 because 08_models.R rounds twice. |
-| 210 | 1,769.48 | match | model_1_total_system_cost_coefficients.csv |  |
-| 210 | 497.41 | match | model_1_total_system_cost_coefficients.csv |  |
-| 210 | 714.03 | match | model_1_total_system_cost_coefficients.csv |  |
-| 212 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 212 | -0.01162 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 212 | 0.00038 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 212 | 0.00036 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 213 | 0.21455 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 213 | 0.00259 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 213 | 0.00284 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 214 | 0.23059 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 214 | 0.01504 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 214 | 0.01403 | match | model_2_tpo_lpm_coefficients.csv |  |
-| 227 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 227 | 90,477 | match | model_fit_stats.csv; model_scenarios.csv; table_01_total_system_cost_spread.csv; +6 more |  |
-| 227 | 104 | match | model_fit_stats.csv |  |
-| 227 | 0.5914 | match | model_fit_stats.csv |  |
-| 227 | 0.5909 | match | model_fit_stats.csv |  |
-| 227 | 11,952.9 | match | model_fit_stats.csv |  |
-| 228 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 228 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 228 | 107 | match | model_1_total_system_cost_coefficients.csv; model_fit_stats.csv; table_12_by_zip_and_period.csv |  |
-| 228 | 0.1227 | match | model_fit_stats.csv |  |
-| 228 | 0.1220 | match | model_fit_stats.csv |  |
-| 228 | 0.4139 | match | model_fit_stats.csv |  |
-| 233 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 233 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
-| 233 | 95,683 | FLAGGED (derived) |  | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 233 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 233 | 75.02 | FLAGGED (derived) |  | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 233 | 5,759 | match | model_2_classification_0_5.csv |  |
-| 233 | 33,923 | match | model_2_classification_0_5.csv; table_04_third_party_share.csv; codebook.md |  |
-| 233 | 1,455 | match | model_2_fitted_range.csv |  |
-| 233 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
-| 233 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +25 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 233 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 237 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 237 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
-| 237 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 243 | 89,924 | match | model_2_classification_0_5.csv |  |
-| 243 | 3,701 | match | model_2_classification_0_5.csv |  |
-| 243 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
-| 244 | 28,164 | match | model_2_classification_0_5.csv |  |
-| 244 | 5,759 | match | model_2_classification_0_5.csv |  |
-| 244 | 33,923 | match | model_2_classification_0_5.csv; table_04_third_party_share.csv; codebook.md |  |
-| 245 | 118,088 | match | model_2_classification_0_5.csv |  |
-| 245 | 9,460 | match | model_2_classification_0_5.csv |  |
-| 245 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 254 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 254 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 258 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 260 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 260 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 260 | 92128 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
-| 260 | 30,976 | match | model_scenarios.csv |  |
-| 260 | 7,529 | match | model_scenarios.csv |  |
-| 260 | 54,424 | match | model_scenarios.csv |  |
-| 260 | 6.20 | match | model_scenarios.csv; table_08_cost_per_watt_ac_by_month.csv |  |
-| 260 | 0.3903 | match | model_scenarios.csv |  |
-| 261 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 261 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 261 | 92104 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
-| 261 | 14,847 | match | model_scenarios.csv |  |
-| 261 | -8,608 | match | model_scenarios.csv |  |
-| 261 | 38,301 | match | model_scenarios.csv |  |
-| 261 | 4.95 | match | model_scenarios.csv |  |
-| 261 | 0.1149 | match | model_scenarios.csv |  |
-| 262 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 262 | 10 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 262 | 92067 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
-| 262 | 59,434 | match | model_scenarios.csv |  |
-| 262 | 35,975 | match | model_scenarios.csv |  |
-| 262 | 82,893 | match | model_scenarios.csv |  |
-| 262 | 5.94 | match | model_scenarios.csv |  |
-| 262 | 0.2334 | match | model_scenarios.csv |  |
-| 269 | 4,280 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 269 | 4,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_11_total_system_cost_by_size_band_period.csv; +3 more |  |
-| 269 | 5,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_03_system_size_spread.csv; +5 more |  |
-| 270 | 6,668 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 270 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 271 | 21.5 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 272 | 11,953 | match | model_fit_stats.csv |  |
-| 272 | 17 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +9 more | Derived: 5,759 / 33,923 = 16.98% of third-party rows predicted third-party (model_2_classification_0_5.csv); rounds to 17%. |
-| 273 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 273 | 39 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_scenarios.csv; table_09_third_party_share_by_month.csv; +2 more |  |
-| 273 | 23 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 273 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 273 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +27 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 273 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 274 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 274 | 23,500 | FLAGGED (derived) | table_12_by_zip_and_period.csv | Derived: Model 1 95% prediction-interval half-widths are 23,448, 23,454 and 23,459 (model_scenarios.csv); the analyst's sentence says roughly $23,500. |
-| 280 | 28 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 280 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 280 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 280 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; model_2_tpo_lpm_coefficients.csv; table_07_third_party_share_by_period.csv |  |
-| 280 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
-| 282 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
-| 282 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; table_09_third_party_share_by_month.csv; +3 more |  |
-| 291 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 295 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 295 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 295 | -8,608 | match | model_scenarios.csv |  |
-| 296 | 3.5 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +1 more | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
-| 296 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 296 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
-| 297 | 1,455 | match | model_2_fitted_range.csv |  |
-| 297 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +25 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 297 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
-| 297 | -0.4398 | FLAGGED (derived) |  | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
-| 298 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
-| 298 | 75.02 | FLAGGED (derived) |  | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 298 | 95,683 | FLAGGED (derived) |  | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 298 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 298 | 73.40 | FLAGGED (derived) | table_04_third_party_share.csv | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
-| 298 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
-| 298 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
+| 69 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +8 more |  |
+| 71 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 71 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 71 | 2021 | match | check_7a_third_party_share_by_installer.csv; report_derived_numbers.csv; table_08_cost_per_watt_ac_by_month.csv; +5 more |  |
+| 71 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 71 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +8 more |  |
+| 73 | 2021 | match | check_7a_third_party_share_by_installer.csv; report_derived_numbers.csv; table_08_cost_per_watt_ac_by_month.csv; +5 more |  |
+| 73 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 73 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +8 more |  |
+| 78 | 31 | match | check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; model_fig07_bins.csv; +5 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 78 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 78 | 414,578 | match | wrangling_log.md; cleaning_plan.md; data_provenance.md |  |
+| 78 | 122 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; model_fig07_bins.csv; +6 more |  |
+| 84 | 2016 | match | data_provenance.md |  |
+| 89 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 89 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 89 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 89 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 89 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 89 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 89 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 89 | 17 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 99 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 99 | 414,578 | match | wrangling_log.md; cleaning_plan.md; data_provenance.md |  |
+| 100 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 100 | 2021 | match | check_7a_third_party_share_by_installer.csv; report_derived_numbers.csv; table_08_cost_per_watt_ac_by_month.csv; +5 more |  |
+| 100 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 100 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
+| 101 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 101 | 100 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +30 more |  |
+| 101 | 74 | match | model_fig07_bins.csv; model_fig08_bins.csv; table_12_by_zip_and_period.csv; +4 more |  |
+| 101 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
+| 102 | 4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +22 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 102 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 102 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 102 | 53 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; +7 more |  |
+| 102 | 128,669 | match | wrangling_log.md; cleaning_plan.md |  |
+| 103 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_effect.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 103 | 50 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +8 more |  |
+| 103 | 128,490 | match | wrangling_log.md |  |
+| 104 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +20 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 104 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 105 | 18 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 105 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 106 | 19 | match | check_m_missing_values_effect.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +8 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 106 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 106 | 15 | match | check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +9 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 106 | 1,862 | match | check_m_missing_values_where.csv; wrangling_log.md; codebook.md; +1 more |  |
+| 106 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 106 | 959 | match | check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; wrangling_log.md; +2 more |  |
+| 106 | 15 | match | check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +9 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 106 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 114 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 114 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 118 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_effect.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 118 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +20 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 118 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 122 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 122 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 122 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 122 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 126 | 24,000 | match | check_m_missing_values_effect.csv; table_05_total_system_cost_by_period.csv |  |
+| 126 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 126 | 30,000 | match | check_m_missing_values_effect.csv; model_1_total_system_cost_coefficients.csv; table_05_total_system_cost_by_period.csv |  |
+| 126 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 127 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 127 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 127 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
+| 127 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 128 | 19.89 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv |  |
+| 128 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 128 | 43.32 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv |  |
+| 128 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 135 | 25,333 | match | table_01_total_system_cost_spread.csv |  |
+| 135 | 17,000 | derived (sourced) | model_fig07_bins.csv; model_fig08_bins.csv; report_derived_numbers.csv | Derived (report_derived_numbers.csv): 25th percentile of customer-owned total system cost = 17,213 from table_01_total_system_cost_spread.csv (n = 90,477); the report shows $17,000. |
+| 135 | 36,000 | match | check_7a_third_party_share_by_installer.csv; table_01_total_system_cost_spread.csv |  |
+| 136 | 4.61 | match | table_02_cost_per_watt_ac_spread.csv; table_08_cost_per_watt_ac_by_month.csv; table_12_by_zip_and_period.csv; +1 more |  |
+| 136 | 3.77 | match | model_1_total_system_cost_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; codebook.md |  |
+| 136 | 5.82 | match | model_2_tpo_lpm_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; table_12_by_zip_and_period.csv; +1 more |  |
+| 137 | 5.04 | match | table_03_system_size_spread.csv |  |
+| 137 | 3.6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
+| 137 | 7.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 138 | 26.6 | match | model_check_mean_probability.csv; table_04_third_party_share.csv; table_12_by_zip_and_period.csv |  |
+| 139 | 24,000 | match | check_m_missing_values_effect.csv; table_05_total_system_cost_by_period.csv |  |
+| 139 | 30,000 | match | check_m_missing_values_effect.csv; model_1_total_system_cost_coefficients.csv; table_05_total_system_cost_by_period.csv |  |
+| 139 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 139 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 140 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 140 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
+| 140 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 141 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
+| 141 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
+| 141 | 23.4 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +2 more |  |
+| 142 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 142 | 6.00 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_expectations_vs_estimates.csv; +10 more | Derived (report_derived_numbers.csv): median cost per watt AC, August 2023 (fourth full month after the cutoff) = 5.99 from table_08_cost_per_watt_ac_by_month.csv (n = 326); the report shows $6.00. |
+| 143 | 3,000 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +4 more | Derived (report_derived_numbers.csv): mean monthly applications, Sep 2021 to Dec 2022 (16 months; range 2,046 to 3,665) = 2,941 from table_09_third_party_share_by_month.csv (n = 47,053); the report shows around 3,000 per month. |
+| 143 | 18,028 | match | table_09_third_party_share_by_month.csv |  |
+| 143 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 143 | 140 | match | model_fig07_bins.csv; model_scenarios.csv; table_09_third_party_share_by_month.csv; +1 more |  |
+| 143 | 59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +6 more |  |
+| 143 | 2024 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; cleaning_plan.md |  |
+| 143 | 25 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv; +8 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 143 | 2025 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; cleaning_plan.md |  |
+| 143 | 45 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; model_fig07_bins.csv; +6 more |  |
+| 143 | 48 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +8 more |  |
+| 143 | 2026 | match | table_08_cost_per_watt_ac_by_month.csv; table_09_third_party_share_by_month.csv; table_12_by_zip_and_period.csv; +5 more |  |
+| 144 | 4.4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +5 more |  |
+| 144 | 5.4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
+| 144 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 145 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 145 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 145 | 4 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +22 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 145 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +20 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 145 | 21,888 | match | table_11_total_system_cost_by_size_band_period.csv |  |
+| 145 | 30,325 | match | table_11_total_system_cost_by_size_band_period.csv |  |
+| 146 | 89 | match | model_fig07_bins.csv; report_derived_numbers.csv; table_09_third_party_share_by_month.csv; +1 more |  |
+| 146 | 3.6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +5 more |  |
+| 146 | 92128 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
+| 146 | 37 | match | model_1_total_system_cost_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +3 more |  |
+| 146 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 146 | 92067 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
+| 153 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 158 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 163 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 163 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 163 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 163 | 90,190 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): before rows + after rows in the 12 size bands with 30+ rows in both periods = 90,190 from check_6a_cost_per_watt_by_size_band_period.csv (n = 90,190); the report shows 90,190. |
+| 168 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 173 | 89 | match | model_fig07_bins.csv; report_derived_numbers.csv; table_09_third_party_share_by_month.csv; +1 more |  |
+| 173 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 173 | 125,522 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): before rows + after rows in the 89 ZIP codes without a fewer-than-30 flag = 125,522 from table_12_by_zip_and_period.csv (n = 125,522); the report shows 125,522. |
+| 178 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 178 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 183 | 6 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +20 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 7 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +15 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 0.59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +2 more |  |
+| 183 | 1.70 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
+| 183 | 23.43 | match | check_7a_within_between_decomposition.csv; table_07_third_party_share_by_period.csv |  |
+| 183 | 10 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 183 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 183 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 187 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 187 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 187 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 187 | 942 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; codebook.md; +1 more |  |
+| 193 | 70,767 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 193 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 193 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 193 | 19.89 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv |  |
+| 194 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 194 | 45,641 | match | check_6c_cost_per_watt_before_without_rush.csv |  |
+| 194 | 4.42 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_08_cost_per_watt_ac_by_month.csv; +1 more |  |
+| 194 | 59,423 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 194 | 21.63 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 195 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 195 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 195 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 195 | 25,126 | match | check_6c_cost_per_watt_before_without_rush.csv |  |
+| 195 | 4.37 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_08_cost_per_watt_ac_by_month.csv; +1 more |  |
+| 195 | 31,633 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 195 | 16.63 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 196 | 19,710 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +2 more |  |
+| 196 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
+| 196 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 196 | 43.32 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv |  |
+| 197 | 942 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; codebook.md; +1 more |  |
+| 197 | 37,434 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 197 | 42.23 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 204 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 204 | 91,056 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 204 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +2 more |  |
+| 210 | 12.22 | match | check_7a_within_between_decomposition.csv |  |
+| 210 | 52.17 | match | check_7a_within_between_decomposition.csv |  |
+| 211 | 10.36 | match | check_7a_within_between_decomposition.csv |  |
+| 211 | 44.20 | match | check_7a_within_between_decomposition.csv |  |
+| 212 | 0.85 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
+| 212 | 3.64 | match | check_7a_within_between_decomposition.csv; table_12_by_zip_and_period.csv |  |
+| 213 | 23.43 | match | check_7a_within_between_decomposition.csv; table_07_third_party_share_by_period.csv |  |
+| 213 | 100.00 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +30 more |  |
+| 220 | 12 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 220 | 0.59 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +2 more |  |
+| 220 | 1.70 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
+| 221 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 221 | 4.42 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_08_cost_per_watt_ac_by_month.csv; +1 more |  |
+| 222 | 21.6 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 222 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
+| 222 | 42.2 | match | check_7c_third_party_share_before_without_rush.csv |  |
+| 223 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
+| 223 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +7 more |  |
+| 229 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 229 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 229 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 164 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; model_fig09_bins.csv; +2 more |  |
+| 229 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 11 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 153 | match | model_2_tpo_lpm_coefficients.csv; model_expectations_vs_estimates.csv; model_fig08_bins.csv; +2 more |  |
+| 229 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 229 | 91901 | match | model_equations.csv; model_expectations_vs_estimates.csv; model_fit_stats.csv; +2 more |  |
+| 233 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 233 | 1,769.48 | match | model_1_total_system_cost_coefficients.csv; model_check_worked_prediction.csv; model_equations.csv |  |
+| 233 | 4,280.01 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 233 | 6,668.00 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 234 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 234 | 0.2306 | match | model_2_tpo_lpm_coefficients.csv; model_check_worked_prediction.csv; model_equations.csv |  |
+| 234 | 0.0116 | match | model_equations.csv |  |
+| 234 | 0.2146 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv |  |
+| 236 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 236 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 236 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
+| 236 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 236 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 236 | 91901 | match | model_equations.csv; model_expectations_vs_estimates.csv; model_fit_stats.csv; +2 more |  |
+| 236 | 101 | match | model_equations.csv; model_fig07_bins.csv; model_fig08_bins.csv; +1 more |  |
+| 236 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 236 | 104 | match | model_equations.csv; model_fig07_bins.csv; model_fig08_bins.csv; +1 more |  |
+| 236 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 238 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 243 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 243 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 243 | 0.01 | match | check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
+| 243 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 249 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 249 | 4,280.01 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 249 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
+| 249 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
+| 250 | 6,668.00 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 250 | 97.00 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; +3 more |  |
+| 250 | 112.07 | derived (sourced) | model_expectations_vs_estimates.csv; report_derived_numbers.csv | Derived (report_derived_numbers.csv): Model 1 after_cutoff robust (HC1) standard error, unrounded = 112.0654 from scripts/08_models.R (model fit) (n = 90,477); the report shows 112.07. |
+| 251 | 1,769.48 | match | model_1_total_system_cost_coefficients.csv; model_check_worked_prediction.csv; model_equations.csv |  |
+| 251 | 497.41 | match | model_1_total_system_cost_coefficients.csv |  |
+| 251 | 714.03 | match | model_1_total_system_cost_coefficients.csv |  |
+| 253 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 253 | -0.01162 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 253 | 0.00038 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 253 | 0.00036 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 254 | 0.21455 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 254 | 0.00259 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 254 | 0.00284 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 255 | 0.23059 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 255 | 0.01504 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 255 | 0.01403 | match | model_2_tpo_lpm_coefficients.csv |  |
+| 268 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 268 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 268 | 104 | match | model_equations.csv; model_fig07_bins.csv; model_fig08_bins.csv; +1 more |  |
+| 268 | 0.5914 | match | model_fit_stats.csv |  |
+| 268 | 0.5909 | match | model_fit_stats.csv |  |
+| 268 | 11,952.9 | match | model_fit_stats.csv |  |
+| 269 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 269 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 269 | 107 | match | model_1_total_system_cost_coefficients.csv; model_fig08_bins.csv; model_fit_stats.csv; +1 more |  |
+| 269 | 0.1227 | match | model_fit_stats.csv |  |
+| 269 | 0.1220 | match | model_fit_stats.csv |  |
+| 269 | 0.4139 | match | model_fit_stats.csv |  |
+| 274 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 274 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +5 more |  |
+| 274 | 95,683 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): correctly classified rows at 0.5: customer-owned predicted 0 + third-party predicted 1 = 95,683 from model_2_classification_0_5.csv (n = 127,548); the report shows 95,683. |
+| 274 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 274 | 75.02 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): correctly classified rows / all rows x 100 = 75.02 from model_2_classification_0_5.csv (n = 127,548); the report shows 75.02%. |
+| 274 | 5,759 | match | model_2_classification_0_5.csv |  |
+| 274 | 33,923 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +3 more |  |
+| 274 | 1,455 | match | model_2_fitted_range.csv |  |
+| 274 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
+| 274 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 274 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 278 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 278 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +5 more |  |
+| 278 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 284 | 89,924 | match | model_2_classification_0_5.csv |  |
+| 284 | 3,701 | match | model_2_classification_0_5.csv |  |
+| 284 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
+| 285 | 28,164 | match | model_2_classification_0_5.csv |  |
+| 285 | 5,759 | match | model_2_classification_0_5.csv |  |
+| 285 | 33,923 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +3 more |  |
+| 286 | 118,088 | match | model_2_classification_0_5.csv |  |
+| 286 | 9,460 | match | model_2_classification_0_5.csv |  |
+| 286 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 295 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |
+| 295 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 299 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |
+| 301 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 301 | 5 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_effect.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 301 | 92128 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
+| 301 | 30,976 | match | model_scenarios.csv |  |
+| 301 | 7,529 | match | model_scenarios.csv |  |
+| 301 | 54,424 | match | model_scenarios.csv |  |
+| 301 | 6.20 | match | model_scenarios.csv; table_08_cost_per_watt_ac_by_month.csv |  |
+| 301 | 0.3903 | match | model_scenarios.csv |  |
+| 302 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 302 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 302 | 92104 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
+| 302 | 14,847 | match | model_scenarios.csv |  |
+| 302 | -8,608 | match | model_scenarios.csv |  |
+| 302 | 38,301 | match | model_scenarios.csv |  |
+| 302 | 4.95 | match | model_scenarios.csv |  |
+| 302 | 0.1149 | match | model_scenarios.csv |  |
+| 303 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 303 | 10 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 303 | 92067 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_scenarios.csv; +2 more |  |
+| 303 | 59,434 | match | model_scenarios.csv |  |
+| 303 | 35,975 | match | model_scenarios.csv |  |
+| 303 | 82,893 | match | model_scenarios.csv |  |
+| 303 | 5.94 | match | model_scenarios.csv |  |
+| 303 | 0.2334 | match | model_scenarios.csv |  |
+| 308 | 2,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_expectations_vs_estimates.csv; +2 more |  |
+| 308 | 2,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_expectations_vs_estimates.csv; +2 more |  |
+| 308 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 308 | 30 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +7 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 312 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 312 | 82,002 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): rows in the Figure 7 bins with at least 30 rows = 82,002 from model_fig07_bins.csv (n = 90,477); the report shows 82,002 of 90,477 rows shown. |
+| 312 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
+| 317 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 322 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 322 | 127,363 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): rows in the Figure 9 bins with at least 30 rows = 127,363 from model_fig09_bins.csv (n = 127,548); the report shows 127,363 of 127,548 rows shown. |
+| 322 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 325 | 43,938.03 | match | model_check_worked_prediction.csv |  |
+| 325 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 325 | 0.1614 | match | model_check_worked_prediction.csv |  |
+| 325 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 325 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 325 | 0.265963 | match | model_check_mean_probability.csv |  |
+| 325 | 0.265963 | match | model_check_mean_probability.csv |  |
+| 325 | 33,923 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +3 more |  |
+| 325 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 331 | 4,280 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 331 | 4,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; model_fig07_bins.csv; +5 more |  |
+| 331 | 5,000 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; model_fig07_bins.csv; +7 more |  |
+| 332 | 6,668 | match | model_1_total_system_cost_coefficients.csv; model_equations.csv; model_expectations_vs_estimates.csv |  |
+| 332 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 333 | 21.5 | match | model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; model_equations.csv; +1 more |  |
+| 334 | 11,953 | match | model_fit_stats.csv |  |
+| 334 | 17 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +11 more | Derived (report_derived_numbers.csv): third-party rows predicted third-party / all third-party rows x 100 = 16.98 from model_2_classification_0_5.csv (n = 33,923); the report shows 17%. |
+| 335 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 335 | 39 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_fig07_bins.csv; model_fig08_bins.csv; +5 more |  |
+| 335 | 23 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +10 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 335 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 335 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +33 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 335 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 336 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |
+| 336 | 23,500 | derived (sourced) | report_derived_numbers.csv; table_12_by_zip_and_period.csv | Derived (report_derived_numbers.csv): mean half-width of the three scenario 95% prediction intervals (23,448, 23,454, 23,459) = 23,454 from model_scenarios.csv (n = 90,477); the report shows roughly $23,500. |
+| 342 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 342 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
+| 342 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
+| 342 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
+| 342 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
+| 344 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
+| 344 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +7 more |  |
+| 353 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 359 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 359 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |
+| 359 | -8,608 | match | model_scenarios.csv |  |
+| 360 | 3.5 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +2 more | Derived (report_derived_numbers.csv): Model 1 size coefficient: robust SE / usual SE = 3.51 from model_1_total_system_cost_coefficients.csv (n = 90,477); the report shows about 3.5x. |
+| 360 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
+| 360 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
+| 361 | 1,455 | match | model_2_fitted_range.csv |  |
+| 361 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +31 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 361 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
+| 361 | -0.4398 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): minimum Model 2 fitted value = -0.4398 from scripts/08_models.R (model fit) (n = 127,548); the report shows -0.4398. |
+| 362 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +5 more |  |
+| 362 | 75.02 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): correctly classified rows / all rows x 100 = 75.02 from model_2_classification_0_5.csv (n = 127,548); the report shows 75.02%. |
+| 362 | 95,683 | derived (sourced) | report_derived_numbers.csv | Derived (report_derived_numbers.csv): correctly classified rows at 0.5: customer-owned predicted 0 + third-party predicted 1 = 95,683 from model_2_classification_0_5.csv (n = 127,548); the report shows 95,683. |
+| 362 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 362 | 73.40 | derived (sourced) | report_derived_numbers.csv; table_04_third_party_share.csv | Derived (report_derived_numbers.csv): customer-owned rows / all rows x 100 (accuracy of always predicting customer-owned) = 73.4 from model_2_classification_0_5.csv (n = 127,548); the report shows 73.40%. |
+| 362 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
+| 362 | 127,548 | match | check_m_missing_values_where.csv; model_2_classification_0_5.csv; model_check_mean_probability.csv; +11 more |  |
+| 368 | 381 | match | model_fig07_bins.csv; model_fig08_bins.csv |  |

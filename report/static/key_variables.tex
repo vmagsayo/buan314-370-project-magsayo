@@ -1,0 +1,17 @@
+% Written by scripts/11_report_appendix.R from the project documentation; do not edit by hand.
+\begin{table}[H]
+\centering\small
+\caption{Key variables (definitions and units from the codebook, Appendix~\ref{app:codebook}; missing shares out of 127,548 rows).}\label{tab:keyvars}
+\begin{tabularx}{\textwidth}{@{}l Y l r Y@{}}
+\toprule
+Variable & Label & Units & Missing & Role \\
+\midrule
+\texttt{total\_system\_cost} & Total system cost reported by the applicant (customer-owned systems) & US dollars & 29.1\% (37,071) & Model 1 outcome; descriptive comparison \\
+\texttt{tpo} & Third-party owned (1 = yes, 0 = no) & none & 0.0\% (0) & Model 2 outcome (yes/no); descriptive comparison \\
+\texttt{system\_size\_ac\_kw} & System size in kilowatts AC & kW AC & 0.0\% (0) & Predictor in both models \\
+\texttt{after\_cutoff} & Received after April 14, 2023 (1 = yes, 0 = no) & none & 0.0\% (0) & Predictor in both models; defines the two periods \\
+\texttt{service\_zip} & ZIP code of the installation site & none & 0.0\% (0) & Predictor in both models (ZIP code dummies) \\
+\texttt{cost\_per\_watt\_ac} & Total system cost per watt AC (customer-owned systems) & US dollars per watt AC & 29.1\% (37,071) & Descriptive comparison \\
+\bottomrule
+\end{tabularx}
+\end{table}

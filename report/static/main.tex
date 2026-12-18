@@ -1,4 +1,7 @@
-% main.tex -- static report for Overleaf (Part 10).
+% main.tex -- static report for Overleaf (Part 10). Source lives in report/static/;
+% the compiled PDF is kept at report/main.pdf. Upload this folder (main.tex, references.bib,
+% figures/, key_variables.tex, appendix_codebook.tex, appendix_wrangling.tex) to Overleaf.
+% key_variables.tex and the appendix tables are written by scripts/11_report_appendix.R.
 % Interpretive and evaluative sentences are quoted word for word from the analyst's
 % saved documentation (documentation/report_text.md, proposal.md, cleaning_plan.md,
 % eda_plan.md, model_plan.md). Connecting text, captions and tables are factual.
@@ -14,18 +17,40 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
 \usepackage{caption}
+\usepackage{longtable}
 % Two-line, right-aligned table header cell (no extra package needed)
 \newcommand{\hd}[1]{\begin{tabular}[b]{@{}r@{}}#1\end{tabular}}
 \captionsetup{font=small,labelfont=bf}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \graphicspath{{figures/}}
 
-\title{How NEM 3.0 Changed Residential Solar Costs and Ownership in SDG\&E Territory}
-\author{Vince Magsayo}
-\date{December 2026}
-
 \begin{document}
-\maketitle
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries How NEM 3.0 Changed Residential Solar Costs and Ownership in SDG\&E Territory\par}
+\vspace{1.5cm}
+{\Large Vince Magsayo\par}
+\vspace{0.6cm}
+{\large BUAN 314/370: Analytics Project\par}
+\vspace{0.4cm}
+{\large December 2026\par}
+\vfill
+\begin{tabular}{@{}ll@{}}
+Repository: & \url{https://github.com/vmagsayo/buan314-370-project-magsayo} \\
+Interactive report: & \url{https://vmagsayo.github.io/buan314-370-project-magsayo/} \\
+This report (PDF): & \url{https://github.com/vmagsayo/buan314-370-project-magsayo/blob/main/report/main.pdf} \\
+Recording: & waived per Dr.\ Levkoff \\
+\end{tabular}
+\vspace*{1cm}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------------
+\section*{Executive summary}
+
+\textbf{[TODO: Vince]} (at most 250 words: the problem, the data, the three main findings with numbers, what the models can and cannot predict, and the recommendation)
+
+\newpage
 
 % ---------------------------------------------------------------------------------
 \section{Introduction}
@@ -34,7 +59,9 @@ NEM 3.0 reduced the credits homeowners receive for exporting solar power to the 
 
 After the cutoff, median cost per watt for customer-owned systems increased by 28\%, from \$4.40 to \$5.62, while third-party ownership increased from 19.9\% to 43.3\%.
 
-Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{sec:data} and~\ref{sec:prep} describe the data and its preparation, Section~\ref{sec:eda} reports the exploratory findings, Section~\ref{sec:models} the two regression models, and Sections~\ref{sec:conclusions}--\ref{sec:ai} the conclusions, limitations and use of AI.
+\textbf{[TODO: Vince]} (which two of the three problem statements this report takes up)
+
+Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{sec:data} and~\ref{sec:prep} describe the data and its preparation, Section~\ref{sec:eda} reports the exploratory findings, Section~\ref{sec:models} the two regression models, and Sections~\ref{sec:conclusions}--\ref{sec:next} the conclusions, limitations and next steps. The appendices give the codebook, the wrangling log and the AI use statement.
 
 % ---------------------------------------------------------------------------------
 \section{Problem statements}\label{sec:statements}
@@ -49,6 +76,10 @@ Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{s
 \section{Data and provenance}\label{sec:data}
 
 The data are the SDG\&E portion of the \emph{Interconnected Applications Data Set}, current as of October 31, 2026, published on California Distributed Generation Statistics (California DG Stats) by Energy Solutions for the California Public Utilities Commission under Decision D.14-11-001 \citep{dgstats2026}. Each row is one interconnection application. The raw SDG\&E file has 414,578 data rows, one footer line and 122 columns. The file, the Data Key and the Read Me were downloaded by \texttt{scripts/01\_download.R}; their checksums are recorded in \texttt{documentation/raw\_files\_manifest.csv}.
+
+Table~\ref{tab:keyvars} lists the variables the statements and models use.
+
+\input{key_variables}
 
 \paragraph{License note.} The data source was scored \emph{Concern} on license. The 2016 terms of use restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001 \citep{dgstatsterms}. In response, the raw and processed files are not stored in the project repository, a download script fetches them, and the interactive report (\url{https://vmagsayo.github.io/buan314-370-project-magsayo/}) contains only aggregated tables. The publisher provides no citation format; the citation used here was constructed from the file name, publisher and download date.
 
@@ -197,6 +228,16 @@ The analyst's check results, as recorded:
 
 Both models are ordinary least squares regressions fitted by \texttt{scripts/08\_models.R} on all rows of the processed data, with no train/test split and no automatic variable selection. Model~1 regresses total system cost on system size (kW AC), the after-cutoff indicator and ZIP code dummies, using the 90,477 customer-owned rows with a cost. Model~2 is a linear probability model of third-party ownership (\texttt{tpo}) on the same predictors, using all 127,548 rows and no cost column. In each model, ZIP codes with fewer than 30 rows are grouped as ``Other'' (14 ZIP codes and 164 rows in Model~1; 11 ZIP codes and 153 rows in Model~2); the reference ZIP code is 91901. Table~\ref{tab:coef} shows the coefficients with conventional and heteroskedasticity-robust (HC1) standard errors, and Table~\ref{tab:fit} the fit statistics. The ZIP code coefficients are in \texttt{output/tables}.
 
+The fitted equations (saved in \texttt{output/tables/model\_equations.csv}) are:
+\begin{align*}
+\text{Model 1:}\quad \widehat{\text{Total system cost}} &= \text{1,769.48} + \text{4,280.01}\times\text{Size (kW AC)} + \text{6,668.00}\times\text{After cutoff} + \text{ZIP effect},\\
+\text{Model 2:}\quad \widehat{P(\text{third-party owned})} &= \text{0.2306} - \text{0.0116}\times\text{Size (kW AC)} + \text{0.2146}\times\text{After cutoff} + \text{ZIP effect},
+\end{align*}
+where After cutoff is 1 for applications received after April 14, 2023 and 0 otherwise, and the ZIP effect is 0 for the reference ZIP code 91901 and the ZIP code's coefficient otherwise (101 other ZIP groups in Model~1 and 104 in Model~2; all are in the coefficient tables in \texttt{output/tables}).
+
+\textbf{[TODO: Vince]} (interpretation of the Model~2 size slope)
+
+
 \begin{table}[H]
 \centering\small
 \caption{Coefficients (ZIP code dummies not shown). Model~1 is in US dollars; Model~2 is in probability units (0.01 = 1 percentage point).}
@@ -264,6 +305,27 @@ Customer & Size & Period & ZIP & Predicted cost & 95\% interval & \$/W AC & P(th
 \end{tabular}
 \end{table}
 
+Figures~\ref{fig:m1pred}--\ref{fig:m2prob} show the fit. Figures~\ref{fig:m1pred} and~\ref{fig:m1err} use \$2,000 by \$2,000 bins because the 90,477 points overlap; bins with fewer than 30 rows are not drawn.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{fig_07_model1_predicted_vs_actual.pdf}
+\caption{Model~1: predicted vs.\ actual total system cost, with the line where they are equal (82,002 of 90,477 rows shown).}\label{fig:m1pred}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig_08_model1_errors_vs_predicted.pdf}
+\caption{Model~1: prediction errors (actual minus predicted) against predicted total system cost.}\label{fig:m1err}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig_09_model2_probability_by_actual.pdf}
+\caption{Model~2: predicted probability of third-party ownership for rows that are actually customer-owned and actually third-party owned (127,363 of 127,548 rows shown).}\label{fig:m2prob}
+\end{figure}
+
+\paragraph{Checks.} Three checks were run by \texttt{scripts/08\_models.R}. First, the prediction for the first row of each model's data was recomputed by hand from the coefficients (intercept, size term, after-cutoff term and ZIP term) and equals the script's prediction: \$43,938.03 for Model~1 and 0.1614 for Model~2 (\texttt{model\_check\_worked\_prediction.csv}). Second, Model~2's average predicted probability, 0.265963, equals the share of third-party rows, 0.265963 (33,923 of 127,548; \texttt{model\_check\_mean\_probability.csv}). Third, none of the three scenarios in Table~\ref{tab:scen} is outside the range of system sizes in the data, overall or for its ZIP code and period (\texttt{model\_scenarios.csv}).
+
+\textbf{[TODO: Vince]} (sentence on fit being judged on the same rows the models were fitted to)
+
 The analyst's conclusions from the models, as recorded:
 \begin{itemize}\setlength\itemsep{1pt}
 \item[A.] Holding ZIP code and period constant, each additional kW is associated with about \$4,280 in higher total cost, which falls within my expected range of \$4,000--\$5,000. A sales rep could use this as a rough pricing benchmark.
@@ -290,6 +352,8 @@ The leasing model helps identify which markets may be more receptive to third-pa
 
 Cost data is only reported for customer-owned systems, so I cannot compare the cost of leasing with purchasing. The data only covers SDG\&E's service territory, which limits how well the findings apply to other markets. The before-and-after comparisons also do not prove that NEM 3.0 caused the observed changes.
 
+\textbf{[TODO: Vince]} (limitations additions: who is missing from the data, measurement, and that each model was judged on the rows it was fitted to)
+
 The following model notes are factual notes compiled by Claude Code:
 \begin{itemize}\setlength\itemsep{1pt}
 \item Customer 2's 95\% prediction interval lower bound is negative ($-$\$8,608).
@@ -299,13 +363,24 @@ The following model notes are factual notes compiled by Claude Code:
 \end{itemize}
 
 % ---------------------------------------------------------------------------------
+\section{Next steps}\label{sec:next}
+
+\textbf{[TODO: Vince]} (how the predictions could be tested and improved in BUAN 381; the prescriptive statement again: the decision, the objective, the constraint, and the further data it would need)
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\appendix
+\section{Codebook}\label{app:codebook}
+\input{appendix_codebook}
+
+\section{Wrangling log}\label{app:wrangling}
+\input{appendix_wrangling}
+
 \section{AI use statement}\label{sec:ai}
 
 I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in \texttt{prompt\_log.md}.
 
 The analysis was run in R \citep{rcore} with readr, dplyr, tidyr and ggplot2 \citep{readr,dplyr,tidyr,ggplot2}; package versions are pinned with renv \citep{renv} and listed in \texttt{documentation/versions.md}. The full analysis reruns from a fresh copy of the repository with \texttt{run\_all.R}.
-
-\bibliographystyle{apalike}
-\bibliography{references}
 
 \end{document}

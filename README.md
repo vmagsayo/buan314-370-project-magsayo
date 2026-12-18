@@ -12,7 +12,7 @@
 
 ## Reports
 
-- Static report: [report/main.pdf](report/main.pdf) (compiled in Overleaf from `report/main.tex`)
+- Static report: [report/main.pdf](report/main.pdf) (compiled in Overleaf from `report/static/main.tex`)
 - Interactive report: https://vmagsayo.github.io/buan314-370-project-magsayo/ (source: `docs/index.html`)
 
 Recorded presentation waived per Dr. Levkoff.
@@ -58,9 +58,10 @@ Run in this order by `run_all.R`. Each script's role and files are taken from it
 | `scripts/06_checks.R` | Checks 6a, 6c, 7c, 7a and M (missing values) | `data/processed/`, `data/raw/` (read-only) | `output/tables/check_*.csv` |
 | `scripts/fig_style.R` | Figure style and fixed category colors | — | `docs/project_colors.css` |
 | `scripts/07_figures.R` | Figures 1–6 (PNG and PDF) | `data/processed/`, `output/tables/`, `documentation/codebook.md` | `output/figures/fig_01`–`fig_06` |
-| `scripts/08_models.R` | Models 1–2: coefficients, fit, equations, checks, scenarios with range flags, figures 7–9 | `data/processed/` | `output/tables/model_*.csv`, `output/figures/fig_07`–`fig_09` |
+| `scripts/08_models.R` | Models 1–2: coefficients, fit, equations, checks, scenarios with range flags, figures 7–9, derived numbers quoted in the report | `data/processed/` | `output/tables/model_*.csv`, `output/figures/fig_07`–`fig_09` |
 | `scripts/09_html_data.R` | Aggregated tables (no group under 30 rows) written into the interactive report | `data/processed/`, `output/tables/`, `docs/project_colors.css`, `documentation/codebook.md` | `docs/index.html` (data and color blocks only) |
-| `scripts/10_number_audit.R` | Checks every number in the LaTeX report against the saved outputs | `report/main.tex`, `output/tables/`, `documentation/` | `documentation/number_audit.md` |
+| `scripts/11_report_appendix.R` | Key-variable table and Appendices A–B (codebook, wrangling log) for the LaTeX report | `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/key_variables.tex`, `appendix_codebook.tex`, `appendix_wrangling.tex` |
+| `scripts/10_number_audit.R` | Checks every number in the LaTeX report against the saved outputs (runs last) | `report/static/main.tex`, `output/tables/`, `documentation/` | `documentation/number_audit.md` |
 
 ## Folder map
 
@@ -71,7 +72,8 @@ data/processed/           cleaned data (not in the repository; rebuilt by 03_cle
 scripts/                  numbered R scripts (see the table above)
 output/tables/            CSV tables from scripts 05, 06 and 08
 output/figures/           figures 1-9 as PNG and PDF
-report/                   static LaTeX report: main.tex, references.bib, figures/, main.pdf
+report/main.pdf           static report, compiled in Overleaf
+report/static/            LaTeX source: main.tex, references.bib, figures/, generated tables
 docs/                     interactive report (index.html), published with GitHub Pages
 documentation/            proposal, provenance, audit, cleaning plan, codebook, wrangling log,
                           EDA, model and HTML plans, number audit, replication log, versions,

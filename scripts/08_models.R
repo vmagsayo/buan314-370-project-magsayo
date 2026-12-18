@@ -245,3 +245,52 @@ p9 <- ggplot(f9, aes(bin, rows, fill = owner)) + geom_col(width = 0.02) +
                  format(f9_hidden, big.mark = ","), format(sum(p2 < 0), big.mark = ","), 100 * mean(p2 < 0), format(sum(y == 0), big.mark = ","), format(sum(y == 1), big.mark = ",")))) +
   theme_project()
 save_fig(p9, 9, "model2_probability_by_actual", 5.4)
+
+# ---- Derived numbers quoted in the report (sources for documentation/number_audit.md) ------
+# Each number the report states that is not stored as-is in a saved table is computed here
+# from saved tables, with its formula and source, so the number audit can cite it.
+# "Report shows" is the report's wording; "Computed" is the exact value.
+tb <- function(f) read.csv(file.path(out_dir, f), check.names = FALSE)
+t01 <- tb("table_01_total_system_cost_spread.csv"); t06 <- tb("table_06_cost_per_watt_ac_by_period.csv")
+t08 <- tb("table_08_cost_per_watt_ac_by_month.csv"); t09 <- tb("table_09_third_party_share_by_month.csv")
+c6a <- tb("check_6a_cost_per_watt_by_size_band_period.csv"); t12 <- tb("table_12_by_zip_and_period.csv")
+cls <- tb("model_2_classification_0_5.csv"); co1 <- tb("model_1_total_system_cost_coefficients.csv")
+m06 <- t06[[4]]; aug <- t08[t08[[1]] == 2023 & t08[[2]] == 8, ]; pre <- t09[t09[[1]] < 2023, ]
+k6a <- c6a[is.na(c6a[[8]]) | c6a[[8]] == "", ]; k12 <- t12[is.na(t12[[14]]) | t12[[14]] == "", ]
+hw <- (scen$`Model 1: 95% prediction interval, upper ($)` - scen$`Model 1: 95% prediction interval, lower ($)`) / 2
+sz <- co1[co1$term == "system_size_ac_kw", ]
+correct <- cls[1, 2] + cls[2, 3]
+drv <- data.frame(
+  `Report shows` = c("28%", "$17,000", "$6.00", "around 3,000 per month", "90,190", "125,522", "112.07",
+                     "95,683", "75.02%", "17%", "roughly $23,500", "about 3.5x", "-0.4398", "73.40%"),
+  Computed = c(round(100 * (m06[2] - m06[1]) / m06[1], 2), t01[1, 4], aug[[4]], round(mean(pre[[3]]), 0),
+               sum(k6a[[2]] + k6a[[4]]), sum(k12[[2]] + k12[[5]]), round(g(m1, "after_cutoff")$se_robust_hc1, 4),
+               correct, round(100 * correct / cls[3, 4], 2), round(100 * cls[2, 3] / cls[2, 4], 2),
+               round(mean(hw), 0), round(sz$se_robust_hc1 / sz$se, 2), round(min(p2), 4), round(100 * cls[1, 4] / cls[3, 4], 2)),
+  Formula = c("(after median - before median) / before median x 100, cost per watt AC",
+              "25th percentile of customer-owned total system cost",
+              "median cost per watt AC, August 2023 (fourth full month after the cutoff)",
+              sprintf("mean monthly applications, Sep 2021 to Dec 2022 (16 months; range %s to %s)", format(min(pre[[3]]), big.mark = ","), format(max(pre[[3]]), big.mark = ",")),
+              "before rows + after rows in the 12 size bands with 30+ rows in both periods",
+              "before rows + after rows in the 89 ZIP codes without a fewer-than-30 flag",
+              "Model 1 after_cutoff robust (HC1) standard error, unrounded",
+              "correctly classified rows at 0.5: customer-owned predicted 0 + third-party predicted 1",
+              "correctly classified rows / all rows x 100",
+              "third-party rows predicted third-party / all third-party rows x 100",
+              sprintf("mean half-width of the three scenario 95%% prediction intervals (%s)", paste(format(round(hw), big.mark = ","), collapse = ", ")),
+              "Model 1 size coefficient: robust SE / usual SE",
+              "minimum Model 2 fitted value",
+              "customer-owned rows / all rows x 100 (accuracy of always predicting customer-owned)"),
+  Source = c("table_06_cost_per_watt_ac_by_period.csv", "table_01_total_system_cost_spread.csv", "table_08_cost_per_watt_ac_by_month.csv",
+             "table_09_third_party_share_by_month.csv", "check_6a_cost_per_watt_by_size_band_period.csv", "table_12_by_zip_and_period.csv",
+             "scripts/08_models.R (model fit)", "model_2_classification_0_5.csv", "model_2_classification_0_5.csv", "model_2_classification_0_5.csv",
+             "model_scenarios.csv", "model_1_total_system_cost_coefficients.csv", "scripts/08_models.R (model fit)", "model_2_classification_0_5.csv"),
+  `Rows (n)` = c(sum(t06[[2]]), t01[1, 2], aug[[3]], sum(pre[[3]]), sum(k6a[[2]] + k6a[[4]]), sum(k12[[2]] + k12[[5]]), nrow(d1),
+                 cls[3, 4], cls[3, 4], cls[2, 4], nrow(d1), nrow(d1), nrow(d2), cls[3, 4]),
+  check.names = FALSE)
+drv <- rbind(drv, data.frame(`Report shows` = c("82,002 of 90,477 rows shown", "127,363 of 127,548 rows shown"),
+  Computed = c(sum(shown7$rows), sum(f9$rows)),
+  Formula = c("rows in the Figure 7 bins with at least 30 rows", "rows in the Figure 9 bins with at least 30 rows"),
+  Source = c("model_fig07_bins.csv", "model_fig09_bins.csv"), `Rows (n)` = c(nrow(d1), nrow(d2)), check.names = FALSE))
+write_csv(drv, file.path(out_dir, "report_derived_numbers.csv"))
+cat("\n=== Derived numbers quoted in the report ===\n"); print(drv[, 1:2], row.names = FALSE)
