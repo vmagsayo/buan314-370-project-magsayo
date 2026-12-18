@@ -1,5 +1,5 @@
 # run_all.R
-# Runs the whole project in order, from download to models. Stops at the first error.
+# Runs the whole project in order, from download to the HTML data and number audit. Stops at the first error.
 # Each step runs in its own R process (Rscript), so it starts clean, exactly as when
 # the script is run on its own. Prints each step's name and elapsed time.
 # Use from the project folder:  source("run_all.R")   or   Rscript run_all.R
@@ -15,7 +15,7 @@ steps <- c(
   "scripts/fig_style.R",     # figure style; writes docs/project_colors.css
   "scripts/07_figures.R",    # figures 1-6
   "scripts/08_models.R",     # models 1-2 and scenarios
-  "scripts/09_html_data.R",  # planned (Part 11): skipped until it exists
+  "scripts/09_html_data.R",  # aggregated tables written into docs/index.html
   "scripts/10_number_audit.R" # checks every number in report/main.tex against the outputs
 )
 
