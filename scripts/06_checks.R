@@ -1,5 +1,6 @@
 # 06_checks.R
-# Runs the checks chosen after the Prompt 6.3 alternative explanations (6a, 6c, 7c, 7a).
+# Runs the checks chosen after the Prompt 6.3 alternative explanations (6a, 6c, 7c, 7a),
+# plus check M (where values are missing and whether excluding them moves the main results).
 # Report only: numbers, no interpretation. Each result is saved to output/tables as
 # check_<id>_<short name>.csv. Changes no data.
 # Reads data/processed. Checks 7c and 7a also read the raw SDG&E file, read-only:

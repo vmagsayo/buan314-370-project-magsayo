@@ -11,10 +11,10 @@ steps <- c(
   "scripts/03_clean.R",      # approved cleaning steps -> data/processed
   "scripts/04_validate.R",   # 17 tests on the processed file
   "scripts/05_explore.R",    # summary tables 1-14
-  "scripts/06_checks.R",     # checks 6a, 6c, 7c, 7a
+  "scripts/06_checks.R",     # checks 6a, 6c, 7c, 7a and M (missing values)
   "scripts/fig_style.R",     # figure style; writes docs/project_colors.css
   "scripts/07_figures.R",    # figures 1-6
-  "scripts/08_models.R",     # models 1-2 and scenarios
+  "scripts/08_models.R",     # models 1-2, equations, checks, scenarios, figures 7-9
   "scripts/09_html_data.R",  # aggregated tables written into docs/index.html
   "scripts/10_number_audit.R" # checks every number in report/main.tex against the outputs
 )
