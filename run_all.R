@@ -15,7 +15,8 @@ steps <- c(
   "scripts/fig_style.R",     # figure style; writes docs/project_colors.css
   "scripts/07_figures.R",    # figures 1-6
   "scripts/08_models.R",     # models 1-2 and scenarios
-  "scripts/09_html_data.R"   # planned (Part 11): skipped until it exists
+  "scripts/09_html_data.R",  # planned (Part 11): skipped until it exists
+  "scripts/10_number_audit.R" # checks every number in report/main.tex against the outputs
 )
 
 rscript <- file.path(R.home("bin"), "Rscript")

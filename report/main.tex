@@ -1,0 +1,307 @@
+% main.tex -- static report for Overleaf (Part 10).
+% Interpretive and evaluative sentences are quoted word for word from the analyst's
+% saved documentation (documentation/report_text.md, proposal.md, cleaning_plan.md,
+% eda_plan.md, model_plan.md). Connecting text, captions and tables are factual.
+% Every number is listed with its source in documentation/number_audit.md.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{figures/}}
+
+\title{How NEM 3.0 Changed Residential Solar Costs and Ownership in SDG\&E Territory}
+\author{Vince Magsayo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------------
+\section{Introduction}
+
+NEM 3.0 reduced the credits homeowners receive for exporting solar power to the grid. Understanding how system costs and ownership preferences have changed since the April 14, 2023 cutoff can help San Diego solar sales managers adjust their pricing and financing strategies.
+
+After the cutoff, median cost per watt for customer-owned systems increased by 28\%, from \$4.40 to \$5.62, while third-party ownership increased from 19.9\% to 43.3\%.
+
+Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{sec:data} and~\ref{sec:prep} describe the data and its preparation, Section~\ref{sec:eda} reports the exploratory findings, Section~\ref{sec:models} the two regression models, and Sections~\ref{sec:conclusions}--\ref{sec:ai} the conclusions, limitations and use of AI.
+
+% ---------------------------------------------------------------------------------
+\section{Problem statements}\label{sec:statements}
+
+\paragraph{Descriptive.} A residential solar sales manager wants to compare median system costs (\$ and \$ per watt AC) for customer-owned systems and third-party ownership rates (\%) for applications received on or before April 14, 2023 vs.\ after, to set quoted prices closer to the market median and decide which financing option to lead with. The data covers SDG\&E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC).
+
+\paragraph{Predictive.} A residential solar sales manager wants to predict the total cost (\$) of a customer-owned system and the probability (0 to 1) of third-party ownership based on system size (kW AC), application received date, and ZIP code, so sales reps can set prices closer to predicted market costs and determine which financing option to present first when preparing a quote. The data covers SDG\&E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC).
+
+\paragraph{Prescriptive.} A residential solar sales manager wants to determine how many sales rep hours per week to allocate toward customer-owned versus third-party-owned offers to maximize monthly gross profit (\$), given available rep hours and a target payback period in years for customer-owned systems. This would use data from SDG\&E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC), alongside internal company data on close rates, gross profit per deal, and rep hours per deal.
+
+% ---------------------------------------------------------------------------------
+\section{Data and provenance}\label{sec:data}
+
+The data are the SDG\&E portion of the \emph{Interconnected Applications Data Set}, current as of October 31, 2026, published on California Distributed Generation Statistics (California DG Stats) by Energy Solutions for the California Public Utilities Commission under Decision D.14-11-001 \citep{dgstats2026}. Each row is one interconnection application. The raw SDG\&E file has 414,578 data rows, one footer line and 122 columns. The file, the Data Key and the Read Me were downloaded by \texttt{scripts/01\_download.R}; their checksums are recorded in \texttt{documentation/raw\_files\_manifest.csv}.
+
+\paragraph{License note.} The data source was scored \emph{Concern} on license. The 2016 terms of use restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001 \citep{dgstatsterms}. In response, the raw and processed files are not stored in the project repository, a download script fetches them, and the interactive report is planned to contain only aggregated tables. The publisher provides no citation format; the citation used here was constructed from the file name, publisher and download date.
+
+% ---------------------------------------------------------------------------------
+\section{Data preparation}\label{sec:prep}
+
+All changes were made by \texttt{scripts/03\_clean.R}, one approved step at a time; the raw file was never modified. Table~\ref{tab:cleaning} lists the steps that changed rows or values, with the reason recorded for each decision. The remaining steps kept or renamed columns, set types, and created the variables \texttt{after\_cutoff} (1 if received after April 14, 2023), \texttt{tpo} (1 if third-party owned) and \texttt{cost\_per\_watt\_ac} (total system cost divided by system size in watts AC). The processed file has 127,548 rows and 11 columns; 90,477 rows are customer-owned with a cost. \texttt{scripts/04\_validate.R} checks it against the codebook; all 17 tests pass.
+
+\begin{table}[H]
+\centering\small
+\caption{Cleaning steps that changed rows or values, with the decision and reason as recorded in the cleaning plan. Rows are in-scope rows after each step (wrangling log).}
+\label{tab:cleaning}
+\begin{tabularx}{\textwidth}{@{}l Y r@{}}
+\toprule
+Step & Decision and reason & Rows after \\
+\midrule
+1 & Remove the footer by name. & 414,578 \\
+2 & Keep Residential, Photovoltaic, SDG\&E rows received September 2021 through July 2026. Reason: incomplete August data could skew the results. & 128,669 \\
+3 & Mark Total System Cost at or below \$100 as missing, keep the row. Reason: the ownership data can still be useful. (74 values) & 128,669 \\
+4 & Mark Total System Cost above \$1 million as missing, keep the row. Reason: same as 3; the other fields look valid. (53 values) & 128,669 \\
+5 & Drop residential systems above 50 kW AC. Reason: I'm focusing on homeowners, not apartment buildings. & 128,490 \\
+6 & Drop the blank Third Party Owned (non-NEM) rows. Reason: they don't have the information needed for my analysis. & 127,548 \\
+18 & Drop the publisher's cost\_per\_watt column. Reason: it is redundant with cost\_per\_watt\_ac and includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis. & 127,548 \\
+19 & Keep customer-owned costs only between \$1 and \$15 per watt AC; outside that range, mark total\_system\_cost and cost\_per\_watt\_ac as missing and keep the row. Reason: unrealistic prices could skew my regression, but the ownership data is still useful. (1,862 below \$1 and 959 above \$15) & 127,548 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------
+\section{Exploratory findings}\label{sec:eda}
+
+\texttt{scripts/05\_explore.R} computes one summary table per sub-question of the descriptive statement. Before is on or before April 14, 2023; after is after that date. Table~\ref{tab:periods} shows the three comparisons named in the descriptive statement.
+
+\begin{table}[H]
+\centering\small
+\caption{Medians and third-party share by period. Costs use customer-owned rows with a cost; the third-party share uses all rows (tables 5, 6 and 7 in \texttt{output/tables}).}
+\label{tab:periods}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{On or before Apr 14, 2023} & \multicolumn{2}{c}{After Apr 14, 2023} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Measure & Value & Rows ($n$) & Value & Rows ($n$) \\
+\midrule
+Median total system cost & \$24,000 & 70,767 & \$30,000 & 19,710 \\
+Median cost per watt AC & \$4.40 & 70,767 & \$5.62 & 19,710 \\
+Third-party share & 19.89\% & 91,056 & 43.32\% & 36,492 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.} The analyst's findings for the twelve sub-questions, as recorded:
+\begin{enumerate}\setlength\itemsep{1pt}
+\item The median system cost was \$25,333, with the middle half ranging from \$17,000 to \$36,000, which matched my expectations.
+\item The median cost per watt was \$4.61, with the middle half ranging from \$3.77 to \$5.82, which matched my expectations.
+\item The median system size was 5.04 kW, with the middle half between 3.6 and 7.0 kW, which was slightly smaller than I expected.
+\item Overall, 26.6\% of systems were third-party owned, which was lower than the one-third I expected.
+\item The median system cost increased from \$24,000 to \$30,000 after the April 14, 2023 cutoff, which matched my expectations.
+\item I expected a slight increase in cost per watt, but it increased from \$4.40 to \$5.62, or about 28\%.
+\item Third-party ownership increased from 19.9\% to 43.3\%, a 23.4 percentage point increase that matched my expectations.
+\item I expected a gradual increase in cost per watt, but it rose from around \$4.40 to \$6.00 within four months of the cutoff, although early application counts were low.
+\item Applications jumped from around 3,000 per month to 18,028 in March 2023 before falling to 140 in May, as expected, but leasing peaked around 59\% in mid-2024, dropped to about 25\% in late 2025, and recovered to 45--48\% in 2026.
+\item I expected leased systems to be larger, but their median size was 4.4 kW compared to 5.4 kW for owned systems before NEM 3.0, and owned systems got smaller afterward while leased systems stayed relatively consistent.
+\item Larger systems generally cost more, and costs increased after the April 14, 2023 cutoff across nearly every size group, with 4--6 kW systems increasing from \$21,888 to \$30,325, as expected.
+\item Leasing increased in every one of the 89 ZIP codes with enough data (smallest rise 3.6 percentage points), but the increases varied, with ZIP code 92128 rising 37 percentage points compared to 7 percentage points in 92067, which matched my expectations.
+\end{enumerate}
+
+Figures~\ref{fig:apps}--\ref{fig:corr} show these comparisons. Each figure's title is taken from the analyst's wording; the caption under each figure gives the source and the number of rows shown. Colors are fixed by period and ownership and were checked under simulated color-vision deficiency \citep{okabeito2008,machado2009}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig_01_monthly_applications.pdf}
+\caption{Monthly applications by received month, colored by period (127,548 rows).}\label{fig:apps}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig_02_monthly_third_party_share.pdf}
+\caption{Monthly third-party share of applications, by period (127,548 rows).}\label{fig:share}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig_03_cost_per_watt_by_size_band.pdf}
+\caption{Median cost per watt AC for customer-owned systems by 2 kW size band and period; the 12 bands with at least 30 rows in both periods (90,190 rows).}\label{fig:band}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig_04_system_size_by_ownership_period.pdf}
+\caption{System size (kW AC) by ownership and period (127,548 rows).}\label{fig:size}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[height=0.75\textheight]{fig_05_third_party_share_change_by_zip.pdf}
+\caption{Change in third-party share by ZIP code, after minus before, for the 89 ZIP codes with at least 30 rows in each count (125,522 rows).}\label{fig:zip}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{fig_06_correlation_heatmap.pdf}
+\caption{Pearson correlations among the numeric variables, pairwise complete rows (127,548 rows; pairs with a cost column use 90,477).}\label{fig:corr}
+\end{figure}
+
+\subsection*{Checks of alternative explanations}
+
+Four checks were run by \texttt{scripts/06\_checks.R} to test alternative explanations for findings 6 and 7. Check 6a compares cost per watt by size band (Figure~\ref{fig:band}); in the 12 bands with at least 30 rows in both periods, the gaps range from \$0.59 to \$1.70. Table~\ref{tab:checks} shows checks 6c and 7c, and Table~\ref{tab:shift} shows check 7a, which splits the 23.43 percentage-point rise in third-party share into a part within installer groups and a part from changes in installer market share (the 10 largest installers plus all others). The March--April 2023 rows are March 1 to April 14 only.
+
+\begin{table}[H]
+\centering\small
+\caption{Checks 6c and 7c: before-period values with and without the March 1--April 14, 2023 rush, and the after-period share with the 942 blank-ownership rows counted as unknown.}
+\label{tab:checks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Customer-owned rows with a cost & Median \$/W AC & All rows & Third-party share \\
+\midrule
+Before, all months & 70,767 & 4.40 & 91,056 & 19.89\% \\
+Before, excluding Mar--Apr 2023 & 45,641 & 4.42 & 59,423 & 21.63\% \\
+Mar 1--Apr 14, 2023 only & 25,126 & 4.37 & 31,633 & 16.63\% \\
+After, all months & 19,710 & 5.62 & 36,492 & 43.32\% \\
+After, with 942 unknown added & -- & -- & 37,434 & 42.23\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Check 7a: decomposition of the rise in third-party share (11 installer groups; 91,056 rows before, 36,492 after).}
+\label{tab:shift}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Part & Percentage points & Share of total \\
+\midrule
+Within installer groups & 12.22 & 52.17\% \\
+Between installer groups (market share) & 10.36 & 44.20\% \\
+Interaction & 0.85 & 3.64\% \\
+Total & 23.43 & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analyst's check results, as recorded:
+\begin{itemize}\setlength\itemsep{1pt}
+\item[6a.] Cost per watt was higher after the cutoff in all 12 size bands, with increases ranging from \$0.59 to \$1.70, so differences in system size alone do not explain the overall increase.
+\item[6c.] Excluding the March--April rush only increased the before-period median from \$4.40 to \$4.42/W, so the rush had little effect on the cost comparison.
+\item[7c.] Leasing increased from 21.6\% before the cutoff, excluding the rush, to 43.3\% afterward, or 42.2\% when including unknown ownership in the denominator, so the increase holds under both adjustments.
+\item[7a.] About 52\% of the increase came from changes in leasing rates within installer groups and 44\% from changes in installer market share, suggesting that sales managers should pay attention to both their financing options and their competitors.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------
+\section{Models}\label{sec:models}
+
+Both models are ordinary least squares regressions fitted by \texttt{scripts/08\_models.R} on all rows of the processed data, with no train/test split and no automatic variable selection. Model~1 regresses total system cost on system size (kW AC), the after-cutoff indicator and ZIP code dummies, using the 90,477 customer-owned rows with a cost. Model~2 is a linear probability model of third-party ownership (\texttt{tpo}) on the same predictors, using all 127,548 rows and no cost column. In each model, ZIP codes with fewer than 30 rows are grouped as ``Other'' (14 ZIP codes and 164 rows in Model~1; 11 ZIP codes and 153 rows in Model~2); the reference ZIP code is 91901. Table~\ref{tab:coef} shows the coefficients with conventional and heteroskedasticity-robust (HC1) standard errors, and Table~\ref{tab:fit} the fit statistics. The ZIP code coefficients are in \texttt{output/tables}.
+
+\begin{table}[H]
+\centering\small
+\caption{Coefficients (ZIP code dummies not shown). Model~1 is in US dollars; Model~2 is in probability units (0.01 = 1 percentage point).}
+\label{tab:coef}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Term & Estimate & SE & Robust SE (HC1) \\
+\midrule
+1: Total system cost & System size (per kW AC) & 4,280.01 & 12.90 & 45.28 \\
+ & After cutoff & 6,668.00 & 97.00 & 112.07 \\
+ & Intercept & 1,769.48 & 497.41 & 714.03 \\
+\addlinespace
+2: Third-party owned (LPM) & System size (per kW AC) & $-0.01162$ & 0.00038 & 0.00036 \\
+ & After cutoff & 0.21455 & 0.00259 & 0.00284 \\
+ & Intercept & 0.23059 & 0.01504 & 0.01403 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Fit statistics.}
+\label{tab:fit}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Rows ($n$) & Coefficients & $R^2$ & Adjusted $R^2$ & RMSE \\
+\midrule
+1: Total system cost & 90,477 & 104 & 0.5914 & 0.5909 & \$11,952.9 \\
+2: Third-party owned (LPM) & 127,548 & 107 & 0.1227 & 0.1220 & 0.4139 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cm} classifies each row by Model~2's fitted value at a 0.5 threshold. 95,683 of 127,548 rows (75.02\%) are classified correctly; 5,759 of the 33,923 third-party-owned rows are predicted as third-party owned. 1,455 fitted values (1.14\%) are below 0 and none are above 1.
+
+\begin{table}[H]
+\centering\small
+\caption{Model~2 classification at a 0.5 threshold (127,548 rows).}
+\label{tab:cm}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Actual & Predicted customer-owned & Predicted third-party & Total \\
+\midrule
+Customer-owned & 89,924 & 3,701 & 93,625 \\
+Third-party owned & 28,164 & 5,759 & 33,923 \\
+Total & 118,088 & 9,460 & 127,548 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scen} applies both models to three example customers. The implied cost per watt is the predicted cost divided by system size in watts.
+
+\begin{table}[H]
+\centering\small
+\caption{Scenario predictions. The interval is the 95\% prediction interval from Model~1.}
+\label{tab:scen}
+\begin{tabular}{@{}rrllrrrr@{}}
+\toprule
+Customer & Size & Period & ZIP & Predicted cost & 95\% interval & \$/W AC & P(third-party) \\
+\midrule
+1 & 5 kW & After & 92128 & \$30,976 & \$7,529 to \$54,424 & 6.20 & 0.3903 \\
+2 & 3 kW & Before & 92104 & \$14,847 & $-$\$8,608 to \$38,301 & 4.95 & 0.1149 \\
+3 & 10 kW & After & 92067 & \$59,434 & \$35,975 to \$82,893 & 5.94 & 0.2334 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analyst's conclusions from the models, as recorded:
+\begin{itemize}\setlength\itemsep{1pt}
+\item[A.] Holding ZIP code and period constant, each additional kW is associated with about \$4,280 in higher total cost, which falls within my expected range of \$4,000--\$5,000. A sales rep could use this as a rough pricing benchmark.
+\item[B.] Systems received after the cutoff had an estimated cost \$6,668 higher than systems of the same size and ZIP code received before the cutoff, although this does not establish that NEM 3.0 caused the increase.
+\item[C.] Holding size and ZIP constant, third-party ownership was 21.5 percentage points more likely after the cutoff, suggesting that sales reps should give leasing and PPA options more attention.
+\item[D.] Both models are more useful for big-picture sales planning than individual customer decisions because the cost model has an RMSE of \$11,953 and the leasing model correctly identifies only 17\% of third-party-owned systems.
+\item[E.] Customer 1 has a predicted third-party ownership probability of 39\% compared to 23\% for Customer 3, so a sales rep could give leasing more attention with Customer 1 and emphasize purchase options with Customer 3 while still presenting both options.
+\item[F.] With 95\% prediction intervals extending roughly \$23,500 above and below each estimate, the cost model is better suited for rough pricing benchmarks than actual customer quotes, which should account for site-specific installation costs.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------
+\section{Conclusions and recommendation}\label{sec:conclusions}
+
+After the cutoff, median cost per watt for customer-owned systems increased by 28\%, from \$4.40 to \$5.62, while third-party ownership increased from 19.9\% to 43.3\%.
+
+Sales managers should strengthen their leasing and PPA offerings and tailor their sales strategies by ZIP code. With 52\% of the increase in third-party ownership coming from changes within installer groups, managers should train their sales teams to better present financing options. Another 44\% came from changes in installer market share, making it important to monitor lease-heavy competitors.
+
+\paragraph{Prescriptive statement.} Rep hours, close rates and gross profit per deal are not in the data. They would come from the installer's own records. \textbf{[TODO: Vince]}
+
+% ---------------------------------------------------------------------------------
+\section{Limitations}\label{sec:limits}
+
+Cost data is only reported for customer-owned systems, so I cannot compare the cost of leasing with purchasing. The data only covers SDG\&E's service territory, which limits how well the findings apply to other markets. The before-and-after comparisons also do not prove that NEM 3.0 caused the observed changes.
+
+The following model notes are factual notes compiled by Claude Code:
+\begin{itemize}\setlength\itemsep{1pt}
+\item Customer 2's 95\% prediction interval lower bound is negative ($-$\$8,608).
+\item The prediction intervals assume equal error variance, but the robust SE on size is about 3.5$\times$ the usual SE (45.28 vs 12.90), so the error spread is not equal across system sizes.
+\item The LPM has 1,455 fitted values below 0 (1.14\%; minimum $-$0.4398).
+\item At a 0.5 threshold the LPM's accuracy is 75.02\% (95,683 of 127,548), against 73.40\% (93,625 of 127,548) for always predicting customer-owned.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------
+\section{AI use statement}\label{sec:ai}
+
+I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in \texttt{prompt\_log.md}.
+
+The analysis was run in R \citep{rcore} with readr, dplyr, tidyr and ggplot2 \citep{readr,dplyr,tidyr,ggplot2}; package versions are pinned with renv \citep{renv} and listed in \texttt{documentation/versions.md}. The full analysis reruns from a fresh copy of the repository with \texttt{run\_all.R}.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
