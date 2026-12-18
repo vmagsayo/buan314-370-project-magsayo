@@ -69,6 +69,7 @@ Checks run by scripts/06_checks.R; tables in output/tables/check_*.csv. "What I 
 | 6c | check_6c_cost_per_watt_before_without_rush.csv | Excluding the March–April rush only increased the before-period median from $4.40 to $4.42/W, so the rush had little effect on the cost comparison. |
 | 7c | check_7c_third_party_share_before_without_rush.csv | Leasing increased from 21.6% before the cutoff, excluding the rush, to 43.3% afterward, or 42.2% when including unknown ownership in the denominator, so the increase holds under both adjustments. |
 | 7a | check_7a_third_party_share_by_installer.csv, check_7a_within_between_decomposition.csv | About 52% of the increase came from changes in leasing rates within installer groups and 44% from changes in installer market share, suggesting that sales managers should pay attention to both their financing options and their competitors. |
+| M (missing values) | check_m_missing_values_where.csv, check_m_missing_values_effect.csv | |
 
 ## Next steps
 
@@ -76,4 +77,4 @@ Checks run by scripts/06_checks.R; tables in output/tables/check_*.csv. "What I 
 |---|---|---|
 | 6b | Link each customer-owned PV application to any Battery Energy Storage application at the same Location ID in the raw file (read-only), then compare cost per watt AC for PV-only and paired sites before and after the April 14, 2023 cutoff. | Not run. |
 
-Checks 6a, 6c, 7c and 7a were run by scripts/06_checks.R; results are in output/tables/check_*.csv.
+Checks 6a, 6c, 7c, 7a and M were run by scripts/06_checks.R; results are in output/tables/check_*.csv. Check M (added 2026-12-18 for the course's "missing and unusual values" requirement) counts customer-owned rows without a cost by reason and period, and recomputes the customer-owned medians with the values set missing in cleaning steps 3, 4 and 19 put back from the raw file (read-only).

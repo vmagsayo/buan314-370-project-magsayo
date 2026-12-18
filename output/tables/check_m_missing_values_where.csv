@@ -1,0 +1,10 @@
+Rows by cost status,Before: rows (n),Before: share of all rows (%),After: rows (n),After: share of all rows (%),Total rows (n)
+"Customer-owned, cost present",70767,77.72,19710,54.01,90477
+"Customer-owned, cost blank in the raw file",148,0.16,81,0.22,229
+"Customer-owned, set missing in step 3 (cost <= $100)",28,0.03,44,0.12,72
+"Customer-owned, set missing in step 4 (cost > $1,000,000)",10,0.01,16,0.04,26
+"Customer-owned, set missing in step 19 (below $1 per watt AC)",1623,1.78,239,0.65,1862
+"Customer-owned, set missing in step 19 (above $15 per watt AC)",367,0.4,592,1.62,959
+Third-party owned: cost not reported,18113,19.89,15810,43.32,33923
+Not in the processed file: blank Third Party Owned (dropped in step 6; see check 7c),0,,942,,942
+All rows in the processed file,91056,100,36492,100,127548

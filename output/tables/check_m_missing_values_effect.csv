@@ -1,0 +1,4 @@
+Version,Before: rows (n),Before: median total system cost ($),Before: median cost per watt AC,After: rows (n),After: median total system cost ($),After: median cost per watt AC,Change in median cost per watt AC,Before: median system size (kW AC),After: median system size (kW AC)
+As analysed: values set missing are excluded,70767,24000,4.4,19710,30000,5.62,1.22,5.42,5.11
+"Values set missing in steps 3, 4 and 19 put back",72795,23800,4.37,20601,30000,5.66,1.29,5.4,5
+Customer-owned rows without a usable cost (size only),2176,,,972,,,,3.96,2.79

@@ -3,8 +3,9 @@
 # Report only: numbers, no interpretation. Each result is saved to output/tables as
 # check_<id>_<short name>.csv. Changes no data.
 # Reads data/processed. Checks 7c and 7a also read the raw SDG&E file, read-only:
-# 7c needs the 942 blank-ownership rows dropped in step 6, and 7a needs Installer Name,
-# which is not kept in the processed file.
+# 7c needs the 942 blank-ownership rows dropped in step 6, 7a needs Installer Name,
+# which is not kept in the processed file, and check M needs the raw Total System Cost
+# of values set to missing in cleaning steps 3, 4 and 19.
 # Run from the project folder:  Rscript scripts/06_checks.R
 
 suppressMessages({ library(readr); library(dplyr) })
@@ -55,8 +56,8 @@ stopifnot(c6c[[2]][1] == c6c[[2]][2] + c6c[[2]][3])
 raw_file <- list.files(file.path("data", "raw"), pattern = "^SDGE_.*\\.csv$", full.names = TRUE)
 raw <- suppressWarnings(read_csv(raw_file, na = "", show_col_types = FALSE, progress = FALSE,
   col_select = c(`Application Id`, `Customer Sector`, `Technology Type`, Utility, `App Received Date`,
-                 `System Size AC`, `Third Party Owned`, `Installer Name`),
-  col_types = cols(.default = col_character(), `System Size AC` = col_double(), `App Received Date` = col_date(format = "%Y-%m-%d"))))
+                 `System Size AC`, `Third Party Owned`, `Installer Name`, `Total System Cost`),
+  col_types = cols(.default = col_character(), `System Size AC` = col_double(), `Total System Cost` = col_double(), `App Received Date` = col_date(format = "%Y-%m-%d"))))
 
 # ---- 7c: before share without March-April 2023; after share with blank rows as unknown -----
 rush_all <- d$received_year == 2023 & d$received_month %in% c(3, 4) & d$after_cutoff == 0   # Mar 1 - Apr 14, 2023 (before period only)
@@ -108,3 +109,50 @@ c7a2 <- data.frame(Part = c("Within installers: each group's share changes, mark
   `Percent of total change` = r2(100 * c(within, between, inter, total) / total), check.names = FALSE)
 show(c7a2, "check_7a_within_between_decomposition.csv", "Check 7a: decomposition of the overall rise (11 groups: 10 largest installers + all other)")
 cat(sprintf("Rows: before %s, after %s.\n", format(sum(g$n_0), big.mark = ","), format(sum(g$n_1), big.mark = ",")))
+
+# ---- Check M: where values are missing, and whether excluding them moves the main results ----
+# Customer-owned rows without a cost are classified by the raw Total System Cost (read-only):
+# blank in the raw file, or set to missing by cleaning step 3 (<= $100), 4 (> $1,000,000)
+# or 19 (cost per watt AC below $1 or above $15). Third-party rows have no cost by design.
+rc <- raw %>% select(application_id = `Application Id`, raw_cost = `Total System Cost`)
+m <- d %>% left_join(rc, by = "application_id")
+stopifnot(nrow(m) == nrow(d))
+m <- m %>% mutate(raw_cpw = raw_cost / (system_size_ac_kw * 1000),
+  reason = case_when(tpo == 1 ~ "Third-party owned: cost not reported",
+                     !is.na(total_system_cost) ~ "Customer-owned, cost present",
+                     is.na(raw_cost) ~ "Customer-owned, cost blank in the raw file",
+                     raw_cost <= 100 ~ "Customer-owned, set missing in step 3 (cost <= $100)",
+                     raw_cost > 1e6 ~ "Customer-owned, set missing in step 4 (cost > $1,000,000)",
+                     raw_cpw < 1 ~ "Customer-owned, set missing in step 19 (below $1 per watt AC)",
+                     raw_cpw > 15 ~ "Customer-owned, set missing in step 19 (above $15 per watt AC)",
+                     TRUE ~ "Customer-owned, other"))
+stopifnot(!any(m$reason == "Customer-owned, other"))
+lev <- c("Customer-owned, cost present", "Customer-owned, cost blank in the raw file", "Customer-owned, set missing in step 3 (cost <= $100)",
+         "Customer-owned, set missing in step 4 (cost > $1,000,000)", "Customer-owned, set missing in step 19 (below $1 per watt AC)",
+         "Customer-owned, set missing in step 19 (above $15 per watt AC)", "Third-party owned: cost not reported")
+cmw <- m %>% mutate(reason = factor(reason, lev)) %>% count(reason, after_cutoff, .drop = FALSE) %>%
+  tidyr::pivot_wider(names_from = after_cutoff, values_from = n, values_fill = 0) %>%
+  transmute(`Rows by cost status` = reason, `Before: rows (n)` = `0`, `Before: share of all rows (%)` = r2(100 * `0` / sum(d$after_cutoff == 0)),
+            `After: rows (n)` = `1`, `After: share of all rows (%)` = r2(100 * `1` / sum(d$after_cutoff == 1)),
+            `Total rows (n)` = `0` + `1`)
+cmw <- bind_rows(cmw, tibble(`Rows by cost status` = "Not in the processed file: blank Third Party Owned (dropped in step 6; see check 7c)",
+                             `Before: rows (n)` = 0, `Before: share of all rows (%)` = NA, `After: rows (n)` = nrow(blank), `After: share of all rows (%)` = NA,
+                             `Total rows (n)` = nrow(blank)),
+                 tibble(`Rows by cost status` = "All rows in the processed file", `Before: rows (n)` = sum(d$after_cutoff == 0), `Before: share of all rows (%)` = 100,
+                        `After: rows (n)` = sum(d$after_cutoff == 1), `After: share of all rows (%)` = 100, `Total rows (n)` = nrow(d)))
+show(cmw, "check_m_missing_values_where.csv", "Check M (where): rows by cost status and period")
+
+# Main results as analysed (missing excluded) and with the values set missing in steps 3, 4 and 19
+# put back (raw blanks cannot be put back). Third-party share: see check 7c for the 942 blank rows.
+co_all <- m %>% filter(tpo == 0)
+restored <- co_all %>% mutate(cost = ifelse(is.na(total_system_cost) & !is.na(raw_cost), raw_cost, total_system_cost), cpw = cost / (system_size_ac_kw * 1000)) %>% filter(!is.na(cost))
+asis <- co_all %>% filter(!is.na(total_system_cost)) %>% mutate(cost = total_system_cost, cpw = cost_per_watt_ac)
+eff <- function(x, label) x %>% group_by(after_cutoff) %>% summarise(rows = n(), med_cost = median(cost), med_cpw = median(cpw), med_size = median(system_size_ac_kw), .groups = "drop") %>% mutate(version = label)
+e <- bind_rows(eff(asis, "As analysed: values set missing are excluded"), eff(restored, "Values set missing in steps 3, 4 and 19 put back"),
+               eff(co_all %>% filter(is.na(total_system_cost)) %>% mutate(cost = NA_real_, cpw = NA_real_), "Customer-owned rows without a usable cost (size only)"))
+cme <- e %>% tidyr::pivot_wider(id_cols = version, names_from = after_cutoff, values_from = c(rows, med_cost, med_cpw, med_size)) %>%
+  transmute(Version = version, `Before: rows (n)` = rows_0, `Before: median total system cost ($)` = med_cost_0, `Before: median cost per watt AC` = r2(med_cpw_0),
+            `After: rows (n)` = rows_1, `After: median total system cost ($)` = med_cost_1, `After: median cost per watt AC` = r2(med_cpw_1),
+            `Change in median cost per watt AC` = r2(med_cpw_1 - med_cpw_0),
+            `Before: median system size (kW AC)` = r2(med_size_0), `After: median system size (kW AC)` = r2(med_size_1))
+show(cme, "check_m_missing_values_effect.csv", "Check M (effect): customer-owned medians with and without the values set missing")
