@@ -54,3 +54,8 @@ data/raw/*
 # (.git/hooks/pre-commit) blocks any commit containing a file over 50 MB.
 # The raw download is a zip, so zips are excluded too.
 *.zip
+
+# Processed data also stays out (it is an extract of the publisher's data;
+# License concern open). scripts/03_clean.R rebuilds it from data/raw.
+data/processed/*
+!data/processed/.gitkeep

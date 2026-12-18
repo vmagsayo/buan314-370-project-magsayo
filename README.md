@@ -13,4 +13,6 @@ Recorded presentation waived per Dr. Levkoff.
 
 SDG&E portion of the California DG Stats *Interconnected Applications* data set
 (https://www.californiadgstats.ca.gov/downloads/). The raw file is not stored in this
-repository; a download script in `scripts/` will fetch it into `data/raw/`.
+repository: `scripts/01_download.R` fetches it into `data/raw/`. The processed file is not
+stored either: `scripts/03_clean.R` rebuilds it in `data/processed/` from the raw file.
+Run the numbered scripts in order to reproduce both.
