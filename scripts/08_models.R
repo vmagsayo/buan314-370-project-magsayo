@@ -108,3 +108,34 @@ cmp <- data.frame(
   check.names = FALSE)
 write_csv(cmp, file.path(out_dir, "model_expectations_vs_estimates.csv"))
 cat("\nSaved: output/tables/model_expectations_vs_estimates.csv, model_2_classification_0_5.csv, model_2_fitted_range.csv\n")
+
+# ---- Scenarios (Part 8.5) -------------------------------------------------------------
+# Each scenario ZIP must be its own group in both models (not "Other", not missing);
+# otherwise the script stops and reports the ZIP's row counts. No ZIP is substituted.
+sc <- data.frame(customer = 1:3, system_size_ac_kw = c(5, 3, 10), after_cutoff = c(1, 0, 1),
+                 service_zip = c("92128", "92104", "92067"))
+for (z in sc$service_zip) {
+  ok1 <- z %in% levels(m1$dat$zip); ok2 <- z %in% levels(m2$dat$zip)
+  cat(sprintf("Scenario ZIP %s: Model 1 rows %d (own group: %s); Model 2 rows %d (own group: %s)\n", z,
+              sum(d1$service_zip == z), ok1, sum(d2$service_zip == z), ok2))
+  if (!ok1 || !ok2) stop("ZIP ", z, " is not its own group in both models; no substitute used.")
+}
+nd1 <- transform(sc, zip = factor(service_zip, levels = levels(m1$dat$zip)))
+nd2 <- transform(sc, zip = factor(service_zip, levels = levels(m2$dat$zip)))
+pi1 <- predict(m1$m, newdata = nd1, interval = "prediction", level = 0.95)
+p2s <- predict(m2$m, newdata = nd2)
+scen <- data.frame(
+  Customer = sc$customer, `System size (kW AC)` = sc$system_size_ac_kw,
+  Period = ifelse(sc$after_cutoff == 1, "After Apr 14, 2023", "On or before Apr 14, 2023"),
+  `ZIP code` = sc$service_zip,
+  `Model 1: predicted total system cost ($)` = round(pi1[, "fit"], 0),
+  `Model 1: 95% prediction interval, lower ($)` = round(pi1[, "lwr"], 0),
+  `Model 1: 95% prediction interval, upper ($)` = round(pi1[, "upr"], 0),
+  `Implied cost per watt AC ($/W)` = round(pi1[, "fit"] / (sc$system_size_ac_kw * 1000), 2),
+  `Implied $/W, interval lower` = round(pi1[, "lwr"] / (sc$system_size_ac_kw * 1000), 2),
+  `Implied $/W, interval upper` = round(pi1[, "upr"] / (sc$system_size_ac_kw * 1000), 2),
+  `Model 2: predicted probability third-party owned` = round(p2s, 4),
+  `Model 1 rows (n)` = nrow(d1), `Model 2 rows (n)` = nrow(d2), check.names = FALSE)
+write_csv(scen, file.path(out_dir, "model_scenarios.csv"))
+cat("\n=== Scenarios ===\n"); print(scen, row.names = FALSE)
+cat("Saved: output/tables/model_scenarios.csv\n")

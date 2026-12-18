@@ -1,0 +1,4 @@
+Customer,System size (kW AC),Period,ZIP code,Model 1: predicted total system cost ($),"Model 1: 95% prediction interval, lower ($)","Model 1: 95% prediction interval, upper ($)",Implied cost per watt AC ($/W),"Implied $/W, interval lower","Implied $/W, interval upper",Model 2: predicted probability third-party owned,Model 1 rows (n),Model 2 rows (n)
+1,5,"After Apr 14, 2023",92128,30976,7529,54424,6.2,1.51,10.88,0.3903,90477,127548
+2,3,"On or before Apr 14, 2023",92104,14847,-8608,38301,4.95,-2.87,12.77,0.1149,90477,127548
+3,10,"After Apr 14, 2023",92067,59434,35975,82893,5.94,3.6,8.29,0.2334,90477,127548

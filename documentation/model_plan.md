@@ -33,4 +33,10 @@ Numbers only. SE = conventional OLS standard error; robust = heteroskedasticity-
 
 ## What I conclude
 
-(To be written by the analyst.)
+A. Holding ZIP code and period constant, each additional kW is associated with about $4,280 in higher total cost, which falls within my expected range of $4,000–$5,000. A sales rep could use this as a rough pricing benchmark.
+
+B. Systems received after the cutoff had an estimated cost $6,668 higher than systems of the same size and ZIP code received before the cutoff, although this does not establish that NEM 3.0 caused the increase.
+
+C. Holding size and ZIP constant, third-party ownership was 21.5 percentage points more likely after the cutoff, suggesting that sales reps should give leasing and PPA options more attention.
+
+D. Both models are more useful for big-picture sales planning than individual customer decisions because the cost model has an RMSE of $11,953 and the leasing model correctly identifies only 17% of third-party-owned systems.
