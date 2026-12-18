@@ -65,7 +65,7 @@ Every row in these three tables is built from at least 30 rows, so nothing needs
 
 If the chosen range has no rows on one side of the cutoff (for example 2024–2025 has no before-period rows), that column says "no applications in this period for the chosen range".
 
-**Why whole-year ranges and not any two dates.** A median can't be built from other medians, so the page can't combine stored pieces into a new range. Every combination it can show must be precomputed. Allowing any start and end month would mean 1,770 ranges, which is too large. Whole years (21 ranges) keep the file small. A finer option (half-years: 66 ranges) is possible if you want it, at roughly three times the size.
+**Why whole-year ranges and not any two dates.** A median can't be built from other medians, so the page can't combine stored pieces into a new range. Every combination it can show must be precomputed. Allowing any start and end month would mean 1,770 ranges, which is too large. Whole years (21 ranges) keep the file small. Decision (2026-12-18): keep whole-year ranges. Half-years (66 ranges, about three times the size) were considered and not chosen.
 
 ## Summary tables to build (`scripts/08_html_data.R`)
 
