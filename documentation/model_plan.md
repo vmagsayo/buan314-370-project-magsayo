@@ -40,3 +40,26 @@ B. Systems received after the cutoff had an estimated cost $6,668 higher than sy
 C. Holding size and ZIP constant, third-party ownership was 21.5 percentage points more likely after the cutoff, suggesting that sales reps should give leasing and PPA options more attention.
 
 D. Both models are more useful for big-picture sales planning than individual customer decisions because the cost model has an RMSE of $11,953 and the leasing model correctly identifies only 17% of third-party-owned systems.
+
+## Scenarios
+
+Predictions from scripts/08_models.R, saved in output/tables/model_scenarios.csv (Model 1 n = 90,477; Model 2 n = 127,548).
+
+| Customer | Size | Period | ZIP | Predicted total cost | 95% prediction interval | Implied $/W AC (interval) | Predicted probability third-party owned |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 kW | After | 92128 | $30,976 | $7,529 to $54,424 | $6.20 ($1.51 to $10.88) | 0.3903 |
+| 2 | 3 kW | Before | 92104 | $14,847 | −$8,608 to $38,301 | $4.95 (−$2.87 to $12.77) | 0.1149 |
+| 3 | 10 kW | After | 92067 | $59,434 | $35,975 to $82,893 | $5.94 ($3.60 to $8.29) | 0.2334 |
+
+E. Customer 1 has a predicted third-party ownership probability of 39% compared to 23% for Customer 3, so a sales rep could give leasing more attention with Customer 1 and emphasize purchase options with Customer 3 while still presenting both options.
+
+F. With 95% prediction intervals extending roughly $23,500 above and below each estimate, the cost model is better suited for rough pricing benchmarks than actual customer quotes, which should account for site-specific installation costs.
+
+## Model limitations
+
+Factual notes compiled by Claude Code.
+
+- Customer 2's 95% prediction interval lower bound is negative (−$8,608).
+- The prediction intervals assume equal error variance, but the robust SE on size is about 3.5× the usual SE (45.28 vs 12.90), so the error spread is not equal across system sizes.
+- The LPM has 1,455 fitted values below 0 (1.14%; minimum −0.4398).
+- At a 0.5 threshold the LPM's accuracy is 75.02% (95,683 of 127,548), against 73.40% (93,625 of 127,548) for always predicting customer-owned.
