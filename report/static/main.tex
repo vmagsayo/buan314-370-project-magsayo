@@ -11,9 +11,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{graphicx}
+\usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{float}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
 \usepackage{caption}
@@ -36,7 +38,7 @@
 \vspace{0.4cm}
 {\large December 2026\par}
 \vfill
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lp{0.7\textwidth}@{}}
 Repository: & \url{https://github.com/vmagsayo/buan314-370-project-magsayo} \\
 Interactive report: & \url{https://vmagsayo.github.io/buan314-370-project-magsayo/} \\
 This report (PDF): & \url{https://github.com/vmagsayo/buan314-370-project-magsayo/blob/main/report/main.pdf} \\
@@ -232,8 +234,10 @@ Both models are ordinary least squares regressions fitted by \texttt{scripts/08\
 
 The fitted equations (saved in \texttt{output/tables/model\_equations.csv}) are:
 \begin{align*}
-\text{Model 1:}\quad \widehat{\text{Total system cost}} &= \text{1,769.48} + \text{4,280.01}\times\text{Size (kW AC)} + \text{6,668.00}\times\text{After cutoff} + \text{ZIP effect},\\
-\text{Model 2:}\quad \widehat{P(\text{third-party owned})} &= \text{0.2306} - \text{0.0116}\times\text{Size (kW AC)} + \text{0.2146}\times\text{After cutoff} + \text{ZIP effect},
+\text{Model 1:}\quad \widehat{\text{Total system cost}} &= \text{1,769.48} + \text{4,280.01}\times\text{Size (kW AC)}\\
+&\quad + \text{6,668.00}\times\text{After cutoff} + \text{ZIP effect},\\
+\text{Model 2:}\quad \widehat{P(\text{third-party owned})} &= \text{0.2306} - \text{0.0116}\times\text{Size (kW AC)}\\
+&\quad + \text{0.2146}\times\text{After cutoff} + \text{ZIP effect},
 \end{align*}
 where After cutoff is 1 for applications received after April 14, 2023 and 0 otherwise, and the ZIP effect is 0 for the reference ZIP code 91901 and the ZIP code's coefficient otherwise (101 other ZIP groups in Model~1 and 104 in Model~2; all are in the coefficient tables in \texttt{output/tables}).
 

@@ -27,7 +27,7 @@ tex <- function(x) {
   rep <- c("\u00d7" = "$\\\\times$", "\u00f7" = "$\\\\div$", "\u2013" = "--", "\u2014" = "---", "\u2192" = "$\\\\rightarrow$",
            "\u2264" = "$\\\\le$", "\u2265" = "$\\\\ge$", "\u201c" = "``", "\u201d" = "''", "\u2018" = "`", "\u2019" = "'", "\u2026" = "\\\\ldots{}", "\u2212" = "$-$")
   for (k in names(rep)) x <- gsub(k, rep[[k]], x, fixed = FALSE)
-  x <- gsub("->", "$\\\\rightarrow$", x, fixed = TRUE)
+  x <- gsub("->", "$\\rightarrow$", x, fixed = TRUE)   # fixed = TRUE: the replacement is literal, so one backslash
   bad <- grepl("[^\\x01-\\x7F]", x, perl = TRUE)
   if (any(bad)) stop("Non-ASCII character left in: ", x[bad][1])
   x
@@ -75,9 +75,9 @@ write_tex(c("{\\scriptsize\\setlength{\\tabcolsep}{3pt}",
 # ---- Wrangling log ---------------------------------------------------------------------
 wl <- md_table(file.path("documentation", "wrangling_log.md"))
 stopifnot(nrow(wl) == 19, identical(names(wl), c("Step", "What changed", "Why", "Rows before", "Rows after", "Script")))
-head_wl <- "Step & What changed & Why (decision) & Rows before & Rows after \\\\"
+head_wl <- "Step & What changed & Why (decision) & \\hd{Rows\\\\before} & \\hd{Rows\\\\after} \\\\"
 rows_wl <- sprintf("%s & %s & %s & %s & %s \\\\", tex(wl$Step), tex(wl$`What changed`), tex(wl$Why), tex(wl$`Rows before`), tex(wl$`Rows after`))
-write_tex(c("{\\scriptsize",
-  longtab("@{}r p{0.40\\textwidth} p{0.33\\textwidth} r r@{}", head_wl, rows_wl,
+write_tex(c("{\\scriptsize\\setlength{\\tabcolsep}{4pt}",
+  longtab("@{}r p{0.37\\textwidth} p{0.31\\textwidth} r r@{}", head_wl, rows_wl,
           "Wrangling log, from \\texttt{documentation/wrangling\\_log.md}. Every step was run by \\texttt{scripts/03\\_clean.R}.", "tab:wrangling"),
   "}"), "appendix_wrangling.tex")

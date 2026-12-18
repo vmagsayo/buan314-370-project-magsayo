@@ -1,13 +1,13 @@
 % Written by scripts/11_report_appendix.R from the project documentation; do not edit by hand.
-{\scriptsize
-\begin{longtable}{@{}r p{0.40\textwidth} p{0.33\textwidth} r r@{}}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}r p{0.37\textwidth} p{0.31\textwidth} r r@{}}
 \caption{Wrangling log, from \texttt{documentation/wrangling\_log.md}. Every step was run by \texttt{scripts/03\_clean.R}.}\label{tab:wrangling}\\
 \toprule
-Step & What changed & Why (decision) & Rows before & Rows after \\
+Step & What changed & Why (decision) & \hd{Rows\\before} & \hd{Rows\\after} \\
 \midrule
 \endfirsthead
 \toprule
-Step & What changed & Why (decision) & Rows before & Rows after \\
+Step & What changed & Why (decision) & \hd{Rows\\before} & \hd{Rows\\after} \\
 \midrule
 \endhead
 \bottomrule
@@ -20,8 +20,8 @@ Step & What changed & Why (decision) & Rows before & Rows after \\
 6 & Dropped rows with blank Third Party Owned (all nonNEMPV) & Approved (6B): they don't have the information needed for my analysis. & 128,490 & 127,548 \\
 7 & No change: placeholder text exists only in columns that step 10 removes & Approved (7C), recommended option. & 127,548 & 127,548 \\
 8 & No change to values: Installer Name is removed in step 10 rather than standardized & Approved (8C), recommended option: not used by any statement or model. & 127,548 & 127,548 \\
-9 & Dropped 4 columns: Installer Phone, Installer City, Installer Zip, CSLB Number (columns 122 $\\rightarrow$ 118) & Approved (9A), recommended option: privacy plan from the scorecard. & 127,548 & 127,548 \\
-10 & Kept 7 columns: Application Id, Total System Cost, Cost/Watt, Third Party Owned, System Size AC, App Received Date, Service Zip (columns 118 $\\rightarrow$ 7) & Approved (10A), recommended option. & 127,548 & 127,548 \\
+9 & Dropped 4 columns: Installer Phone, Installer City, Installer Zip, CSLB Number (columns 122 $\rightarrow$ 118) & Approved (9A), recommended option: privacy plan from the scorecard. & 127,548 & 127,548 \\
+10 & Kept 7 columns: Application Id, Total System Cost, Cost/Watt, Third Party Owned, System Size AC, App Received Date, Service Zip (columns 118 $\rightarrow$ 7) & Approved (10A), recommended option. & 127,548 & 127,548 \\
 11 & Stored Service Zip as a category (factor, 115 ZIP codes) & Approved (11A), recommended option. & 127,548 & 127,548 \\
 12 & Renamed the 7 columns to snake\_case (see codebook) & Approved (12A), recommended option. & 127,548 & 127,548 \\
 13 & Types set: application\_id and third\_party\_owned text; total\_system\_cost, cost\_per\_watt and system\_size\_ac\_kw numeric; app\_received\_date date; service\_zip factor & Approved (13A), recommended option. & 127,548 & 127,548 \\
@@ -29,7 +29,7 @@ Step & What changed & Why (decision) & Rows before & Rows after \\
 15 & Created tpo (1 if Third Party Owned = Yes, 0 if No) & Approved (15A), recommended option. & 127,548 & 127,548 \\
 16 & Created cost\_per\_watt\_ac = total\_system\_cost / (system\_size\_ac\_kw x 1,000), dollars per watt AC & Approved (16A), recommended option. & 127,548 & 127,548 \\
 17 & Created received\_year and received\_month from app\_received\_date & Approved (17A), recommended option. & 127,548 & 127,548 \\
-18 & Dropped the publisher's cost\_per\_watt column (columns 12 $\\rightarrow$ 11) & Approved (18A): redundant with cost\_per\_watt\_ac, and it includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis. & 127,548 & 127,548 \\
+18 & Dropped the publisher's cost\_per\_watt column (columns 12 $\rightarrow$ 11) & Approved (18A): redundant with cost\_per\_watt\_ac, and it includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis. & 127,548 & 127,548 \\
 19 & Set total\_system\_cost and cost\_per\_watt\_ac to missing on customer-owned rows with cost per watt AC below \$1 (1862) or above \$15 (959); rows kept & Approved (19A): unrealistic prices could skew my regression, but the ownership data is still useful. & 127,548 & 127,548 \\
 \end{longtable}
 }
