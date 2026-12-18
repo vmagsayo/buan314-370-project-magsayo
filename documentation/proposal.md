@@ -32,7 +32,7 @@ A residential solar sales manager wants to determine how many sales rep hours pe
 | Size | Pass | 128,225 rows in scope. | |
 | Variable mix | Pass | Numeric: Total System Cost, System Size AC, Cost/Watt. Categorical: Third Party Owned (Yes/No), Service Zip, Installer Name. | |
 | Correlation | Pass | Total System Cost vs System Size AC r = 0.662 (n = 93,383, customer-owned rows); Third Party Owned vs after cutoff r = 0.238 (n = 127,332). | |
-| Documentation | Concern | The Read Me dates from 2020; the NBT and Interconnection Program codes are undefined. | Use the current Data Key and ask the support address. |
+| Documentation | Concern | The current Read Me is dated 03-03-2025 and the Data Key 12-03-2026. Checked in the current Data Key: "NBT" (one of three NEM Tariff values in the SDG&E file, 67,576 rows) is not defined; it appears only in passing in an SCE inverter note. None of the 35 Interconnection Program codes in the SDG&E file has a definition; a few names (NEM-V, RES-BCT, SOMAH) are mentioned in other fields' notes but no code list is given. | Ask the support address (dgstats@energy-solution.com) for the NEM Tariff and Interconnection Program code definitions. |
 | Provenance | Pass | SDG&E collects applications; utilities submit them monthly to Energy Solutions, which publishes them for the CPUC under Decision D.14-11-001 (downloads page). | |
 | Privacy and ethics | Concern | The file includes installer phone, city, zip and CSLB number. | These columns are dropped at load. |
 | Room to grow | Concern | Rep hours, close rates and gross profit per deal are not in the data. | They would come from the installer's own records. |
