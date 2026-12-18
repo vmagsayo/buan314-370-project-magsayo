@@ -16,9 +16,9 @@ CLAUDE.md says the interactive report is "one hand-written HTML file with its CS
 | crosstalk (linked filters between widgets) | Not used | Works only through htmlwidgets, so same conflict. It also ships the row-level data to the browser, which breaks the data rule below. |
 | **Hand-written `docs/index.html` with inline CSS, inline JavaScript and inline SVG charts** | **Planned** | Meets CLAUDE.md, has no outside libraries, and can hold only aggregated tables. |
 
-- **R's role.** R builds only the data. A numbered script (`scripts/08_html_data.R`) writes the aggregated tables as JSON with **jsonlite**, which is already installed.
+- **R's role.** R builds only the data. A numbered script (`scripts/09_html_data.R`) writes the aggregated tables as JSON with **jsonlite**, which is already installed.
 - **Where the data goes.** The script then pastes the JSON between two markers inside `docs/index.html`, the same way `01_download.R` fills `data_provenance.md`:
-  - `<!-- BEGIN DATA 08_html_data.R -->` … `<!-- END DATA -->`
+  - `<!-- BEGIN DATA 09_html_data.R -->` … `<!-- END DATA -->`
   - The data sits inside `<script type="application/json">` blocks.
   - Everything else in the file is written by hand.
 - **Colors.** They come from `docs/project_colors.css`. Because the report must be one file, its `:root { … }` block is copied into the page's `<style>` (also between markers, by the same script), so the colors match the R figures exactly.
@@ -28,7 +28,7 @@ CLAUDE.md says the interactive report is "one hand-written HTML file with its CS
 
 The license is scored CONCERN, so:
 
-1. **Aggregated tables only.** The HTML contains only aggregated summary tables built by `scripts/08_html_data.R`. There is no row-level data: no application IDs, dates or single-row values.
+1. **Aggregated tables only.** The HTML contains only aggregated summary tables built by `scripts/09_html_data.R`. There is no row-level data: no application IDs, dates or single-row values.
 2. **Small groups hidden.** Any cell built from fewer than 30 rows is not written to the file at all. The page shows "too few applications" in its place, so suppressed numbers can't be recovered from the page source.
 3. **Cost medians hidden separately.** Cost and $/W medians use only customer-owned rows that have a cost. They are hidden when that count is under 30, even if the cell's total row count is 30 or more.
 4. **Third-party systems.** When ownership = third-party, the cost and $/W boxes show the note "Cost is not reported for third-party-owned systems" instead of blanks. Size and counts are still shown.
@@ -54,7 +54,7 @@ Every row in these three tables is built from at least 30 rows, so nothing needs
 | ZIP code | All, or one of 115 ZIPs (type-ahead box) |
 | Size band (kW AC) | All, or 2 kW bands 0–2 … 22–24, plus "24 and over" (13 bands) |
 | Ownership | All, customer-owned, third-party owned |
-| Received-date range | Start year and end year, 2021 (Sep–Dec) to 2026 (Jan–Jul): 21 possible ranges |
+| Received-date range | Start year and end year, whole years only, labelled 2021 (Sep–Dec), 2022, 2023, 2024, 2025, 2026 (Jan–Jul): 21 possible ranges |
 
 **Output:** two columns, before vs after the cutoff (on or before Apr 14, 2023 / after). Each column shows:
 - applications (n)
@@ -67,7 +67,7 @@ If the chosen range has no rows on one side of the cutoff (for example 2024–20
 
 **Why whole-year ranges and not any two dates.** A median can't be built from other medians, so the page can't combine stored pieces into a new range. Every combination it can show must be precomputed. Allowing any start and end month would mean 1,770 ranges, which is too large. Whole years (21 ranges) keep the file small. Decision (2026-12-18): keep whole-year ranges. Half-years (66 ranges, about three times the size) were considered and not chosen.
 
-## Summary tables to build (`scripts/08_html_data.R`)
+## Summary tables to build (`scripts/09_html_data.R`)
 
 | Table | Rows × columns | Notes |
 |---|---|---|
@@ -96,7 +96,7 @@ For comparison, the same page built with plotly and htmlwidgets would be about 5
 
 ## Steps for Part 11
 
-1. Write `scripts/08_html_data.R`. It builds the four tables, applies the 30-row rule, and fills the data and color markers in `docs/index.html`.
+1. Write `scripts/09_html_data.R`. It builds the four tables, applies the 30-row rule, and fills the data and color markers in `docs/index.html`.
 2. Hand-write `docs/index.html`: layout, the three SVG figures, the explorer, the captions, and the third-party cost note.
 3. Check in a browser:
    - the numbers match `output/tables` for a sample of cells;

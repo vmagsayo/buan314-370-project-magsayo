@@ -1,0 +1,7 @@
+#,Pre-model expectation (verbatim),Estimate (SE; robust SE)
+1,"I expect total cost to increase by roughly $4,000–$5,000 for every additional kW of system size.","Model 1, system size: $4,280.01 per kW AC (SE 12.90; robust 45.28)"
+2,"Holding system size constant, I expect total cost to be higher after the cutoff.","Model 1, after_cutoff: $6,668.00 (SE 97.00; robust 112.06)"
+3,I expect larger systems to be less likely to be third-party owned since leased systems were generally smaller.,"Model 2, system size: -1.162 percentage points per kW AC (SE 0.038; robust 0.036)"
+4,"Holding system size constant, I expect the probability of third-party ownership to increase by around 20–25 percentage points after the cutoff.","Model 2, after_cutoff: 21.45 percentage points (SE 0.259; robust 0.284)"
+5,"Use just the after-cutoff indicator because the leasing trend fluctuates over time, and a straight monthly trend could misrepresent that pattern.",Specification choice: both models use after_cutoff (0/1) and no month trend.
+6,Include ZIP dummies in both models to account for geographic differences in pricing and ownership preferences and stay consistent with my predictive problem statement.,"Specification choice: Model 1 has 102 ZIP groups (reference 91901; 14 ZIPs, 164 rows in Other); Model 2 has 105 ZIP groups (reference 91901; 11 ZIPs, 153 rows in Other)."

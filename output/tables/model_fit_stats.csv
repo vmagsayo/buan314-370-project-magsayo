@@ -1,0 +1,3 @@
+model,outcome,rows_n,coefficients,zip_groups,reference_zip,zips_in_other,rows_in_other,r_squared,adj_r_squared,rmse
+Model 1: total system cost (OLS),total_system_cost,90477,104,102,91901,14,164,0.5914,0.5909,11952.9
+Model 2: third-party owned (linear probability model),tpo,127548,107,105,91901,11,153,0.1227,0.122,0.413853

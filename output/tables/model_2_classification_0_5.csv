@@ -1,0 +1,4 @@
+Actual,Predicted 0 (fitted < 0.5),Predicted 1 (fitted >= 0.5),Total
+Customer-owned (tpo = 0),89924,3701,93625
+Third-party owned (tpo = 1),28164,5759,33923
+Total,118088,9460,127548
