@@ -102,7 +102,7 @@ For comparison, the same page built with plotly and htmlwidgets would be about 5
    - the numbers match `output/tables` for a sample of cells;
    - no cell under 30 rows appears;
    - the file contains no application IDs or dates.
-4. Turn on GitHub Pages from `/docs`. This creates something on GitHub, so I'll ask first.
+4. Turn on GitHub Pages from `/docs`. This creates something on GitHub, so I'll ask first. (done: Pages turned on Dec 18, see as-built section)
 
 ## As built (Part 11)
 
