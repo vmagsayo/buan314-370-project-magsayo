@@ -1,0 +1,2 @@
+Check,Mean predicted probability,Share of rows with tpo = 1,Third-party rows (n),Rows (n),Difference
+Model 2: mean predicted probability vs share of third-party rows,0.265963,0.265963,33923,127548,-1.93e-14

@@ -63,3 +63,29 @@ Factual notes compiled by Claude Code.
 - The prediction intervals assume equal error variance, but the robust SE on size is about 3.5× the usual SE (45.28 vs 12.90), so the error spread is not equal across system sizes.
 - The LPM has 1,455 fitted values below 0 (1.14%; minimum −0.4398).
 - At a 0.5 threshold the LPM's accuracy is 75.02% (95,683 of 127,548), against 73.40% (93,625 of 127,548) for always predicting customer-owned.
+
+## Fitted equations, checks and model figures
+
+Factual notes compiled by Claude Code from scripts/08_models.R (no interpretation).
+
+**Fitted equations** (output/tables/model_equations.csv):
+
+- Model 1 (OLS) (n = 90,477): Predicted total system cost (US dollars) = 1,769.48 + 4,280.01 x System size (kW AC) + 6,668.00 x Received after April 14, 2023 (1 = yes) + ZIP code effect (ZIP 91901 = 0; 101 other ZIP groups, see the coefficient table). ZIP effects: output/tables/model_1_total_system_cost_coefficients.csv.
+- Model 2 (linear probability model) (n = 127,548): Predicted probability third-party owned = 0.2306 - 0.0116 x System size (kW AC) + 0.2146 x Received after April 14, 2023 (1 = yes) + ZIP code effect (ZIP 91901 = 0; 104 other ZIP groups, see the coefficient table). ZIP effects: output/tables/model_2_tpo_lpm_coefficients.csv.
+
+**Worked prediction by hand** (first row of each model's data; output/tables/model_check_worked_prediction.csv):
+
+| Model | Size (kW AC) | After cutoff | ZIP | Intercept | Size term | After-cutoff term | ZIP term | By hand | From script | Actual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Model 1 | 9.555 | 0 | 91935 | 1769.48 | 40895.53 | 0 | 1273.02 | 43938.03 | 43938.03 | 56980 |
+| Model 2 | 9.555 | 0 | 91935 | 0.2306 | -0.1111 | 0 | 0.0419 | 0.1614 | 0.1614 | 0 |
+
+**Mean predicted probability vs share** (output/tables/model_check_mean_probability.csv): mean Model 2 prediction 0.265963 vs share of third-party rows 0.265963 (33,923 of 127,548); difference -1.93e-14.
+
+**Scenario range flags** (output/tables/model_scenarios.csv):
+
+- Customer 1: Model 1 no (ZIP and period: 560 rows, sizes 0.65-29.91 kW AC); Model 2 no (ZIP and period: 1127 rows, sizes 0.33-29.91 kW AC).
+- Customer 2: Model 1 no (ZIP and period: 670 rows, sizes 0.90-42.70 kW AC); Model 2 no (ZIP and period: 759 rows, sizes 0.90-42.70 kW AC).
+- Customer 3: Model 1 no (ZIP and period: 188 rows, sizes 1.40-45.45 kW AC); Model 2 no (ZIP and period: 213 rows, sizes 0.87-45.45 kW AC).
+
+**Model figures** (output/figures): fig_07_model1_predicted_vs_actual, fig_08_model1_errors_vs_predicted, fig_09_model2_probability_by_actual. Figures 7–8 show 2-D bins of $2,000 × $2,000 and Figure 9 bins 0.02 wide; bins with fewer than 30 rows are not drawn (the HTML data rule). Titles are descriptive, not findings.

@@ -1,0 +1,3 @@
+Model,System size (kW AC),After cutoff (1 = yes),ZIP group,Intercept,Size term (slope x size),After-cutoff term,ZIP term,Prediction by hand (sum),Prediction from the script,Actual value
+Model 1,9.555,0,91935,1769.48,40895.53,0,1273.02,43938.03,43938.03,56980
+Model 2,9.555,0,91935,0.2306,-0.1111,0,0.0419,0.1614,0.1614,0

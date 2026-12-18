@@ -140,3 +140,108 @@ scen <- data.frame(
 write_csv(scen, file.path(out_dir, "model_scenarios.csv"))
 cat("\n=== Scenarios ===\n"); print(scen, row.names = FALSE)
 cat("Saved: output/tables/model_scenarios.csv\n")
+
+# ---- Out-of-range flag for the scenarios (Prompt 8.4) ----------------------------------
+# A scenario reaches beyond the data if its size is outside the sizes seen in that
+# model's data, or outside the sizes seen for its ZIP in its period.
+flag_range <- function(dat, s) {
+  all_r <- range(dat$system_size_ac_kw)
+  zp <- dat$system_size_ac_kw[dat$service_zip == s$service_zip & dat$after_cutoff == s$after_cutoff]
+  out <- c(if (s$system_size_ac_kw < all_r[1] || s$system_size_ac_kw > all_r[2]) sprintf("size outside %.2f-%.2f kW AC overall", all_r[1], all_r[2]),
+           if (!length(zp)) "no rows for this ZIP and period"
+           else if (s$system_size_ac_kw < min(zp) || s$system_size_ac_kw > max(zp)) sprintf("size outside %.2f-%.2f kW AC for this ZIP and period (n = %d)", min(zp), max(zp), length(zp)))
+  if (length(out)) paste("yes:", paste(out, collapse = "; ")) else sprintf("no (ZIP and period: %d rows, sizes %.2f-%.2f kW AC)", length(zp), min(zp), max(zp))
+}
+scen$`Model 1: outside data range?` <- sapply(seq_len(nrow(sc)), function(i) flag_range(d1, sc[i, ]))
+scen$`Model 2: outside data range?` <- sapply(seq_len(nrow(sc)), function(i) flag_range(d2, sc[i, ]))
+write_csv(scen, file.path(out_dir, "model_scenarios.csv"))
+cat("\n=== Scenario range flags ===\n"); print(scen[, c("Customer", "Model 1: outside data range?", "Model 2: outside data range?")], row.names = FALSE)
+
+# ---- Fitted equations ---------------------------------------------------------------
+eq_num <- function(x, d) formatC(abs(x), format = "f", digits = d, big.mark = ",")
+eq_sign <- function(x) if (x < 0) "-" else "+"
+make_eq <- function(r, lhs, d) {
+  b0 <- g(r, "(Intercept)")$estimate; b1 <- g(r, "system_size_ac_kw")$estimate; b2 <- g(r, "after_cutoff")$estimate
+  sprintf("%s = %s %s %s x System size (kW AC) %s %s x Received after April 14, 2023 (1 = yes) + ZIP code effect (ZIP %s = 0; %d other ZIP groups, see the coefficient table)",
+          lhs, eq_num(b0, d), eq_sign(b1), eq_num(b1, d), eq_sign(b2), eq_num(b2, d), r$fit$reference_zip, r$fit$zip_groups - 1)
+}
+eqs <- data.frame(Model = c("Model 1 (OLS)", "Model 2 (linear probability model)"),
+  `Fitted equation` = c(make_eq(m1, "Predicted total system cost (US dollars)", 2), make_eq(m2, "Predicted probability third-party owned", 4)),
+  `ZIP effects saved in` = c("output/tables/model_1_total_system_cost_coefficients.csv", "output/tables/model_2_tpo_lpm_coefficients.csv"),
+  `Rows (n)` = c(m1$fit$rows_n, m2$fit$rows_n), check.names = FALSE)
+write_csv(eqs, file.path(out_dir, "model_equations.csv"))
+cat("\n=== Fitted equations ===\n"); cat(eqs$`Fitted equation`, sep = "\n")
+
+# ---- Checks: worked prediction for one row, and mean prediction vs share (8.2-8.3) --------
+# The row checked is the first row of each model's data (processed-file order).
+worked <- function(r, digits, label) {
+  x <- r$dat[1, ]; z <- as.character(x$zip)
+  b <- setNames(r$coefs_raw$estimate, r$coefs_raw$term)
+  bz <- if (z == levels(r$dat$zip)[1]) 0 else b[[paste("ZIP", z)]]
+  parts <- c(b[["(Intercept)"]], b[["system_size_ac_kw"]] * x$system_size_ac_kw, b[["after_cutoff"]] * x$after_cutoff, bz)
+  data.frame(Model = label, `System size (kW AC)` = x$system_size_ac_kw, `After cutoff (1 = yes)` = x$after_cutoff, `ZIP group` = z,
+    `Intercept` = round(parts[1], digits), `Size term (slope x size)` = round(parts[2], digits),
+    `After-cutoff term` = round(parts[3], digits), `ZIP term` = round(parts[4], digits),
+    `Prediction by hand (sum)` = round(sum(parts), digits), `Prediction from the script` = round(unname(fitted(r$m)[1]), digits),
+    `Actual value` = x[[if (grepl("^Model 1", label)) "total_system_cost" else "tpo"]], check.names = FALSE)
+}
+chk <- rbind(worked(m1, 2, "Model 1"), worked(m2, 4, "Model 2"))
+stopifnot(all(abs(chk$`Prediction by hand (sum)` - chk$`Prediction from the script`) < 1e-6 * pmax(1, abs(chk$`Prediction from the script`))))
+write_csv(chk, file.path(out_dir, "model_check_worked_prediction.csv"))
+mp <- data.frame(Check = "Model 2: mean predicted probability vs share of third-party rows",
+  `Mean predicted probability` = round(mean(p2), 6), `Share of rows with tpo = 1` = round(mean(y), 6),
+  `Third-party rows (n)` = sum(y), `Rows (n)` = length(y), `Difference` = signif(mean(p2) - mean(y), 3), check.names = FALSE)
+write_csv(mp, file.path(out_dir, "model_check_mean_probability.csv"))
+cat("\n=== Worked prediction (first row of each model's data) ===\n"); print(chk, row.names = FALSE)
+cat("\n=== Mean predicted probability vs share ===\n"); print(mp, row.names = FALSE)
+
+# ---- Model figures (Part 8 table) ------------------------------------------------------
+# Figures 7-8 use 2-D bins (counts of rows per cell) because 90,477 points overlap; bins
+# with fewer than 30 rows are not drawn, matching the HTML data rule. Figure 9 is a
+# histogram of Model 2's fitted values for the actual customer-owned and third-party rows.
+source(file.path("scripts", "fig_style.R"))
+f1 <- data.frame(pred = fitted(m1$m), actual = m1$dat$total_system_cost); f1$err <- f1$actual - f1$pred
+bin2 <- function(x, y, wx, wy) {
+  b <- data.frame(bx = floor(x / wx) * wx + wx / 2, by = floor(y / wy) * wy + wy / 2) %>% count(bx, by, name = "rows")
+  b
+}
+b7 <- bin2(f1$pred, f1$actual, 2000, 2000); b8 <- bin2(f1$pred, f1$err, 2000, 2000)
+shown7 <- b7 %>% filter(rows >= 30); shown8 <- b8 %>% filter(rows >= 30)
+# Saved tables keep only bins with 30+ rows (no near-single-row values in committed outputs)
+write_csv(shown7, file.path(out_dir, "model_fig07_bins.csv")); write_csv(shown8, file.path(out_dir, "model_fig08_bins.csv"))
+lims <- c(0, 70000)
+bin_scale <- scale_fill_gradient(low = "#D9D9D9", high = project_colors[["neutral"]], trans = "log10", labels = scales::comma, name = "Rows per bin")
+p7 <- ggplot(shown7, aes(bx, by, fill = rows)) + geom_tile(width = 2000, height = 2000) +
+  geom_abline(slope = 1, intercept = 0, colour = project_colors[["period_after"]], linewidth = 0.8) +
+  bin_scale + coord_equal(xlim = lims, ylim = lims) +
+  scale_x_continuous(labels = scales::dollar) + scale_y_continuous(labels = scales::dollar) +
+  labs(title = sprintf("Model 1: predicted vs. actual total system cost (R-squared %.3f, RMSE $%s)", m1$fit$r_squared, format(round(m1$fit$rmse), big.mark = ",")),
+       x = "Predicted total system cost (US dollars)", y = "Total system cost reported by the applicant (US dollars)",
+       caption = caption_rows(sum(shown7$rows), sprintf("Customer-owned rows with a cost; $2,000 x $2,000 bins with at least 30 rows (%s of %s rows); axes cut at $70,000. Orange line: predicted = actual.",
+                 format(sum(shown7$rows), big.mark = ","), format(nrow(f1), big.mark = ",")))) +
+  theme_project() + theme(legend.position = "right", legend.title = element_text(size = rel(0.75)))
+save_fig(p7, 7, "model1_predicted_vs_actual", 6.2)
+p8 <- ggplot(shown8, aes(bx, by, fill = rows)) + geom_tile(width = 2000, height = 2000) +
+  geom_hline(yintercept = 0, colour = project_colors[["period_after"]], linewidth = 0.8) +
+  bin_scale + coord_cartesian(xlim = lims, ylim = c(-50000, 50000)) +
+  scale_x_continuous(labels = scales::dollar) + scale_y_continuous(labels = scales::dollar) +
+  labs(title = "Model 1: prediction errors (actual minus predicted) against predicted total system cost",
+       x = "Predicted total system cost (US dollars)", y = "Prediction error, actual minus predicted (US dollars)",
+       caption = caption_rows(sum(shown8$rows), sprintf("Customer-owned rows with a cost; $2,000 x $2,000 bins with at least 30 rows (%s of %s rows); axes cut at $70,000 and +/-$50,000. Orange line: error = 0.",
+                 format(sum(shown8$rows), big.mark = ","), format(nrow(f1), big.mark = ",")))) +
+  theme_project() + theme(legend.position = "right", legend.title = element_text(size = rel(0.75)))
+save_fig(p8, 8, "model1_errors_vs_predicted", 5)
+f9 <- data.frame(p = p2, owner = owner_label(y)) %>% mutate(bin = floor(p / 0.02) * 0.02 + 0.01) %>% count(owner, bin, name = "rows")
+f9_hidden <- sum(f9$rows[f9$rows < 30]); f9 <- f9 %>% filter(rows >= 30)   # bins under 30 rows not drawn or saved
+write_csv(f9, file.path(out_dir, "model_fig09_bins.csv"))
+p9 <- ggplot(f9, aes(bin, rows, fill = owner)) + geom_col(width = 0.02) +
+  geom_vline(xintercept = 0, colour = project_colors[["neutral"]], linewidth = 0.5) +
+  geom_vline(xintercept = 0.5, colour = project_colors[["neutral"]], linetype = "dashed", linewidth = 0.5) +
+  facet_wrap(~owner, ncol = 1, scales = "free_y") + scale_fill_manual(values = owner_colors, guide = "none") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Model 2: predicted probability of third-party ownership, by actual ownership",
+       x = "Predicted probability third-party owned (Model 2, linear probability model)", y = "Rows (n)",
+       caption = caption_rows(sum(f9$rows), sprintf("Bins 0.02 wide; bins with fewer than 30 rows not drawn (%s rows). Dashed line: 0.5 threshold. %s rows (%.2f%%) have a predicted value below 0; none is above 1. Customer-owned n = %s; third-party owned n = %s.",
+                 format(f9_hidden, big.mark = ","), format(sum(p2 < 0), big.mark = ","), 100 * mean(p2 < 0), format(sum(y == 0), big.mark = ","), format(sum(y == 1), big.mark = ",")))) +
+  theme_project()
+save_fig(p9, 9, "model2_probability_by_actual", 5.4)
