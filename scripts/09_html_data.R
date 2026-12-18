@@ -1,6 +1,7 @@
 # 09_html_data.R
 # Builds the aggregated summary tables for the interactive report and writes them,
-# as JSON, into docs/index.html between the marked lines. Also copies the project
+# as JSON, into docs/index.html between the marked lines (figures 1-9, model tables and
+# the explorer; figure 1 uses the monthly counts in fig2_monthly_share). Also copies the project
 # colors (docs/project_colors.css) into the page between their own markers.
 # Everything else in docs/index.html is written by hand.
 #
@@ -77,6 +78,47 @@ explorer <- bind_rows(cells) %>%
 stopifnot(all(explorer$rows >= min_n), all(is.na(explorer$median_cost[explorer$cost_rows < min_n])),
           all(is.na(explorer$median_cpw[explorer$cost_rows < min_n])))
 
+# ---- fig4_size_box: system size box statistics by ownership and period (Figure 4) ---------------
+# Whisker ends are the 1.5 x box-height limits (lower limit not below 0), not the furthest row
+# inside them, so no single application's size is written; rows beyond the limits are counted.
+fig4 <- d %>% group_by(owner = as.integer(tpo), period = as.integer(after_cutoff)) %>%
+  summarise(rows = n(), p25 = quantile(system_size_ac_kw, .25), median = median(system_size_ac_kw),
+            p75 = quantile(system_size_ac_kw, .75), .groups = "drop") %>%
+  mutate(whisker_lo = pmax(0, p25 - 1.5 * (p75 - p25)), whisker_hi = p75 + 1.5 * (p75 - p25))
+beyond <- d %>% inner_join(fig4 %>% select(owner, period, whisker_lo, whisker_hi), by = c(tpo = "owner", after_cutoff = "period")) %>%
+  group_by(owner = as.integer(tpo), period = as.integer(after_cutoff)) %>%
+  summarise(rows_beyond = sum(system_size_ac_kw < whisker_lo | system_size_ac_kw > whisker_hi),
+            rows_above_20 = sum(system_size_ac_kw > 20), .groups = "drop")
+fig4 <- fig4 %>% left_join(beyond, by = c("owner", "period")) %>% mutate(across(p25:whisker_hi, ~ round(.x, 3)))
+stopifnot(nrow(fig4) == 4, all(fig4$rows >= min_n))
+
+# ---- fig6_corr: correlation matrix with rows used (table 13's variables, Figure 6) -----------------
+cb <- readLines(file.path("documentation", "codebook.md"), warn = FALSE); cb <- cb[grepl("^\\| [a-z_]+ \\|", cb)]
+lab <- setNames(trimws(sapply(strsplit(cb, "\\|"), `[`, 3)), trimws(sapply(strsplit(cb, "\\|"), `[`, 2)))
+num_vars <- c("total_system_cost", "cost_per_watt_ac", "system_size_ac_kw", "tpo", "after_cutoff")
+mm <- as.matrix(d[, num_vars]); pair_n <- crossprod(!is.na(mm))
+rr <- suppressWarnings(cor(mm, use = "pairwise.complete.obs"))
+fig6 <- expand.grid(i = seq_along(num_vars), j = seq_along(num_vars)) %>%
+  transmute(var_row = num_vars[i], var_col = num_vars[j], label_row = unname(lab[num_vars[i]]), label_col = unname(lab[num_vars[j]]),
+            r = round(rr[cbind(i, j)], 3), rows_used = as.integer(pair_n[cbind(i, j)]))
+stopifnot(nrow(fig6) == 25, !anyNA(fig6$label_row))
+
+# ---- Model figures and model tables (from scripts/08_models.R outputs; bins already 30+ rows) -------
+rt <- function(f) read_csv(file.path("output", "tables", f), show_col_types = FALSE, progress = FALSE)
+fig7 <- rt("model_fig07_bins.csv"); fig8 <- rt("model_fig08_bins.csv")
+fig9 <- rt("model_fig09_bins.csv") %>% transmute(owner = as.integer(owner == "Third-party owned"), bin, rows)
+stopifnot(all(fig7$rows >= min_n), all(fig8$rows >= min_n), all(fig9$rows >= min_n))
+mfit <- rt("model_fit_stats.csv")
+coef_top <- function(f, model) rt(f) %>% filter(term %in% c("(Intercept)", "system_size_ac_kw", "after_cutoff")) %>%
+  transmute(model = model, term, estimate, se, se_robust_hc1)
+mcoef <- bind_rows(coef_top("model_1_total_system_cost_coefficients.csv", 1L), coef_top("model_2_tpo_lpm_coefficients.csv", 2L))
+meq <- rt("model_equations.csv")
+mscen <- rt("model_scenarios.csv") %>%   # the range flags keep yes/no and the row count; smallest and largest sizes are single rows
+  mutate(across(ends_with("outside data range?"), ~ gsub(", sizes [^)]*", "", .x)))
+mclass <- rt("model_2_classification_0_5.csv")
+mrange <- rt("model_2_fitted_range.csv")
+mmean <- rt("model_check_mean_probability.csv")
+
 # ---- Write into docs/index.html -------------------------------------------------------------------
 as_block <- function(id, df) {
   rows <- vapply(seq_len(nrow(df)), function(r) as.character(toJSON(unname(as.list(df[r, , drop = FALSE])), auto_unbox = TRUE, digits = NA, na = "null")), "")
@@ -85,6 +127,11 @@ as_block <- function(id, df) {
 data_block <- c("<!-- BEGIN DATA 09_html_data.R -->",
   "<!-- Written by scripts/09_html_data.R: aggregated tables only; cells with fewer than 30 rows are not included. -->",
   as_block("fig2_monthly_share", fig2), as_block("fig3_cpw_band", fig3), as_block("fig5_zip_change", fig5),
+  as_block("fig4_size_box", fig4), as_block("fig6_corr", fig6),
+  as_block("fig7_bins", fig7), as_block("fig8_bins", fig8), as_block("fig9_bins", fig9),
+  as_block("model_fit", mfit), as_block("model_coef", mcoef), as_block("model_equations", meq),
+  as_block("model_scenarios", mscen), as_block("model_classification", mclass), as_block("model_fitted_range", mrange),
+  as_block("model_mean", mmean),
   as_block("explorer_cells", explorer), "<!-- END DATA -->")
 css <- readLines(file.path("docs", "project_colors.css"), warn = FALSE)
 color_block <- c("/* BEGIN COLORS 09_html_data.R (copied from docs/project_colors.css) */", css[grepl("^:root|^  --|^}", css)], "/* END COLORS */")
@@ -102,6 +149,7 @@ con <- file(html_file, open = "wb"); writeLines(enc2utf8(h), con, useBytes = TRU
 cat(sprintf("fig2_monthly_share: %d rows x %d columns\n", nrow(fig2), ncol(fig2)))
 cat(sprintf("fig3_cpw_band: %d rows x %d columns\n", nrow(fig3), ncol(fig3)))
 cat(sprintf("fig5_zip_change: %d rows x %d columns\n", nrow(fig5), ncol(fig5)))
+for (nm in c("fig4", "fig6", "fig7", "fig8", "fig9")) cat(sprintf("%s: %d rows\n", nm, nrow(get(nm))))
 cat(sprintf("explorer_cells: %s rows x %d columns (cells with fewer than %d rows left out)\n",
             format(nrow(explorer), big.mark = ","), ncol(explorer), min_n))
 cat(sprintf("Saved: %s (%s bytes)\n", html_file, format(file.size(html_file), big.mark = ",")))

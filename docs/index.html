@@ -77,7 +77,20 @@ details { margin: 6px 0 0; }
 summary { cursor: pointer; font-size: 0.9rem; color: #00509e; }
 code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-radius: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 640px) { .results { grid-template-columns: 1fr; } h1 { font-size: 1.4rem; } }
+.ex-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.ex-charts figure { margin: 0; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; }
+.ex-charts h3 { font-size: 0.95rem; margin: 0 0 4px; }
+.statements li { margin-bottom: 0.8em; }
+.eq { background: var(--panel); padding: 10px 14px; border-radius: 4px; font-size: 0.95rem; overflow-x: auto; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; margin: 0.2em 0 0.6em; }
+.quote { border-left: 3px solid var(--rule); padding-left: 12px; color: var(--text); }
+.wide { overflow-x: auto; }
+@media (max-width: 640px) {
+  .results { grid-template-columns: 1fr; } h1 { font-size: 1.4rem; }
+  main { padding: 16px 12px 48px; }
+  .chart svg.scroll { min-width: 620px; }
+  .ex-charts svg { min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -85,12 +98,19 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
 <header>
   <h1>Residential solar in SDG&amp;E territory before and after the April 14, 2023 cutoff</h1>
   <p class="sub">Interactive report, BUAN 314/370 project. Approved residential NEM solar interconnection applications, September 2021 to July 2026.</p>
+  <p class="links"><a href="https://github.com/vmagsayo/buan314-370-project-magsayo">Project repository (GitHub)</a><a href="https://github.com/vmagsayo/buan314-370-project-magsayo/blob/main/report/main.pdf">Static report (PDF)</a></p>
   <nav aria-label="Sections"><ul>
     <li><a href="#intro">Introduction</a></li>
+    <li><a href="#statements">Problem statements</a></li>
+    <li><a href="#fig1">Applications by month</a></li>
     <li><a href="#fig2">Third-party share by month</a></li>
     <li><a href="#fig3">Cost per watt by size</a></li>
+    <li><a href="#fig4">System size</a></li>
     <li><a href="#fig5">Change by ZIP code</a></li>
+    <li><a href="#fig6">Correlations</a></li>
     <li><a href="#explorer">Explorer</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#limits">Limitations</a></li>
     <li><a href="#data">Data and license</a></li>
     <li><a href="#ai">AI use</a></li>
   </ul></nav>
@@ -108,6 +128,26 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
     <p>Sales managers should strengthen their leasing and PPA offerings and tailor their sales strategies by ZIP code. With 52% of the increase in third-party ownership coming from changes within installer groups, managers should train their sales teams to better present financing options. Another 44% came from changes in installer market share, making it important to monitor lease-heavy competitors.</p>
   </div>
   <p>Hover over or tab to any point in the charts to see its numbers. Each chart also has a data table below it.</p>
+</section>
+
+<section id="statements" aria-labelledby="st-h">
+  <h2 id="st-h">Problem statements</h2>
+  <p class="sub">Quoted from documentation/proposal.md.</p>
+  <ol class="statements">
+    <li><strong>Descriptive.</strong> A residential solar sales manager wants to compare median system costs ($ and $ per watt AC) for customer-owned systems and third-party ownership rates (%) for applications received on or before April 14, 2023 vs. after, to set quoted prices closer to the market median and decide which financing option to lead with. The data covers SDG&amp;E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC).</li>
+    <li><strong>Predictive.</strong> A residential solar sales manager wants to predict the total cost ($) of a customer-owned system and the probability (0 to 1) of third-party ownership based on system size (kW AC), application received date, and ZIP code, so sales reps can set prices closer to predicted market costs and determine which financing option to present first when preparing a quote. The data covers SDG&amp;E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC).</li>
+    <li><strong>Prescriptive.</strong> A residential solar sales manager wants to determine how many sales rep hours per week to allocate toward customer-owned versus third-party-owned offers to maximize monthly gross profit ($), given available rep hours and a target payback period in years for customer-owned systems. This would use data from SDG&amp;E territory (San Diego and southern Orange County) from September 2021 to July 2026 by received date, with one row per approved residential NEM PV interconnection application (systems up to 50 kW AC), alongside internal company data on close rates, gross profit per deal, and rep hours per deal.</li>
+  </ol>
+</section>
+
+<section id="fig1" aria-labelledby="fig1-h">
+  <h2 id="fig1-h">Applications jumped to 18,028 in March 2023 before falling to 140 in May</h2>
+  <figure>
+    <div class="legend" id="fig1-legend"></div>
+    <div class="chart" id="fig1-chart"></div>
+    <figcaption id="fig1-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig1-table"></div></details>
+  </figure>
 </section>
 
 <section id="fig2" aria-labelledby="fig2-h">
@@ -131,6 +171,16 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
   </figure>
 </section>
 
+<section id="fig4" aria-labelledby="fig4-h">
+  <h2 id="fig4-h">Owned systems got smaller afterward while leased systems stayed relatively consistent</h2>
+  <figure>
+    <div class="legend" id="fig4-legend"></div>
+    <div class="chart" id="fig4-chart"></div>
+    <figcaption id="fig4-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig4-table"></div></details>
+  </figure>
+</section>
+
 <section id="fig5" aria-labelledby="fig5-h">
   <h2 id="fig5-h">Leasing increased in every one of the 89 ZIP codes with enough data (smallest rise 3.6 percentage points)</h2>
   <div class="controls" role="group" aria-label="Find and sort ZIP codes">
@@ -151,6 +201,17 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
     <div class="chart" id="fig5-chart"></div>
     <figcaption id="fig5-cap"></figcaption>
     <details><summary>Data table for this chart</summary><div id="fig5-table"></div></details>
+  </figure>
+</section>
+
+<section id="fig6" aria-labelledby="fig6-h">
+  <h2 id="fig6-h">System size had the strongest correlation with total cost, while third-party ownership was positively correlated with the post-cutoff period.</h2>
+  <p class="sub">Pearson r, pairwise complete rows; n = rows used for each pair</p>
+  <figure>
+    <div class="legend" id="fig6-legend"></div>
+    <div class="chart" id="fig6-chart"></div>
+    <figcaption id="fig6-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig6-table"></div></details>
   </figure>
 </section>
 
@@ -182,7 +243,70 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
   </form>
   <p class="status" id="ex-status" aria-live="polite"></p>
   <div class="results" id="ex-results" aria-live="polite"></div>
+  <div class="legend" id="ex-legend"></div>
+  <div class="ex-charts" id="ex-charts" aria-label="Explorer charts: before and after values for the chosen filters"></div>
   <p class="sub" style="font-size:0.85rem">Before is on or before April 14, 2023; after is after that date. Groups with fewer than 30 applications are not included in this page and show "too few applications". Cost medians use only customer-owned rows that have a cost, and are hidden when there are fewer than 30 of them. Size bands are 2 kW wide (0 to under 2, 2 to under 4, …), with one band for 24 kW AC and over.</p>
+</section>
+
+<section id="models" aria-labelledby="mod-h">
+  <h2 id="mod-h">Models</h2>
+  <p>Two ordinary least squares regressions, fitted on all rows of the processed data with no train/test split and no automatic variable selection (<code>scripts/08_models.R</code>). Model 1 predicts total system cost for customer-owned systems with a cost. Model 2 is a linear probability model for third-party ownership (1 = yes, 0 = no) on all rows. Both use system size, the after-cutoff indicator and ZIP code dummies. ZIP codes with fewer than 30 rows in a model's data are grouped as "Other".</p>
+  <h3>Fitted equations</h3>
+  <div id="mod-eq"></div>
+  <h3>Coefficients and fit</h3>
+  <div class="wide" id="mod-coef"></div>
+  <div class="wide" id="mod-fit"></div>
+</section>
+
+<section id="fig7" aria-labelledby="fig7-h">
+  <h2 id="fig7-h">Model 1: predicted vs. actual total system cost</h2>
+  <figure>
+    <div class="legend" id="fig7-legend"></div>
+    <div class="chart" id="fig7-chart"></div>
+    <figcaption id="fig7-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig7-table"></div></details>
+  </figure>
+</section>
+
+<section id="fig8" aria-labelledby="fig8-h">
+  <h2 id="fig8-h">Model 1: prediction errors (actual minus predicted) against predicted total system cost</h2>
+  <figure>
+    <div class="legend" id="fig8-legend"></div>
+    <div class="chart" id="fig8-chart"></div>
+    <figcaption id="fig8-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig8-table"></div></details>
+  </figure>
+</section>
+
+<section id="fig9" aria-labelledby="fig9-h">
+  <h2 id="fig9-h">Model 2: predicted probability of third-party ownership, by actual ownership</h2>
+  <figure>
+    <div class="legend" id="fig9-legend"></div>
+    <div class="chart" id="fig9-chart"></div>
+    <figcaption id="fig9-cap"></figcaption>
+    <details><summary>Data table for this chart</summary><div class="wide" id="fig9-table"></div></details>
+  </figure>
+</section>
+
+<section id="models-more" aria-labelledby="mod2-h">
+  <h2 id="mod2-h">Model checks and scenarios</h2>
+  <h3>Model 2 at a 0.5 threshold</h3>
+  <div class="wide" id="mod-class"></div>
+  <div class="wide" id="mod-range"></div>
+  <h3>Average predicted probability vs. share of third-party rows</h3>
+  <div class="wide" id="mod-mean"></div>
+  <h3>Scenarios</h3>
+  <div class="wide" id="mod-scen"></div>
+  <h3>What I conclude</h3>
+  <p class="sub">Quoted from documentation/model_plan.md.</p>
+  <div class="quote">
+    <p>A. Holding ZIP code and period constant, each additional kW is associated with about $4,280 in higher total cost, which falls within my expected range of $4,000–$5,000. A sales rep could use this as a rough pricing benchmark.</p>
+    <p>B. Systems received after the cutoff had an estimated cost $6,668 higher than systems of the same size and ZIP code received before the cutoff, although this does not establish that NEM 3.0 caused the increase.</p>
+    <p>C. Holding size and ZIP constant, third-party ownership was 21.5 percentage points more likely after the cutoff, suggesting that sales reps should give leasing and PPA options more attention.</p>
+    <p>D. Both models are more useful for big-picture sales planning than individual customer decisions because the cost model has an RMSE of $11,953 and the leasing model correctly identifies only 17% of third-party-owned systems.</p>
+    <p>E. Customer 1 has a predicted third-party ownership probability of 39% compared to 23% for Customer 3, so a sales rep could give leasing more attention with Customer 1 and emphasize purchase options with Customer 3 while still presenting both options.</p>
+    <p>F. With 95% prediction intervals extending roughly $23,500 above and below each estimate, the cost model is better suited for rough pricing benchmarks than actual customer quotes, which should account for site-specific installation costs.</p>
+  </div>
 </section>
 
 <section id="limits" aria-labelledby="lim-h">
@@ -195,6 +319,7 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
   <p><strong>Citation.</strong> Energy Solutions, for the California Public Utilities Commission. (2026). <em>Interconnected Applications Data Set</em> (current as of Oct. 31, 2026) [Data set]. California Distributed Generation Statistics. <a href="https://www.californiadgstats.ca.gov/downloads/">https://www.californiadgstats.ca.gov/downloads/</a>. Accessed December 17, 2026.</p>
   <p><strong>License note.</strong> The data source was scored <em>Concern</em> on license. The 2016 terms of use (Version 1, 2016-09-01) restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001. In response, the raw and processed files are not stored in the project repository, a download script fetches them, and this page contains only aggregated tables: no application IDs, dates or single-row values, and no group with fewer than 30 applications. The publisher provides no citation format; the citation used here was constructed from the file name, publisher and download date.</p>
   <p>The tables in this page are built by <code>scripts/09_html_data.R</code> from the processed data (127,548 applications). The charts are drawn by the page's own JavaScript and match the static figures in <code>output/figures</code>.</p>
+  <p><strong>Links.</strong> <a href="https://github.com/vmagsayo/buan314-370-project-magsayo">Project repository</a> (scripts, documentation and outputs) · <a href="https://github.com/vmagsayo/buan314-370-project-magsayo/blob/main/report/main.pdf">Static report (PDF)</a>.</p>
 </section>
 
 <section id="ai" aria-labelledby="ai-h">
@@ -373,6 +498,1016 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
 ["92691",183,18.03,71,39.44,21.41],
 ["92692",406,12.32,136,38.97,26.65],
 ["92694",1024,9.67,872,49.08,39.41]
+]}</script>
+<script type="application/json" id="fig4_size_box">{"columns":["owner","period","rows","p25","median","p75","whisker_lo","whisker_hi","rows_beyond","rows_above_20"],"rows":[
+[0,0,72943,3.964,5.405,7.356,0,12.444,2781,493],
+[0,1,20682,3.285,4.989,7.148,0,12.942,657,170],
+[1,0,18113,3.282,4.38,6.046,0,10.192,832,52],
+[1,1,15810,3.241,4.352,5.992,0,10.119,866,44]
+]}</script>
+<script type="application/json" id="fig6_corr">{"columns":["var_row","var_col","label_row","label_col","r","rows_used"],"rows":[
+["total_system_cost","total_system_cost","Total system cost reported by the applicant (customer-owned systems)","Total system cost reported by the applicant (customer-owned systems)",1,90477],
+["cost_per_watt_ac","total_system_cost","Total system cost per watt AC (customer-owned systems)","Total system cost reported by the applicant (customer-owned systems)",0.461,90477],
+["system_size_ac_kw","total_system_cost","System size in kilowatts AC","Total system cost reported by the applicant (customer-owned systems)",0.751,90477],
+["tpo","total_system_cost","Third-party owned (1 = yes, 0 = no)","Total system cost reported by the applicant (customer-owned systems)",null,90477],
+["after_cutoff","total_system_cost","Received after April 14, 2023 (1 = yes, 0 = no)","Total system cost reported by the applicant (customer-owned systems)",0.117,90477],
+["total_system_cost","cost_per_watt_ac","Total system cost reported by the applicant (customer-owned systems)","Total system cost per watt AC (customer-owned systems)",0.461,90477],
+["cost_per_watt_ac","cost_per_watt_ac","Total system cost per watt AC (customer-owned systems)","Total system cost per watt AC (customer-owned systems)",1,90477],
+["system_size_ac_kw","cost_per_watt_ac","System size in kilowatts AC","Total system cost per watt AC (customer-owned systems)",-0.136,90477],
+["tpo","cost_per_watt_ac","Third-party owned (1 = yes, 0 = no)","Total system cost per watt AC (customer-owned systems)",null,90477],
+["after_cutoff","cost_per_watt_ac","Received after April 14, 2023 (1 = yes, 0 = no)","Total system cost per watt AC (customer-owned systems)",0.272,90477],
+["total_system_cost","system_size_ac_kw","Total system cost reported by the applicant (customer-owned systems)","System size in kilowatts AC",0.751,90477],
+["cost_per_watt_ac","system_size_ac_kw","Total system cost per watt AC (customer-owned systems)","System size in kilowatts AC",-0.136,90477],
+["system_size_ac_kw","system_size_ac_kw","System size in kilowatts AC","System size in kilowatts AC",1,127548],
+["tpo","system_size_ac_kw","Third-party owned (1 = yes, 0 = no)","System size in kilowatts AC",-0.124,127548],
+["after_cutoff","system_size_ac_kw","Received after April 14, 2023 (1 = yes, 0 = no)","System size in kilowatts AC",-0.063,127548],
+["total_system_cost","tpo","Total system cost reported by the applicant (customer-owned systems)","Third-party owned (1 = yes, 0 = no)",null,90477],
+["cost_per_watt_ac","tpo","Total system cost per watt AC (customer-owned systems)","Third-party owned (1 = yes, 0 = no)",null,90477],
+["system_size_ac_kw","tpo","System size in kilowatts AC","Third-party owned (1 = yes, 0 = no)",-0.124,127548],
+["tpo","tpo","Third-party owned (1 = yes, 0 = no)","Third-party owned (1 = yes, 0 = no)",1,127548],
+["after_cutoff","tpo","Received after April 14, 2023 (1 = yes, 0 = no)","Third-party owned (1 = yes, 0 = no)",0.24,127548],
+["total_system_cost","after_cutoff","Total system cost reported by the applicant (customer-owned systems)","Received after April 14, 2023 (1 = yes, 0 = no)",0.117,90477],
+["cost_per_watt_ac","after_cutoff","Total system cost per watt AC (customer-owned systems)","Received after April 14, 2023 (1 = yes, 0 = no)",0.272,90477],
+["system_size_ac_kw","after_cutoff","System size in kilowatts AC","Received after April 14, 2023 (1 = yes, 0 = no)",-0.063,127548],
+["tpo","after_cutoff","Third-party owned (1 = yes, 0 = no)","Received after April 14, 2023 (1 = yes, 0 = no)",0.24,127548],
+["after_cutoff","after_cutoff","Received after April 14, 2023 (1 = yes, 0 = no)","Received after April 14, 2023 (1 = yes, 0 = no)",1,127548]
+]}</script>
+<script type="application/json" id="fig7_bins">{"columns":["bx","by","rows"],"rows":[
+[7000,5000,50],
+[7000,7000,68],
+[7000,9000,36],
+[9000,5000,52],
+[9000,7000,99],
+[9000,9000,118],
+[9000,11000,52],
+[11000,5000,57],
+[11000,7000,97],
+[11000,9000,337],
+[11000,11000,298],
+[11000,13000,210],
+[11000,15000,41],
+[13000,5000,79],
+[13000,7000,101],
+[13000,9000,326],
+[13000,11000,862],
+[13000,13000,607],
+[13000,15000,238],
+[13000,17000,79],
+[13000,19000,68],
+[13000,21000,50],
+[15000,5000,59],
+[15000,7000,125],
+[15000,9000,395],
+[15000,11000,819],
+[15000,13000,1713],
+[15000,15000,862],
+[15000,17000,501],
+[15000,19000,208],
+[15000,21000,124],
+[15000,23000,99],
+[15000,25000,56],
+[15000,27000,61],
+[15000,29000,35],
+[15000,31000,38],
+[17000,5000,44],
+[17000,7000,142],
+[17000,9000,369],
+[17000,11000,507],
+[17000,13000,1024],
+[17000,15000,1321],
+[17000,17000,962],
+[17000,19000,590],
+[17000,21000,326],
+[17000,23000,205],
+[17000,25000,155],
+[17000,27000,102],
+[17000,29000,82],
+[17000,31000,67],
+[17000,33000,60],
+[17000,35000,46],
+[17000,37000,51],
+[19000,5000,37],
+[19000,7000,120],
+[19000,9000,328],
+[19000,11000,367],
+[19000,13000,721],
+[19000,15000,912],
+[19000,17000,1319],
+[19000,19000,772],
+[19000,21000,555],
+[19000,23000,381],
+[19000,25000,353],
+[19000,27000,221],
+[19000,29000,158],
+[19000,31000,129],
+[19000,33000,97],
+[19000,35000,87],
+[19000,37000,50],
+[19000,39000,59],
+[19000,41000,35],
+[21000,5000,30],
+[21000,7000,74],
+[21000,9000,310],
+[21000,11000,399],
+[21000,13000,482],
+[21000,15000,727],
+[21000,17000,935],
+[21000,19000,1104],
+[21000,21000,962],
+[21000,23000,643],
+[21000,25000,433],
+[21000,27000,458],
+[21000,29000,259],
+[21000,31000,176],
+[21000,33000,178],
+[21000,35000,135],
+[21000,37000,122],
+[21000,39000,68],
+[21000,41000,65],
+[21000,43000,58],
+[21000,45000,38],
+[23000,7000,43],
+[23000,9000,121],
+[23000,11000,155],
+[23000,13000,303],
+[23000,15000,529],
+[23000,17000,703],
+[23000,19000,853],
+[23000,21000,913],
+[23000,23000,771],
+[23000,25000,567],
+[23000,27000,480],
+[23000,29000,377],
+[23000,31000,228],
+[23000,33000,202],
+[23000,35000,168],
+[23000,37000,132],
+[23000,39000,97],
+[23000,41000,87],
+[23000,43000,92],
+[23000,45000,58],
+[23000,47000,40],
+[23000,49000,31],
+[25000,11000,174],
+[25000,13000,204],
+[25000,15000,325],
+[25000,17000,430],
+[25000,19000,636],
+[25000,21000,749],
+[25000,23000,787],
+[25000,25000,722],
+[25000,27000,489],
+[25000,29000,390],
+[25000,31000,327],
+[25000,33000,249],
+[25000,35000,207],
+[25000,37000,149],
+[25000,39000,140],
+[25000,41000,99],
+[25000,43000,77],
+[25000,45000,74],
+[25000,47000,56],
+[25000,49000,51],
+[25000,51000,30],
+[27000,11000,69],
+[27000,13000,151],
+[27000,15000,203],
+[27000,17000,275],
+[27000,19000,407],
+[27000,21000,582],
+[27000,23000,675],
+[27000,25000,696],
+[27000,27000,600],
+[27000,29000,453],
+[27000,31000,326],
+[27000,33000,307],
+[27000,35000,210],
+[27000,37000,191],
+[27000,39000,150],
+[27000,41000,130],
+[27000,43000,111],
+[27000,45000,83],
+[27000,47000,67],
+[27000,49000,68],
+[27000,51000,56],
+[27000,53000,39],
+[27000,55000,36],
+[27000,57000,31],
+[29000,11000,35],
+[29000,13000,59],
+[29000,15000,143],
+[29000,17000,215],
+[29000,19000,269],
+[29000,21000,416],
+[29000,23000,519],
+[29000,25000,636],
+[29000,27000,525],
+[29000,29000,522],
+[29000,31000,365],
+[29000,33000,307],
+[29000,35000,259],
+[29000,37000,218],
+[29000,39000,176],
+[29000,41000,146],
+[29000,43000,114],
+[29000,45000,93],
+[29000,47000,81],
+[29000,49000,62],
+[29000,51000,49],
+[29000,53000,49],
+[29000,55000,49],
+[31000,11000,39],
+[31000,13000,47],
+[31000,15000,93],
+[31000,17000,146],
+[31000,19000,201],
+[31000,21000,305],
+[31000,23000,389],
+[31000,25000,526],
+[31000,27000,572],
+[31000,29000,565],
+[31000,31000,488],
+[31000,33000,355],
+[31000,35000,290],
+[31000,37000,232],
+[31000,39000,188],
+[31000,41000,156],
+[31000,43000,147],
+[31000,45000,129],
+[31000,47000,97],
+[31000,49000,91],
+[31000,51000,55],
+[31000,53000,59],
+[31000,55000,50],
+[31000,57000,34],
+[31000,59000,33],
+[33000,11000,32],
+[33000,13000,30],
+[33000,15000,64],
+[33000,17000,99],
+[33000,19000,127],
+[33000,21000,215],
+[33000,23000,259],
+[33000,25000,374],
+[33000,27000,504],
+[33000,29000,506],
+[33000,31000,438],
+[33000,33000,355],
+[33000,35000,309],
+[33000,37000,218],
+[33000,39000,198],
+[33000,41000,174],
+[33000,43000,158],
+[33000,45000,139],
+[33000,47000,103],
+[33000,49000,92],
+[33000,51000,69],
+[33000,53000,69],
+[33000,55000,52],
+[33000,57000,43],
+[33000,59000,50],
+[33000,61000,32],
+[35000,15000,39],
+[35000,17000,98],
+[35000,19000,86],
+[35000,21000,140],
+[35000,23000,170],
+[35000,25000,248],
+[35000,27000,334],
+[35000,29000,371],
+[35000,31000,370],
+[35000,33000,345],
+[35000,35000,279],
+[35000,37000,225],
+[35000,39000,187],
+[35000,41000,175],
+[35000,43000,147],
+[35000,45000,118],
+[35000,47000,98],
+[35000,49000,77],
+[35000,51000,59],
+[35000,53000,62],
+[35000,55000,54],
+[35000,57000,45],
+[35000,59000,42],
+[35000,61000,31],
+[37000,15000,34],
+[37000,17000,49],
+[37000,19000,59],
+[37000,21000,96],
+[37000,23000,128],
+[37000,25000,178],
+[37000,27000,194],
+[37000,29000,270],
+[37000,31000,348],
+[37000,33000,343],
+[37000,35000,268],
+[37000,37000,210],
+[37000,39000,204],
+[37000,41000,151],
+[37000,43000,128],
+[37000,45000,113],
+[37000,47000,89],
+[37000,49000,69],
+[37000,51000,82],
+[37000,53000,54],
+[37000,55000,61],
+[37000,57000,43],
+[37000,59000,44],
+[37000,61000,30],
+[39000,17000,30],
+[39000,19000,51],
+[39000,21000,74],
+[39000,23000,90],
+[39000,25000,139],
+[39000,27000,143],
+[39000,29000,215],
+[39000,31000,251],
+[39000,33000,267],
+[39000,35000,255],
+[39000,37000,212],
+[39000,39000,148],
+[39000,41000,156],
+[39000,43000,110],
+[39000,45000,104],
+[39000,47000,96],
+[39000,49000,83],
+[39000,51000,71],
+[39000,53000,63],
+[39000,55000,58],
+[39000,57000,45],
+[39000,59000,48],
+[41000,21000,39],
+[41000,23000,50],
+[41000,25000,100],
+[41000,27000,105],
+[41000,29000,132],
+[41000,31000,173],
+[41000,33000,201],
+[41000,35000,229],
+[41000,37000,170],
+[41000,39000,149],
+[41000,41000,142],
+[41000,43000,98],
+[41000,45000,111],
+[41000,47000,95],
+[41000,49000,97],
+[41000,51000,65],
+[41000,53000,68],
+[41000,55000,55],
+[41000,57000,32],
+[41000,59000,46],
+[41000,63000,34],
+[41000,65000,30],
+[43000,25000,66],
+[43000,27000,68],
+[43000,29000,98],
+[43000,31000,115],
+[43000,33000,154],
+[43000,35000,154],
+[43000,37000,133],
+[43000,39000,109],
+[43000,41000,115],
+[43000,43000,115],
+[43000,45000,88],
+[43000,47000,93],
+[43000,49000,71],
+[43000,51000,68],
+[43000,53000,52],
+[43000,55000,49],
+[43000,57000,59],
+[43000,59000,37],
+[43000,61000,35],
+[43000,63000,31],
+[43000,65000,34],
+[45000,27000,50],
+[45000,29000,53],
+[45000,31000,59],
+[45000,33000,94],
+[45000,35000,103],
+[45000,37000,117],
+[45000,39000,97],
+[45000,41000,98],
+[45000,43000,79],
+[45000,45000,82],
+[45000,47000,68],
+[45000,49000,64],
+[45000,51000,46],
+[45000,53000,54],
+[45000,55000,45],
+[45000,57000,39],
+[45000,59000,38],
+[45000,61000,32],
+[47000,27000,33],
+[47000,29000,38],
+[47000,31000,68],
+[47000,33000,76],
+[47000,35000,77],
+[47000,37000,73],
+[47000,39000,72],
+[47000,41000,62],
+[47000,43000,78],
+[47000,45000,65],
+[47000,47000,53],
+[47000,49000,66],
+[47000,51000,48],
+[47000,53000,43],
+[47000,55000,33],
+[47000,57000,32],
+[47000,61000,31],
+[49000,29000,31],
+[49000,31000,48],
+[49000,33000,50],
+[49000,35000,69],
+[49000,37000,69],
+[49000,39000,84],
+[49000,41000,68],
+[49000,43000,73],
+[49000,45000,57],
+[49000,47000,64],
+[49000,49000,67],
+[49000,51000,55],
+[49000,53000,33],
+[49000,55000,51],
+[51000,31000,30],
+[51000,35000,30],
+[51000,37000,51],
+[51000,39000,53],
+[51000,41000,54],
+[51000,43000,64],
+[51000,45000,39],
+[51000,47000,47],
+[51000,49000,55],
+[51000,51000,60],
+[51000,55000,40],
+[51000,57000,34],
+[53000,35000,33],
+[53000,37000,30],
+[53000,41000,45],
+[53000,43000,42],
+[53000,45000,38],
+[53000,47000,46],
+[53000,49000,38],
+[53000,51000,33],
+[53000,53000,33],
+[53000,55000,31],
+[55000,45000,34],
+[55000,47000,33],
+[55000,53000,30],
+[57000,45000,33],
+[57000,49000,39],
+[57000,51000,34],
+[57000,53000,37],
+[57000,55000,34],
+[57000,59000,32],
+[59000,47000,37],
+[59000,53000,31],
+[59000,55000,34]
+]}</script>
+<script type="application/json" id="fig8_bins">{"columns":["bx","by","rows"],"rows":[
+[7000,-3000,40],
+[7000,-1000,63],
+[7000,1000,49],
+[9000,-5000,37],
+[9000,-3000,79],
+[9000,-1000,122],
+[9000,1000,76],
+[11000,-7000,37],
+[11000,-5000,63],
+[11000,-3000,284],
+[11000,-1000,312],
+[11000,1000,257],
+[11000,3000,78],
+[13000,-7000,111],
+[13000,-5000,233],
+[13000,-3000,599],
+[13000,-1000,747],
+[13000,1000,424],
+[13000,3000,126],
+[13000,5000,74],
+[13000,7000,58],
+[13000,11000,35],
+[15000,-9000,92],
+[15000,-7000,237],
+[15000,-5000,420],
+[15000,-3000,1469],
+[15000,-1000,1361],
+[15000,1000,672],
+[15000,3000,324],
+[15000,5000,153],
+[15000,7000,110],
+[15000,9000,77],
+[15000,11000,59],
+[15000,13000,39],
+[15000,15000,41],
+[15000,17000,36],
+[17000,-13000,30],
+[17000,-11000,88],
+[17000,-9000,314],
+[17000,-7000,413],
+[17000,-5000,784],
+[17000,-3000,1045],
+[17000,-1000,1266],
+[17000,1000,826],
+[17000,3000,402],
+[17000,5000,244],
+[17000,7000,173],
+[17000,9000,125],
+[17000,11000,91],
+[17000,13000,77],
+[17000,15000,64],
+[17000,17000,48],
+[17000,19000,47],
+[17000,21000,37],
+[19000,-13000,63],
+[19000,-11000,238],
+[19000,-9000,382],
+[19000,-7000,485],
+[19000,-5000,790],
+[19000,-3000,1067],
+[19000,-1000,1191],
+[19000,1000,660],
+[19000,3000,440],
+[19000,5000,425],
+[19000,7000,245],
+[19000,9000,173],
+[19000,11000,144],
+[19000,13000,108],
+[19000,15000,98],
+[19000,17000,65],
+[19000,19000,44],
+[19000,21000,52],
+[19000,23000,30],
+[21000,-15000,31],
+[21000,-13000,137],
+[21000,-11000,432],
+[21000,-9000,419],
+[21000,-7000,549],
+[21000,-5000,887],
+[21000,-3000,972],
+[21000,-1000,1195],
+[21000,1000,762],
+[21000,3000,507],
+[21000,5000,493],
+[21000,7000,317],
+[21000,9000,205],
+[21000,11000,157],
+[21000,13000,168],
+[21000,15000,124],
+[21000,17000,94],
+[21000,19000,61],
+[21000,21000,63],
+[21000,23000,55],
+[23000,-15000,66],
+[23000,-13000,192],
+[23000,-11000,179],
+[23000,-9000,366],
+[23000,-7000,642],
+[23000,-5000,782],
+[23000,-3000,929],
+[23000,-1000,868],
+[23000,1000,681],
+[23000,3000,489],
+[23000,5000,443],
+[23000,7000,312],
+[23000,9000,189],
+[23000,11000,190],
+[23000,13000,138],
+[23000,15000,123],
+[23000,17000,91],
+[23000,19000,92],
+[23000,21000,62],
+[23000,23000,62],
+[23000,25000,31],
+[23000,27000,31],
+[25000,-15000,105],
+[25000,-13000,172],
+[25000,-11000,276],
+[25000,-9000,350],
+[25000,-7000,507],
+[25000,-5000,732],
+[25000,-3000,799],
+[25000,-1000,760],
+[25000,1000,594],
+[25000,3000,410],
+[25000,5000,381],
+[25000,7000,289],
+[25000,9000,237],
+[25000,11000,158],
+[25000,13000,150],
+[25000,15000,127],
+[25000,17000,80],
+[25000,19000,78],
+[25000,21000,70],
+[25000,23000,41],
+[25000,25000,46],
+[25000,29000,30],
+[27000,-17000,52],
+[27000,-15000,91],
+[27000,-13000,160],
+[27000,-11000,255],
+[27000,-9000,347],
+[27000,-7000,485],
+[27000,-5000,643],
+[27000,-3000,706],
+[27000,-1000,628],
+[27000,1000,533],
+[27000,3000,377],
+[27000,5000,322],
+[27000,7000,263],
+[27000,9000,192],
+[27000,11000,179],
+[27000,13000,141],
+[27000,15000,112],
+[27000,17000,97],
+[27000,19000,75],
+[27000,21000,62],
+[27000,23000,71],
+[27000,25000,44],
+[27000,27000,33],
+[27000,29000,39],
+[29000,-17000,44],
+[29000,-15000,113],
+[29000,-13000,137],
+[29000,-11000,243],
+[29000,-9000,387],
+[29000,-7000,453],
+[29000,-5000,575],
+[29000,-3000,571],
+[29000,-1000,562],
+[29000,1000,421],
+[29000,3000,342],
+[29000,5000,266],
+[29000,7000,246],
+[29000,9000,187],
+[29000,11000,172],
+[29000,13000,133],
+[29000,15000,101],
+[29000,17000,86],
+[29000,19000,69],
+[29000,21000,57],
+[29000,23000,51],
+[29000,25000,45],
+[29000,27000,37],
+[31000,-21000,40],
+[31000,-19000,33],
+[31000,-17000,62],
+[31000,-15000,107],
+[31000,-13000,170],
+[31000,-11000,289],
+[31000,-9000,293],
+[31000,-7000,471],
+[31000,-5000,571],
+[31000,-3000,546],
+[31000,-1000,602],
+[31000,1000,376],
+[31000,3000,327],
+[31000,5000,254],
+[31000,7000,209],
+[31000,9000,167],
+[31000,11000,147],
+[31000,13000,153],
+[31000,15000,107],
+[31000,17000,88],
+[31000,19000,79],
+[31000,21000,54],
+[31000,23000,55],
+[31000,25000,45],
+[31000,27000,34],
+[33000,-21000,32],
+[33000,-19000,40],
+[33000,-17000,84],
+[33000,-15000,111],
+[33000,-13000,184],
+[33000,-11000,213],
+[33000,-9000,336],
+[33000,-7000,438],
+[33000,-5000,523],
+[33000,-3000,466],
+[33000,-1000,405],
+[33000,1000,313],
+[33000,3000,252],
+[33000,5000,213],
+[33000,7000,194],
+[33000,9000,155],
+[33000,11000,156],
+[33000,13000,118],
+[33000,15000,91],
+[33000,17000,85],
+[33000,19000,70],
+[33000,21000,59],
+[33000,23000,39],
+[33000,25000,51],
+[33000,27000,40],
+[33000,31000,31],
+[33000,35000,30],
+[35000,-19000,66],
+[35000,-17000,93],
+[35000,-15000,128],
+[35000,-13000,130],
+[35000,-11000,206],
+[35000,-9000,265],
+[35000,-7000,398],
+[35000,-5000,379],
+[35000,-3000,345],
+[35000,-1000,301],
+[35000,1000,263],
+[35000,3000,209],
+[35000,5000,173],
+[35000,7000,168],
+[35000,9000,135],
+[35000,11000,101],
+[35000,13000,87],
+[35000,15000,80],
+[35000,17000,53],
+[35000,19000,55],
+[35000,21000,55],
+[35000,23000,44],
+[35000,25000,33],
+[37000,-21000,36],
+[37000,-19000,55],
+[37000,-17000,93],
+[37000,-15000,101],
+[37000,-13000,141],
+[37000,-11000,190],
+[37000,-9000,228],
+[37000,-7000,301],
+[37000,-5000,370],
+[37000,-3000,318],
+[37000,-1000,228],
+[37000,1000,197],
+[37000,3000,187],
+[37000,5000,131],
+[37000,7000,121],
+[37000,9000,115],
+[37000,11000,61],
+[37000,13000,84],
+[37000,15000,66],
+[37000,17000,58],
+[37000,19000,48],
+[37000,21000,47],
+[37000,23000,44],
+[39000,-21000,33],
+[39000,-19000,69],
+[39000,-17000,88],
+[39000,-15000,109],
+[39000,-13000,132],
+[39000,-11000,171],
+[39000,-9000,252],
+[39000,-7000,270],
+[39000,-5000,260],
+[39000,-3000,209],
+[39000,-1000,189],
+[39000,1000,167],
+[39000,3000,124],
+[39000,5000,102],
+[39000,7000,103],
+[39000,9000,80],
+[39000,11000,81],
+[39000,13000,72],
+[39000,15000,52],
+[39000,17000,62],
+[39000,19000,42],
+[39000,21000,44],
+[41000,-21000,50],
+[41000,-19000,34],
+[41000,-17000,66],
+[41000,-15000,98],
+[41000,-13000,127],
+[41000,-11000,160],
+[41000,-9000,196],
+[41000,-7000,221],
+[41000,-5000,183],
+[41000,-3000,156],
+[41000,-1000,142],
+[41000,1000,122],
+[41000,3000,99],
+[41000,5000,115],
+[41000,7000,96],
+[41000,9000,74],
+[41000,11000,70],
+[41000,13000,72],
+[41000,15000,34],
+[41000,17000,40],
+[41000,19000,34],
+[41000,23000,36],
+[43000,-19000,47],
+[43000,-17000,71],
+[43000,-15000,74],
+[43000,-13000,115],
+[43000,-11000,125],
+[43000,-9000,159],
+[43000,-7000,143],
+[43000,-5000,123],
+[43000,-3000,110],
+[43000,-1000,118],
+[43000,1000,103],
+[43000,3000,95],
+[43000,5000,71],
+[43000,7000,71],
+[43000,9000,62],
+[43000,11000,51],
+[43000,13000,58],
+[43000,15000,44],
+[43000,17000,35],
+[43000,19000,35],
+[43000,21000,33],
+[45000,-19000,30],
+[45000,-17000,60],
+[45000,-15000,59],
+[45000,-13000,74],
+[45000,-11000,88],
+[45000,-9000,114],
+[45000,-7000,104],
+[45000,-5000,101],
+[45000,-3000,91],
+[45000,-1000,82],
+[45000,1000,69],
+[45000,3000,68],
+[45000,5000,53],
+[45000,7000,57],
+[45000,9000,43],
+[45000,11000,42],
+[45000,13000,44],
+[45000,15000,31],
+[47000,-19000,46],
+[47000,-17000,58],
+[47000,-15000,69],
+[47000,-13000,76],
+[47000,-11000,74],
+[47000,-9000,70],
+[47000,-7000,67],
+[47000,-5000,73],
+[47000,-3000,66],
+[47000,-1000,59],
+[47000,1000,63],
+[47000,3000,62],
+[47000,5000,35],
+[47000,7000,47],
+[47000,13000,33],
+[47000,17000,30],
+[49000,-21000,31],
+[49000,-19000,49],
+[49000,-17000,42],
+[49000,-15000,57],
+[49000,-13000,74],
+[49000,-11000,69],
+[49000,-9000,81],
+[49000,-7000,72],
+[49000,-5000,55],
+[49000,-3000,62],
+[49000,-1000,65],
+[49000,1000,73],
+[49000,3000,41],
+[49000,5000,39],
+[49000,7000,35],
+[51000,-15000,38],
+[51000,-13000,52],
+[51000,-11000,58],
+[51000,-9000,59],
+[51000,-7000,52],
+[51000,-5000,42],
+[51000,-3000,53],
+[51000,-1000,59],
+[51000,1000,41],
+[51000,3000,34],
+[51000,5000,37],
+[51000,9000,32],
+[53000,-19000,30],
+[53000,-13000,37],
+[53000,-11000,45],
+[53000,-9000,40],
+[53000,-7000,36],
+[53000,-5000,49],
+[53000,-3000,31],
+[53000,-1000,36],
+[55000,-9000,32],
+[55000,-7000,33],
+[55000,-3000,30],
+[57000,-13000,39],
+[57000,-7000,38],
+[57000,-5000,41],
+[57000,-3000,34],
+[57000,3000,34],
+[59000,-13000,33],
+[59000,-5000,42]
+]}</script>
+<script type="application/json" id="fig9_bins">{"columns":["owner","bin","rows"],"rows":[
+[0,-0.17,33],
+[0,-0.15,31],
+[0,-0.13,44],
+[0,-0.11,48],
+[0,-0.09,76],
+[0,-0.07,117],
+[0,-0.05,172],
+[0,-0.03,277],
+[0,-0.01,497],
+[0,0.01,882],
+[0,0.03,1621],
+[0,0.05,2798],
+[0,0.07,4234],
+[0,0.09,5286],
+[0,0.11,5473],
+[0,0.13,5395],
+[0,0.15,5198],
+[0,0.17,5313],
+[0,0.19,5933],
+[0,0.21,6363],
+[0,0.23,4338],
+[0,0.25,3910],
+[0,0.27,4364],
+[0,0.29,4152],
+[0,0.31,3470],
+[0,0.33,2886],
+[0,0.35,2562],
+[0,0.37,2161],
+[0,0.39,2162],
+[0,0.41,2894],
+[0,0.43,2197],
+[0,0.45,1946],
+[0,0.47,1656],
+[0,0.49,1361],
+[0,0.51,934],
+[0,0.53,675],
+[0,0.55,392],
+[0,0.57,364],
+[0,0.59,193],
+[0,0.61,156],
+[0,0.63,117],
+[0,0.65,173],
+[0,0.67,289],
+[0,0.69,298],
+[0,0.71,98],
+[1,0.01,52],
+[1,0.03,103],
+[1,0.05,164],
+[1,0.07,322],
+[1,0.09,533],
+[1,0.11,694],
+[1,0.13,794],
+[1,0.15,893],
+[1,0.17,997],
+[1,0.19,1400],
+[1,0.21,1635],
+[1,0.23,1179],
+[1,0.25,1120],
+[1,0.27,1452],
+[1,0.29,1724],
+[1,0.31,1539],
+[1,0.33,1394],
+[1,0.35,1489],
+[1,0.37,1275],
+[1,0.39,1364],
+[1,0.41,1890],
+[1,0.43,1442],
+[1,0.45,1516],
+[1,0.47,1636],
+[1,0.49,1471],
+[1,0.51,1132],
+[1,0.53,681],
+[1,0.55,505],
+[1,0.57,445],
+[1,0.59,350],
+[1,0.61,393],
+[1,0.63,221],
+[1,0.65,336],
+[1,0.67,718],
+[1,0.69,785],
+[1,0.71,180]
+]}</script>
+<script type="application/json" id="model_fit">{"columns":["model","outcome","rows_n","coefficients","zip_groups","reference_zip","zips_in_other","rows_in_other","r_squared","adj_r_squared","rmse"],"rows":[
+["Model 1: total system cost (OLS)","total_system_cost",90477,104,102,91901,14,164,0.5914,0.5909,11952.9],
+["Model 2: third-party owned (linear probability model)","tpo",127548,107,105,91901,11,153,0.1227,0.122,0.413853]
+]}</script>
+<script type="application/json" id="model_coef">{"columns":["model","term","estimate","se","se_robust_hc1"],"rows":[
+[1,"system_size_ac_kw",4280.01,12.9004,45.2779],
+[1,"after_cutoff",6668,97.0033,112.065],
+[1,"(Intercept)",1769.48,497.412,714.03],
+[2,"system_size_ac_kw",-0.011624,0.000376772,0.000359282],
+[2,"after_cutoff",0.21455,0.0025892,0.00284483],
+[2,"(Intercept)",0.230586,0.0150352,0.0140263]
+]}</script>
+<script type="application/json" id="model_equations">{"columns":["Model","Fitted equation","ZIP effects saved in","Rows (n)"],"rows":[
+["Model 1 (OLS)","Predicted total system cost (US dollars) = 1,769.48 + 4,280.01 x System size (kW AC) + 6,668.00 x Received after April 14, 2023 (1 = yes) + ZIP code effect (ZIP 91901 = 0; 101 other ZIP groups, see the coefficient table)","output/tables/model_1_total_system_cost_coefficients.csv",90477],
+["Model 2 (linear probability model)","Predicted probability third-party owned = 0.2306 - 0.0116 x System size (kW AC) + 0.2146 x Received after April 14, 2023 (1 = yes) + ZIP code effect (ZIP 91901 = 0; 104 other ZIP groups, see the coefficient table)","output/tables/model_2_tpo_lpm_coefficients.csv",127548]
+]}</script>
+<script type="application/json" id="model_scenarios">{"columns":["Customer","System size (kW AC)","Period","ZIP code","Model 1: predicted total system cost ($)","Model 1: 95% prediction interval, lower ($)","Model 1: 95% prediction interval, upper ($)","Implied cost per watt AC ($/W)","Implied $/W, interval lower","Implied $/W, interval upper","Model 2: predicted probability third-party owned","Model 1 rows (n)","Model 2 rows (n)","Model 1: outside data range?","Model 2: outside data range?"],"rows":[
+[1,5,"After Apr 14, 2023",92128,30976,7529,54424,6.2,1.51,10.88,0.3903,90477,127548,"no (ZIP and period: 560 rows)","no (ZIP and period: 1127 rows)"],
+[2,3,"On or before Apr 14, 2023",92104,14847,-8608,38301,4.95,-2.87,12.77,0.1149,90477,127548,"no (ZIP and period: 670 rows)","no (ZIP and period: 759 rows)"],
+[3,10,"After Apr 14, 2023",92067,59434,35975,82893,5.94,3.6,8.29,0.2334,90477,127548,"no (ZIP and period: 188 rows)","no (ZIP and period: 213 rows)"]
+]}</script>
+<script type="application/json" id="model_classification">{"columns":["Actual","Predicted 0 (fitted < 0.5)","Predicted 1 (fitted >= 0.5)","Total"],"rows":[
+["Customer-owned (tpo = 0)",89924,3701,93625],
+["Third-party owned (tpo = 1)",28164,5759,33923],
+["Total",118088,9460,127548]
+]}</script>
+<script type="application/json" id="model_fitted_range">{"columns":["Fitted value","Rows (n)","Share (%)"],"rows":[
+["below 0",1455,1.14],
+["0 to 1",126093,98.86],
+["above 1",0,0]
+]}</script>
+<script type="application/json" id="model_mean">{"columns":["Check","Mean predicted probability","Share of rows with tpo = 1","Third-party rows (n)","Rows (n)","Difference"],"rows":[
+["Model 2: mean predicted probability vs share of third-party rows",0.265963,0.265963,33923,127548,-1.93e-14]
 ]}</script>
 <script type="application/json" id="explorer_cells">{"columns":["zip","band","owner","y0","y1","period","rows","third_party_rows","share_pct","cost_rows","median_cost","median_cpw","median_size"],"rows":[
 ["All",-1,-1,2021,2021,0,10133,2243,22.14,7738,23500,4.17,5.21],
@@ -29122,6 +30257,207 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
       f5.slice().sort((a, b) => a.zip.localeCompare(b.zip)).map(r => [r.zip, fmtN(r.before_rows), fmt2(r.before_share), fmtN(r.after_rows), fmt2(r.after_share), fmt2(r.change_pp)]));
   })();
 
+  // ---------- shared: colors, mixing, simple bar legend ----------
+  C.divLow = css.getPropertyValue("--color-div-low").trim();
+  C.divHigh = css.getPropertyValue("--color-div-high").trim();
+  function mix(a, b, t) {
+    const h = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)), A = h(a), B = h(b);
+    return "#" + A.map((v, k) => Math.round(v + (B[k] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, "0")).join("");
+  }
+  const boxItem = (label, color) => `<span><span class="swatch" style="background:${color}" aria-hidden="true"></span>${label}</span>`;
+  const OWNER = ["Customer-owned", "Third-party owned"];
+
+  // ---------- Fig 1: monthly application count (stacked at the April 2023 split) ----------
+  (function () {
+    const W = 900, H = 400, m = { l: 74, r: 20, t: 18, b: 52 };
+    const t0 = Date.UTC(2021, 8, 1), t1 = Date.UTC(2026, 7, 1), cut = Date.UTC(2023, 3, 14.5);
+    const byMonth = {};
+    f2.forEach((r, i) => { (byMonth[r.month] = byMonth[r.month] || []).push([r, i]); });
+    const yMax = Math.ceil(Math.max(...Object.values(byMonth).map(a => a.reduce((s, [r]) => s + r.rows, 0))) / 5000) * 5000;
+    const X = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
+    const Y = v => H - m.b - v / yMax * (H - m.t - m.b);
+    let s = `<svg class="scroll" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="fig1-h fig1-cap">`;
+    s += `<g class="grid">${ticks(0, yMax, 5000).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}</g>`;
+    s += `<g class="axis">${ticks(0, yMax, 5000).map(v => `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmtN(v)}</text>`).join("")}`;
+    for (let y = 2022; y <= 2026; y++) s += `<text x="${X(Date.UTC(y, 0, 1))}" y="${H - m.b + 18}" text-anchor="middle">${y}</text>`;
+    s += `</g>`;
+    Object.entries(byMonth).forEach(([mo, parts]) => {
+      const [y, mm] = mo.split("-").map(Number), a = Date.UTC(y, mm - 1, 1), b = Date.UTC(y, mm, 1);
+      const x0 = X(a) + (X(b) - X(a)) * 0.06, w = (X(b) - X(a)) * 0.88;
+      let base = 0;
+      parts.sort((p, q) => p[0].period - q[0].period).forEach(([r, i]) => {
+        const label = `${MONTHS[mm - 1]} ${y}, ${PERIOD[r.period]}: ${fmtN(r.rows)} applications`;
+        s += `<rect class="mark" data-i="${i}" tabindex="0" role="img" aria-label="${esc(label)}" x="${x0}" y="${Y(base + r.rows)}" width="${w}" height="${Y(base) - Y(base + r.rows)}" fill="${r.period ? C.after : C.before}"/>`;
+        base += r.rows;
+      });
+    });
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#888"/>`;
+    s += `<line x1="${X(cut)}" x2="${X(cut)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.neutral}" stroke-dasharray="6 4" stroke-width="1.2"/>`;
+    s += `<text x="${X(cut) + 4}" y="${m.t + 12}" font-size="13">Apr 14, 2023</text>`;
+    s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 8}" text-anchor="middle">Date the application was received</text>`;
+    s += `<text class="axis-title" transform="translate(16 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Applications (n)</text></svg>`;
+    const el = document.getElementById("fig1-chart"); el.innerHTML = s;
+    document.getElementById("fig1-legend").innerHTML = boxItem(PERIOD[0], C.before) + boxItem(PERIOD[1], C.after);
+    wireMarks(el, i => {
+      const r = f2[i], [y, mo] = r.month.split("-").map(Number);
+      const part = (y === 2023 && mo === 4) ? (r.period === 0 ? " (Apr 1–14)" : " (Apr 15–30)") : "";
+      return `<strong>${MONTHS[mo - 1]} ${y}${part}</strong><br>${PERIOD[r.period]}<br>Applications (n): ${fmtN(r.rows)}`;
+    });
+    const n = f2.reduce((a, r) => a + r.rows, 0);
+    document.getElementById("fig1-cap").textContent = `${SOURCE} Rows shown: ${fmtN(n)}. April 2023 bar is split at the cutoff.`;
+    document.getElementById("fig1-table").innerHTML = table(["Month", "Period", "Applications (n)"], f2.map(r => [r.month, PERIOD[r.period], fmtN(r.rows)]));
+  })();
+
+  // ---------- Fig 4: system size by ownership and period (box plots) ----------
+  (function () {
+    const f4 = load("fig4_size_box");
+    const W = 900, H = 420, m = { l: 74, r: 20, t: 18, b: 56 }, yMax = 20;
+    const Y = v => H - m.b - Math.min(v, yMax) / yMax * (H - m.t - m.b);
+    const gw = (W - m.l - m.r) / 2, bw = gw * 0.28;
+    const Xc = (o, p) => m.l + gw * (o + 0.5) + (p ? 1 : -1) * gw * 0.19;
+    let s = `<svg class="scroll" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="fig4-h fig4-cap">`;
+    s += `<g class="grid">${ticks(0, yMax, 5).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}</g>`;
+    s += `<g class="axis">${ticks(0, yMax, 5).map(v => `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("")}`;
+    s += [0, 1].map(o => `<text x="${m.l + gw * (o + 0.5)}" y="${H - m.b + 20}" text-anchor="middle">${OWNER[o]}</text>`).join("") + "</g>";
+    f4.forEach((r, i) => {
+      const x = Xc(r.owner, r.period), col = r.period ? C.after : C.before;
+      const label = `${OWNER[r.owner]}, ${PERIOD[r.period]}: median ${fmt2(r.median)} kW AC, middle half ${fmt2(r.p25)} to ${fmt2(r.p75)} kW AC, ${fmtN(r.rows)} rows`;
+      s += `<line x1="${x}" x2="${x}" y1="${Y(r.whisker_lo)}" y2="${Y(r.p25)}" stroke="#333"/><line x1="${x}" x2="${x}" y1="${Y(r.p75)}" y2="${Y(r.whisker_hi)}" stroke="#333"/>`;
+      s += `<line x1="${x - bw / 4}" x2="${x + bw / 4}" y1="${Y(r.whisker_hi)}" y2="${Y(r.whisker_hi)}" stroke="#333"/>`;
+      s += `<rect class="mark" data-i="${i}" tabindex="0" role="img" aria-label="${esc(label)}" x="${x - bw / 2}" y="${Y(r.p75)}" width="${bw}" height="${Y(r.p25) - Y(r.p75)}" fill="${col}" stroke="#333"/>`;
+      s += `<line x1="${x - bw / 2}" x2="${x + bw / 2}" y1="${Y(r.median)}" y2="${Y(r.median)}" stroke="#111" stroke-width="2.5" pointer-events="none"/>`;
+    });
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#888"/>`;
+    s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 8}" text-anchor="middle">Ownership</text>`;
+    s += `<text class="axis-title" transform="translate(16 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">System size in kilowatts AC (kW AC)</text></svg>`;
+    const el = document.getElementById("fig4-chart"); el.innerHTML = s;
+    document.getElementById("fig4-legend").innerHTML = boxItem(PERIOD[0], C.before) + boxItem(PERIOD[1], C.after);
+    wireMarks(el, i => {
+      const r = f4[i];
+      return `<strong>${OWNER[r.owner]}, ${PERIOD[r.period]}</strong><br>Rows (n): ${fmtN(r.rows)}<br>25th / 50th / 75th percentile: ${fmt2(r.p25)} / ${fmt2(r.median)} / ${fmt2(r.p75)} kW AC<br>Whisker limits: ${fmt2(r.whisker_lo)} to ${fmt2(r.whisker_hi)} kW AC<br>Rows beyond the whiskers: ${fmtN(r.rows_beyond)}<br>Rows above 20 kW AC: ${fmtN(r.rows_above_20)}`;
+    });
+    const n = f4.reduce((a, r) => a + r.rows, 0), over = f4.reduce((a, r) => a + r.rows_above_20, 0), beyond = f4.reduce((a, r) => a + r.rows_beyond, 0);
+    document.getElementById("fig4-cap").textContent = `${SOURCE} Rows shown: ${fmtN(n)}. Axis cut at 20 kW AC; ${fmtN(over)} rows above 20 kW are included in the boxes but not drawn. Boxes: 25th, 50th, 75th percentiles. Whiskers end at 1.5 x box height beyond the box (not below 0); in the static figure they end at the furthest row inside that limit, which this page does not show because it is a single application. The ${fmtN(beyond)} rows beyond the whiskers, drawn as dots in the static figure, are counted in the table.`;
+    document.getElementById("fig4-table").innerHTML = table(["Ownership", "Period", "Rows (n)", "25th pct (kW AC)", "Median (kW AC)", "75th pct (kW AC)", "Whisker limits (kW AC)", "Rows beyond whiskers (n)", "Rows above 20 kW AC (n)"],
+      f4.map(r => [OWNER[r.owner], PERIOD[r.period], fmtN(r.rows), fmt2(r.p25), fmt2(r.median), fmt2(r.p75), `${fmt2(r.whisker_lo)} to ${fmt2(r.whisker_hi)}`, fmtN(r.rows_beyond), fmtN(r.rows_above_20)]));
+  })();
+
+  // ---------- Fig 6: correlation heat map ----------
+  (function () {
+    const f6 = load("fig6_corr");
+    const vars = [...new Set(f6.map(r => r.var_col))], lab = Object.fromEntries(f6.map(r => [r.var_col, r.label_col]));
+    const k = vars.length, cell = 120, m = { l: 190, t: 10, b: 120, r: 110 }, W = m.l + k * cell + m.r, H = m.t + k * cell + m.b;
+    const wrap = (t, n) => { const w = t.split(" "), out = [""]; w.forEach(x => { if ((out[out.length - 1] + " " + x).trim().length > n) out.push(x); else out[out.length - 1] = (out[out.length - 1] + " " + x).trim(); }); return out; };
+    const fill = r => r === null ? "#e0e0e0" : (r < 0 ? mix("#ffffff", C.divLow, -r) : mix("#ffffff", C.divHigh, r));
+    let s = `<svg class="scroll" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="fig6-h fig6-cap">`;
+    f6.forEach((r, i) => {
+      const cx = vars.indexOf(r.var_col), ry = vars.indexOf(r.var_row), x = m.l + cx * cell, y = m.t + ry * cell;
+      const txt = r.r === null ? ["not", "computable"] : [r.r.toFixed(2), "n = " + fmtN(r.rows_used)];
+      const label = `${r.label_row} vs ${r.label_col}: ${r.r === null ? "not computable" : "r = " + r.r.toFixed(3)}, ${fmtN(r.rows_used)} rows`;
+      s += `<rect class="mark" data-i="${i}" tabindex="0" role="img" aria-label="${esc(label)}" x="${x}" y="${y}" width="${cell - 2}" height="${cell - 2}" fill="${fill(r.r)}"/>`;
+      const dark = r.r !== null && Math.abs(r.r) > 0.6;
+      s += `<text x="${x + cell / 2}" y="${y + cell / 2 - 4}" text-anchor="middle" font-size="15" pointer-events="none" ${dark ? 'style="fill:#fff"' : ""}>${txt[0]}</text><text x="${x + cell / 2}" y="${y + cell / 2 + 15}" text-anchor="middle" font-size="12" pointer-events="none" ${dark ? 'style="fill:#fff"' : ""}>${txt[1]}</text>`;
+    });
+    vars.forEach((v, j) => {
+      s += wrap(lab[v], 24).map((t, q, a) => `<text x="${m.l - 8}" y="${m.t + j * cell + cell / 2 + (q - (a.length - 1) / 2) * 14 + 4}" text-anchor="end" font-size="12">${esc(t)}</text>`).join("");
+      s += wrap(lab[v], 16).map((t, q) => `<text x="${m.l + j * cell + cell / 2}" y="${m.t + k * cell + 18 + q * 14}" text-anchor="middle" font-size="12">${esc(t)}</text>`).join("");
+    });
+    const lx = m.l + k * cell + 30, ly = m.t + 40, lh = 200;
+    for (let q = 0; q < 40; q++) { const r = 1 - q / 20; s += `<rect x="${lx}" y="${ly + q * lh / 40}" width="18" height="${lh / 40 + 0.5}" fill="${fill(r)}"/>`; }
+    s += `<text x="${lx}" y="${ly - 12}" font-size="12">Pearson r</text>` + [1, 0.5, 0, -0.5, -1].map(v => `<text x="${lx + 24}" y="${ly + (1 - v) / 2 * lh + 4}" font-size="11">${v.toFixed(1)}</text>`).join("") + "</svg>";
+    const el = document.getElementById("fig6-chart"); el.innerHTML = s;
+    wireMarks(el, i => { const r = f6[i]; return `<strong>${esc(r.label_row)}</strong><br>vs ${esc(r.label_col)}<br>${r.r === null ? "Not computable (cost exists only where tpo = 0)" : "Pearson r: " + r.r.toFixed(3)}<br>Rows used (n): ${fmtN(r.rows_used)}`; });
+    document.getElementById("fig6-cap").textContent = `${SOURCE} Rows shown: 127,548. Pairs with a cost column use the 90,477 customer-owned rows with a cost; cost vs tpo is not computable because cost exists only where tpo = 0.`;
+    document.getElementById("fig6-table").innerHTML = table(["Variable", "Variable", "Pearson r", "Rows used (n)"],
+      f6.filter(r => vars.indexOf(r.var_row) < vars.indexOf(r.var_col)).map(r => [r.label_row, r.label_col, r.r === null ? "not computable" : r.r.toFixed(3), fmtN(r.rows_used)]));
+  })();
+
+  // ---------- Models: equations and tables ----------
+  const mfit = load("model_fit"), mcoef = load("model_coef");
+  (function () {
+    document.getElementById("mod-eq").innerHTML = load("model_equations").map(r => `<p class="eq"><strong>${esc(r.Model)}</strong> (n = ${fmtN(r["Rows (n)"])}):<br>${esc(r["Fitted equation"])}.<br><span class="sub">ZIP code effects: ${esc(r["ZIP effects saved in"])}.</span></p>`).join("");
+    const TERM = { "(Intercept)": "Intercept", system_size_ac_kw: "System size (kW AC)", after_cutoff: "Received after April 14, 2023 (1 = yes)" };
+    const f = (x, mdl) => mdl === 1 ? fmt2(x) : x.toFixed(4);
+    document.getElementById("mod-coef").innerHTML = table(["Model", "Term", "Estimate", "Standard error", "Robust standard error (HC1)"],
+      mcoef.map(r => [r.model === 1 ? "Model 1 (US dollars)" : "Model 2 (probability)", TERM[r.term], f(r.estimate, r.model), r.model === 1 ? fmt2(r.se) : r.se.toFixed(5), r.model === 1 ? fmt2(r.se_robust_hc1) : r.se_robust_hc1.toFixed(5)]));
+    document.getElementById("mod-fit").innerHTML = table(["Model", "Rows (n)", "Coefficients", "ZIP groups (reference)", "R-squared", "Adjusted R-squared", "RMSE"],
+      mfit.map((r, i) => [r.model, fmtN(r.rows_n), r.coefficients, `${r.zip_groups} (${r.reference_zip}); ${r.zips_in_other} ZIPs, ${fmtN(r.rows_in_other)} rows in Other`, r.r_squared.toFixed(4), r.adj_r_squared.toFixed(4), i === 0 ? money0(r.rmse) : r.rmse.toFixed(4)]));
+    const cl = load("model_classification");
+    document.getElementById("mod-class").innerHTML = table(Object.keys(cl[0]), cl.map(r => Object.values(r).map((v, j) => j ? fmtN(v) : v)));
+    const rg = load("model_fitted_range");
+    document.getElementById("mod-range").innerHTML = table(["Model 2 fitted value", "Rows (n)", "Share (%)"], rg.map(r => [r["Fitted value"], fmtN(r["Rows (n)"]), fmt2(r["Share (%)"])]));
+    const mm = load("model_mean")[0];
+    document.getElementById("mod-mean").innerHTML = table(["Mean predicted probability (Model 2)", "Share of rows with tpo = 1", "Third-party rows (n)", "Rows (n)"],
+      [[mm["Mean predicted probability"].toFixed(6), mm["Share of rows with tpo = 1"].toFixed(6), fmtN(mm["Third-party rows (n)"]), fmtN(mm["Rows (n)"])]]);
+    const sc = load("model_scenarios");
+    document.getElementById("mod-scen").innerHTML = table(["Customer", "Size (kW AC)", "Period", "ZIP", "Predicted total cost", "95% prediction interval", "Implied $/W AC (interval)", "Predicted probability third-party owned", "Outside the data range? (Model 1; Model 2)"],
+      sc.map(r => [r.Customer, r["System size (kW AC)"], r.Period, r["ZIP code"], money0(r["Model 1: predicted total system cost ($)"]),
+        `${money0(r["Model 1: 95% prediction interval, lower ($)"]).replace("$-", "−$")} to ${money0(r["Model 1: 95% prediction interval, upper ($)"])}`,
+        `${money2(r["Implied cost per watt AC ($/W)"])} (${money2(r["Implied $/W, interval lower"]).replace("$-", "−$")} to ${money2(r["Implied $/W, interval upper"])})`,
+        r["Model 2: predicted probability third-party owned"].toFixed(4), `${r["Model 1: outside data range?"]}; ${r["Model 2: outside data range?"]}`]));
+  })();
+
+  // ---------- Fig 7 and 8: Model 1 binned scatter (predicted vs actual; errors vs predicted) ----------
+  function binFig(id, data, yLo, yHi, refLine, xTitle, yTitle, capExtra, tipY) {
+    const W = 760, H = id === "fig7" ? 680 : 520, m = { l: 96, r: 120, t: 14, b: 56 }, xLo = 0, xHi = 70000, w = 2000;
+    const X = v => m.l + (v - xLo) / (xHi - xLo) * (W - m.l - m.r), Y = v => H - m.b - (v - yLo) / (yHi - yLo) * (H - m.t - m.b);
+    const nMax = Math.max(...data.map(r => r.rows)), lg = v => Math.log10(v), col = n => mix("#D9D9D9", C.neutral, (lg(n) - lg(30)) / (lg(nMax) - lg(30)));
+    const k$ = v => (v < 0 ? "−$" : "$") + fmtN(Math.abs(v));
+    let s = `<svg class="scroll" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-h ${id}-cap">`;
+    s += `<g class="grid">${ticks(xLo, xHi, 10000).map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/>`).join("")}${ticks(yLo, yHi, 10000).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}</g>`;
+    s += `<g class="axis">${ticks(xLo, xHi, 10000).map(v => `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${k$(v)}</text>`).join("")}${ticks(yLo, yHi, 10000).map(v => `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${k$(v)}</text>`).join("")}</g>`;
+    data.forEach((r, i) => {
+      if (r.bx - w / 2 < xLo || r.bx + w / 2 > xHi || r.by - w / 2 < yLo || r.by + w / 2 > yHi) return;
+      s += `<rect class="mark" data-i="${i}" x="${X(r.bx - w / 2)}" y="${Y(r.by + w / 2)}" width="${X(w) - X(0) + 0.4}" height="${Y(0) - Y(w) + 0.4}" fill="${col(r.rows)}"/>`;
+    });
+    s += refLine(X, Y);
+    s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 10}" text-anchor="middle">${xTitle}</text>`;
+    s += `<text class="axis-title" transform="translate(18 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${yTitle}</text>`;
+    const lx = W - m.r + 30, ly = m.t + 40, lh = 180;
+    for (let q = 0; q < 30; q++) s += `<rect x="${lx}" y="${ly + q * lh / 30}" width="16" height="${lh / 30 + 0.5}" fill="${col(Math.pow(10, lg(nMax) - q / 29 * (lg(nMax) - lg(30))))}"/>`;
+    s += `<text x="${lx - 4}" y="${ly - 12}" font-size="12">Rows per bin</text><text x="${lx + 22}" y="${ly + 8}" font-size="11">${fmtN(nMax)}</text><text x="${lx + 22}" y="${ly + lh}" font-size="11">30</text></svg>`;
+    const el = document.getElementById(id + "-chart"); el.innerHTML = s;
+    wireMarks(el, i => { const r = data[i]; return `Predicted: ${k$(r.bx - w / 2)} to ${k$(r.bx + w / 2)}<br>${tipY}: ${k$(r.by - w / 2)} to ${k$(r.by + w / 2)}<br>Rows in this bin (n): ${fmtN(r.rows)}`; });
+    const n = data.reduce((a, r) => a + r.rows, 0);
+    document.getElementById(id + "-cap").textContent = `${SOURCE} Rows shown: ${fmtN(n)}. Customer-owned rows with a cost; $2,000 x $2,000 bins with at least 30 rows (${fmtN(n)} of ${fmtN(mfit[0].rows_n)} rows); ${capExtra} Hover over a bin for its counts; every bin is in the data table.`;
+    document.getElementById(id + "-table").innerHTML = table(["Predicted, bin middle ($)", `${tipY}, bin middle ($)`, "Rows (n)"], data.map(r => [fmtN(r.bx), fmtN(r.by), fmtN(r.rows)]));
+  }
+  binFig("fig7", load("fig7_bins"), 0, 70000, (X, Y) => `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(70000)}" y2="${Y(70000)}" stroke="${C.after}" stroke-width="2.5"/>`,
+    "Predicted total system cost (US dollars)", "Total system cost reported by the applicant (US dollars)", "axes cut at $70,000. Orange line: predicted = actual.", "Actual");
+  document.getElementById("fig7-h").textContent = `Model 1: predicted vs. actual total system cost (R-squared ${mfit[0].r_squared.toFixed(3)}, RMSE ${money0(mfit[0].rmse)})`;
+  binFig("fig8", load("fig8_bins"), -50000, 50000, (X, Y) => `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(70000)}" y2="${Y(0)}" stroke="${C.after}" stroke-width="2.5"/>`,
+    "Predicted total system cost (US dollars)", "Prediction error, actual minus predicted (US dollars)", "axes cut at $70,000 and +/-$50,000. Orange line: error = 0.", "Error");
+  document.getElementById("fig7-legend").remove(); document.getElementById("fig8-legend").remove();
+
+  // ---------- Fig 9: Model 2 predicted probability by actual ownership ----------
+  (function () {
+    const f9 = load("fig9_bins");
+    const W = 900, PH = 210, m = { l: 74, r: 20, t: 26, b: 56 }, gap = 40, H = m.t + 2 * PH + gap + m.b, bw = 0.02;
+    const xLo = Math.floor((Math.min(...f9.map(r => r.bin)) - bw) / 0.05) * 0.05, xHi = Math.ceil((Math.max(...f9.map(r => r.bin)) + bw) / 0.05) * 0.05;
+    const X = v => m.l + (v - xLo) / (xHi - xLo) * (W - m.l - m.r);
+    let s = `<svg class="scroll" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="fig9-h fig9-cap">`;
+    [0, 1].forEach(o => {
+      const rows = f9.filter(r => r.owner === o), top = m.t + o * (PH + gap), yMax = Math.ceil(Math.max(...rows.map(r => r.rows)) / 1000) * 1000;
+      const step = yMax > 4000 ? 2000 : 500, Y = v => top + PH - v / yMax * PH;
+      s += `<text x="${(m.l + W - m.r) / 2}" y="${top - 8}" text-anchor="middle" font-size="14">${OWNER[o]}</text>`;
+      s += `<g class="grid">${ticks(0, yMax, step).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join("")}</g>`;
+      s += `<g class="axis">${ticks(0, yMax, step).map(v => `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmtN(v)}</text>`).join("")}</g>`;
+      f9.forEach((r, i) => { if (r.owner !== o) return;
+        const label = `${OWNER[o]}, predicted ${fmt2(r.bin - bw / 2)} to ${fmt2(r.bin + bw / 2)}: ${fmtN(r.rows)} rows`;
+        s += `<rect class="mark" data-i="${i}" tabindex="-1" role="img" aria-label="${esc(label)}" x="${X(r.bin - bw / 2)}" y="${Y(r.rows)}" width="${X(bw) - X(0)}" height="${Y(0) - Y(r.rows)}" fill="${o ? C.third : C.customer}"/>`; });
+      s += `<line x1="${X(0)}" x2="${X(0)}" y1="${top}" y2="${top + PH}" stroke="${C.neutral}" stroke-width="1.2"/><line x1="${X(0.5)}" x2="${X(0.5)}" y1="${top}" y2="${top + PH}" stroke="${C.neutral}" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+    });
+    s += `<g class="axis">${ticks(xLo, xHi, 0.25).map(v => `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${v.toFixed(2)}</text>`).join("")}</g>`;
+    s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 10}" text-anchor="middle">Predicted probability third-party owned (Model 2, linear probability model)</text>`;
+    s += `<text class="axis-title" transform="translate(16 ${m.t + PH + gap / 2}) rotate(-90)" text-anchor="middle">Rows (n)</text></svg>`;
+    const el = document.getElementById("fig9-chart"); el.innerHTML = s;
+    document.getElementById("fig9-legend").innerHTML = boxItem(OWNER[0], C.customer) + boxItem(OWNER[1], C.third);
+    wireMarks(el, i => { const r = f9[i]; return `<strong>${OWNER[r.owner]}</strong><br>Predicted probability ${fmt2(r.bin - bw / 2)} to ${fmt2(r.bin + bw / 2)}<br>Rows (n): ${fmtN(r.rows)}`; });
+    const rg = load("model_fitted_range"), cl = load("model_classification"), n = f9.reduce((a, r) => a + r.rows, 0);
+    document.getElementById("fig9-cap").textContent = `${SOURCE} Rows shown: ${fmtN(n)}. Bins 0.02 wide; bins with fewer than 30 rows not drawn (${fmtN(mfit[1].rows_n - n)} rows). Dashed line: 0.5 threshold. ${fmtN(rg[0]["Rows (n)"])} rows (${fmt2(rg[0]["Share (%)"])}%) have a predicted value below 0; none is above 1. Customer-owned n = ${fmtN(cl[0].Total)}; third-party owned n = ${fmtN(cl[1].Total)}.`;
+    document.getElementById("fig9-table").innerHTML = table(["Actual ownership", "Predicted probability, bin middle", "Rows (n)"], f9.map(r => [OWNER[r.owner], fmt2(r.bin), fmtN(r.rows)]));
+  })();
+
   // ---------- Explorer ----------
   (function () {
     const BANDS = [];
@@ -29179,6 +30515,47 @@ code { font-size: 0.92em; background: var(--panel); padding: 1px 4px; border-rad
                     ["all ownership", "customer-owned", "third-party owned"][sel.owner + 1], `${YLAB[y0] || y0} to ${YLAB[y1] || y1}`];
       if (zips.includes(z) || z === "All") status.textContent = "Showing " + desc.join(", ") + ".";
       out.innerHTML = column(0, sel) + column(1, sel);
+      drawCharts(sel);
+    }
+    // Explorer chart: one small bar chart per measure, before vs after, redrawn on every change.
+    const charts = document.getElementById("ex-charts");
+    document.getElementById("ex-legend").innerHTML = boxItem(PERIOD[0], C.before) + boxItem(PERIOD[1], C.after);
+    const MEASURES = [
+      { key: "share_pct", title: "Third-party share (%)", f: v => fmt2(v) + "%", n: r => r.rows, cost: false },
+      { key: "median_cost", title: "Median total system cost", f: money0, n: r => r.cost_rows, cost: true },
+      { key: "median_cpw", title: "Median cost per watt AC", f: money2, n: r => r.cost_rows, cost: true },
+      { key: "median_size", title: "Median system size (kW AC)", f: fmt2, n: r => r.rows, cost: false }];
+    function drawCharts(sel) {
+      const rec = [0, 1].map(p => {
+        const has = p === 0 ? sel.y0 <= 2023 : sel.y1 >= 2023;
+        return { has, r: has ? exMap.get([sel.zip, sel.band, sel.owner, sel.y0, sel.y1, p].join("|")) : undefined };
+      });
+      charts.innerHTML = MEASURES.map(M => {
+        const W = 300, H = 190, m = { l: 12, r: 12, t: 26, b: 34 };
+        const vals = rec.map(({ has, r }) => {
+          if (!has) return { v: null, why: "no rows in range" };
+          if (!r) return { v: null, why: "too few (under 30)" };
+          if (M.cost && sel.owner === 1) return { v: null, why: "cost not reported" };
+          if (r[M.key] === null) return { v: null, why: "too few with a cost" };
+          return { v: r[M.key], n: M.n(r) };
+        });
+        const vmax = Math.max(1e-9, ...vals.filter(x => x.v !== null).map(x => x.v)) * 1.12;
+        const bw = (W - m.l - m.r) / 2;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(M.title + ": " + vals.map((x, p) => PERIOD[p] + " " + (x.v === null ? x.why : M.f(x.v) + ", n = " + fmtN(x.n))).join("; "))}">`;
+        svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#888"/>`;
+        vals.forEach((x, p) => {
+          const cx = m.l + bw * (p + 0.5), y0 = H - m.b;
+          if (x.v === null) { svg += `<text x="${cx}" y="${y0 - 40}" text-anchor="middle" font-size="12" style="fill:#4a4a4a;font-style:italic">${x.why}</text>`; }
+          else {
+            const h = x.v / vmax * (H - m.t - m.b);
+            svg += `<rect x="${cx - bw * 0.3}" y="${y0 - h}" width="${bw * 0.6}" height="${h}" fill="${p ? C.after : C.before}"/>`;
+            svg += `<text x="${cx}" y="${y0 - h - 6}" text-anchor="middle" font-size="14" font-weight="600">${M.f(x.v)}</text>`;
+            svg += `<text x="${cx}" y="${y0 + 14}" text-anchor="middle" font-size="11" style="fill:#4a4a4a">n = ${fmtN(x.n)}</text>`;
+          }
+          svg += `<text x="${cx}" y="${y0 + 28}" text-anchor="middle" font-size="11">${p ? "After" : "Before"}</text>`;
+        });
+        return `<figure><h3>${M.title}</h3>${svg}</svg></figure>`;
+      }).join("");
     }
     [bandSel, ownSel, y0Sel].forEach(e => e.addEventListener("change", update));
     y1Sel.addEventListener("change", () => { if (+y1Sel.value < +y0Sel.value) y0Sel.value = y1Sel.value; update(); });
