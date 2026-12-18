@@ -1,6 +1,6 @@
 # Wrangling log
 
-Written by scripts/03_clean.R on 2026-12-17 22:16 EST. Raw file: `data/raw/SDGE_Interconnection_Applications_Dataset_Historical-Oct2026.csv` (414,579 lines read = 414,578 data rows + 1 footer). Processed file: `data/processed/sdge_residential_nem_pv_clean.csv`.
+Written by scripts/03_clean.R on 2026-12-17 22:22 EST. Raw file: `data/raw/SDGE_Interconnection_Applications_Dataset_Historical-Oct2026.csv` (414,579 lines read = 414,578 data rows + 1 footer). Processed file: `data/processed/sdge_residential_nem_pv_clean.csv`.
 
 | Step | What changed | Why | Rows before | Rows after | Script |
 |---|---|---|---|---|---|
@@ -21,5 +21,6 @@ Written by scripts/03_clean.R on 2026-12-17 22:16 EST. Raw file: `data/raw/SDGE_
 | 15 | Created tpo (1 if Third Party Owned = Yes, 0 if No) | Approved (15A), recommended option. | 127,548 | 127,548 | scripts/03_clean.R |
 | 16 | Created cost_per_watt_ac = total_system_cost / (system_size_ac_kw x 1,000), dollars per watt AC | Approved (16A), recommended option. | 127,548 | 127,548 | scripts/03_clean.R |
 | 17 | Created received_year and received_month from app_received_date | Approved (17A), recommended option. | 127,548 | 127,548 | scripts/03_clean.R |
+| 18 | Dropped the publisher's cost_per_watt column (columns 12 -> 11) | Approved (18A): redundant with cost_per_watt_ac, and it includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis. | 127,548 | 127,548 | scripts/03_clean.R |
 
-Final file: 127,548 rows, 12 columns; 93,298 customer-owned rows (tpo = 0) with a Total System Cost.
+Final file: 127,548 rows, 11 columns; 93,298 customer-owned rows (tpo = 0) with a Total System Cost.

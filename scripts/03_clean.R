@@ -173,6 +173,13 @@ record("15", "Created tpo (1 if Third Party Owned = Yes, 0 if No)", "Approved (1
 record("16", "Created cost_per_watt_ac = total_system_cost / (system_size_ac_kw x 1,000), dollars per watt AC", "Approved (16A), recommended option.", nrow(d), nrow(d))
 record("17", "Created received_year and received_month from app_received_date", "Approved (17A), recommended option.", nrow(d), nrow(d))
 
+# ---- Step 18: drop the publisher's cost_per_watt column (18A) -----------------
+n0c <- ncol(d)
+d <- d %>% select(-cost_per_watt)
+record("18", paste0("Dropped the publisher's cost_per_watt column (columns ", n0c, " -> ", ncol(d), ")"),
+       "Approved (18A): redundant with cost_per_watt_ac, and it includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis.",
+       nrow(d), nrow(d))
+
 co_with_cost <- sum(d$tpo == 0 & !is.na(d$total_system_cost))
 check("final customer-owned rows with a cost", co_with_cost, expect$co_with_cost)
 
