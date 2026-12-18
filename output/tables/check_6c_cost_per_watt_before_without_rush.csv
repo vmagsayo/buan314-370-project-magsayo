@@ -1,0 +1,5 @@
+Group,Rows (n),Total system cost per watt AC (customer-owned systems) - median,After median minus this median
+"Before, all months",70767,4.4,1.22
+"Before, excluding March and April 2023",45641,4.42,1.2
+March and April 2023 only,25167,4.37,1.25
+"After, all months",19710,5.62,
