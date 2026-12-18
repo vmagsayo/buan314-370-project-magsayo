@@ -1,6 +1,6 @@
 Group,Rows (n),Third-party rows (n),Customer-owned rows (n),Unknown ownership rows (n),Third-party share (%),Customer-owned share (%),Unknown share (%)
 "Before, all months",91056,18113,72943,0,19.89,80.11,0
 "Before, excluding March and April 2023",59423,12851,46572,0,21.63,78.37,0
-March and April 2023 only,31681,5268,26413,0,16.63,83.37,0
+"March 1 - April 14, 2023 only",31633,5262,26371,0,16.63,83.37,0
 "After, all months",36492,15810,20682,0,43.32,56.68,0
 "After, with step-6 blank-ownership rows added as unknown",37434,15810,20682,942,42.23,55.25,2.52

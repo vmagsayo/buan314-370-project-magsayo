@@ -59,6 +59,17 @@ Your interpretations are recorded as written. Each check below is named but has 
 | 7b | **Other timing drivers besides the cutoff.** The monthly share moves at other dates too: it reached about 59% in Jul 2024 (n = 956) and fell to 24.48% in Dec 2025 (n = 1,262) before returning to 42.41% in Feb 2026 (n = 823) (table 9). Financing costs, federal tax-credit timing or installer promotions could drive these moves, and some of them overlap the after-period. | A third variable linked to both (time) | Compare the share in the three months right after the cutoff with later periods, and look for steps at dates other than April 2023 (for example around December 2025). A single step at the cutoff that holds afterward would point to the cutoff; several steps would point to other drivers. |
 | 7c | **Composition of the before group (the deadline rush).** Mar–Apr 2023 adds 31,681 of the 91,056 before-period rows, with a third-party share of 16.6% (5,268 third-party rows), below most earlier months. The rush lowers the before-period share, which widens the gap. Also, 942 blank-ownership (non-NEM) rows from the after period were dropped in cleaning, which changes the after-period denominator. | How rows came to be in the data | Recompute the before-period share using only months before January 2023, and recompute the after-period share counting the 942 non-NEM rows as unknown (shown separately). |
 
+## Check results
+
+Checks run by scripts/06_checks.R; tables in output/tables/check_*.csv. "What I found" is the analyst's wording.
+
+| Check | Table | What I found |
+|---|---|---|
+| 6a | check_6a_cost_per_watt_by_size_band_period.csv | Cost per watt was higher after the cutoff in all 12 size bands, with increases ranging from $0.59 to $1.70, so differences in system size alone do not explain the overall increase. |
+| 6c | check_6c_cost_per_watt_before_without_rush.csv | Excluding the March–April rush only increased the before-period median from $4.40 to $4.42/W, so the rush had little effect on the cost comparison. |
+| 7c | check_7c_third_party_share_before_without_rush.csv | Leasing increased from 21.6% before the cutoff, excluding the rush, to 43.3% afterward, or 42.2% when including unknown ownership in the denominator, so the increase holds under both adjustments. |
+| 7a | check_7a_third_party_share_by_installer.csv, check_7a_within_between_decomposition.csv | About 52% of the increase came from changes in leasing rates within installer groups and 44% from changes in installer market share, suggesting that sales managers should pay attention to both their financing options and their competitors. |
+
 ## Next steps
 
 | Check | What it would do | Status |

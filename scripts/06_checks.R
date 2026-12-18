@@ -41,14 +41,15 @@ cat(sprintf("Bands with 30+ rows in both periods: %d of %d; their gaps range %.2
     format(sum(c6a$`Before: rows (n)`[ok] + c6a$`After: rows (n)`[ok]), big.mark = ",")))
 
 # ---- 6c: before median without March-April 2023 -----------------------------------
-rush <- co$received_year == 2023 & co$received_month %in% c(3, 4)
-c6c <- data.frame(Group = c("Before, all months", "Before, excluding March and April 2023", "March and April 2023 only", "After, all months"),
+rush <- co$received_year == 2023 & co$received_month %in% c(3, 4) & co$after_cutoff == 0   # Mar 1 - Apr 14, 2023 (before period only)
+c6c <- data.frame(Group = c("Before, all months", "Before, excluding March and April 2023", "March 1 - April 14, 2023 only", "After, all months"),
   `Rows (n)` = c(sum(co$after_cutoff == 0), sum(co$after_cutoff == 0 & !rush), sum(rush), sum(co$after_cutoff == 1)),
   `Total system cost per watt AC (customer-owned systems) - median` = r2(c(before_all, median(co$cost_per_watt_ac[co$after_cutoff == 0 & !rush]),
      median(co$cost_per_watt_ac[rush]), after_all)), check.names = FALSE)
 c6c$`After median minus this median` <- r2(after_all - c6c[[3]]); c6c$`After median minus this median`[4] <- NA
 show(c6c, "check_6c_cost_per_watt_before_without_rush.csv", "Check 6c: before-period median cost per watt AC excluding March-April 2023")
-cat("Note: April 2023 rows here are April 1-14 only (April 15-30 belong to the after period).\n")
+cat("Note: the March-April 2023 rows are March 1 - April 14 only (April 15-30 belong to the after period).\n")
+stopifnot(c6c[[2]][1] == c6c[[2]][2] + c6c[[2]][3])
 
 # ---- Raw file, read-only (7c and 7a) ---------------------------------------------------
 raw_file <- list.files(file.path("data", "raw"), pattern = "^SDGE_.*\\.csv$", full.names = TRUE)
@@ -58,7 +59,7 @@ raw <- suppressWarnings(read_csv(raw_file, na = "", show_col_types = FALSE, prog
   col_types = cols(.default = col_character(), `System Size AC` = col_double(), `App Received Date` = col_date(format = "%Y-%m-%d"))))
 
 # ---- 7c: before share without March-April 2023; after share with blank rows as unknown -----
-rush_all <- d$received_year == 2023 & d$received_month %in% c(3, 4)
+rush_all <- d$received_year == 2023 & d$received_month %in% c(3, 4) & d$after_cutoff == 0   # Mar 1 - Apr 14, 2023 (before period only)
 blank <- raw %>% filter(`Customer Sector` == "Residential", `Technology Type` == "Photovoltaic", Utility == "SDGE",
                         !is.na(`App Received Date`), `App Received Date` >= as.Date("2021-09-01"),
                         `App Received Date` <= as.Date("2026-07-31"), !(`System Size AC` > 50), is.na(`Third Party Owned`))
@@ -66,7 +67,7 @@ stopifnot(nrow(blank) == 942)
 nb_after <- sum(blank$`App Received Date` > as.Date("2023-04-14")); nb_before <- nrow(blank) - nb_after
 sh <- function(k, n) r2(100 * k / n)
 a <- d$after_cutoff == 1; b <- d$after_cutoff == 0
-c7c <- data.frame(Group = c("Before, all months", "Before, excluding March and April 2023", "March and April 2023 only", "After, all months",
+c7c <- data.frame(Group = c("Before, all months", "Before, excluding March and April 2023", "March 1 - April 14, 2023 only", "After, all months",
                             "After, with step-6 blank-ownership rows added as unknown"),
   `Rows (n)` = c(sum(b), sum(b & !rush_all), sum(rush_all), sum(a), sum(a) + nb_after),
   `Third-party rows (n)` = c(sum(d$tpo[b]), sum(d$tpo[b & !rush_all]), sum(d$tpo[rush_all]), sum(d$tpo[a]), sum(d$tpo[a])),
@@ -76,6 +77,7 @@ c7c$`Third-party share (%)` <- sh(c7c$`Third-party rows (n)`, c7c$`Rows (n)`)
 c7c$`Customer-owned share (%)` <- sh(c7c$`Customer-owned rows (n)`, c7c$`Rows (n)`)
 c7c$`Unknown share (%)` <- sh(c7c$`Unknown ownership rows (n)`, c7c$`Rows (n)`)
 show(c7c, "check_7c_third_party_share_before_without_rush.csv", "Check 7c: third-party share excluding March-April 2023, and with blank rows as unknown")
+stopifnot(c7c[[2]][1] == c7c[[2]][2] + c7c[[2]][3], c7c[[3]][1] == c7c[[3]][2] + c7c[[3]][3])
 cat(sprintf("Step-6 blank-ownership rows: %d in all; %d after the cutoff, %d on or before.\n", nrow(blank), nb_after, nb_before))
 
 # ---- 7a: 10 largest installers, share before/after, within vs between decomposition -------

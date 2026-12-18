@@ -68,7 +68,7 @@ t3 <- bind_rows(
   keep %>% transmute(band = `System size in kilowatts AC - band`, period = factor(period_levels[1], period_levels), rows = `Before: rows (n)`, median_cost_per_watt = `Before: median cost per watt AC`),
   keep %>% transmute(band = `System size in kilowatts AC - band`, period = factor(period_levels[2], period_levels), rows = `After: rows (n)`, median_cost_per_watt = `After: median cost per watt AC`)) %>%
   mutate(band = factor(band, levels = keep$`System size in kilowatts AC - band`)) %>% arrange(band, period)
-title3 <- "Cost per watt increased from $4.40 to $5.62, or about 28%"
+title3 <- "Median cost per watt was higher after the cutoff in all 12 size bands."
 p3 <- ggplot(t3, aes(band, median_cost_per_watt, colour = period, shape = period)) +
   geom_point(size = 3, position = position_dodge(width = 0.5)) +
   scale_colour_manual(values = period_colors) + scale_shape_manual(values = c(16, 17)) +
@@ -89,13 +89,13 @@ title4 <- "Owned systems got smaller afterward while leased systems stayed relat
 p4 <- ggplot(d, aes(owner, system_size_ac_kw, fill = period)) +
   geom_boxplot(outlier.size = 0.4, outlier.alpha = 0.25, width = 0.65, colour = "grey20", position = position_dodge(width = 0.75)) +
   coord_cartesian(ylim = c(0, 20)) + scale_fill_manual(values = period_colors) +
-  labs(title = paste(strwrap(title4, 60), collapse = "\n"), x = lab[["tpo"]], y = "System size in kilowatts AC (kW AC)",
+  labs(title = paste(strwrap(title4, 60), collapse = "\n"), x = "Ownership", y = "System size in kilowatts AC (kW AC)",
        caption = caption_rows(nrow(d), paste0("Axis cut at 20 kW AC; ", format(sum(t4$above_20_kw), big.mark = ","),
                  " rows above 20 kW are included in the boxes but not drawn. Boxes: 25th, 50th, 75th percentiles; whiskers reach the furthest row within 1.5 x box height of the box; dots are rows beyond that."))) +
   theme_project()
 save_fig(p4, 4, "system_size_by_ownership_period", 5)
 report(4, title4, t4, data.frame(Channel = c("x", "y", "fill"),
-  Variable = c("ownership (tpo)", "system_size_ac_kw", "period (after_cutoff)"),
+  Variable = c("ownership (tpo), labelled Ownership", "system_size_ac_kw", "period (after_cutoff)"),
   Type = c("categorical, 2 levels", "kW AC (numeric, continuous)", "categorical, 2 levels")))
 
 # ---- Fig 5: change in third-party share by ZIP ------------------------------------
@@ -128,7 +128,7 @@ t6 <- expand.grid(i = seq_along(num_vars), j = seq_along(num_vars)) %>%
   mutate(var_row = num_vars[i], var_col = num_vars[j], r = round(r[cbind(i, j)], 3), rows_used = pair_n[cbind(i, j)],
          x = factor(labs6[j], levels = labs6), y = factor(labs6[i], levels = rev(labs6)),
          txt = ifelse(is.na(r), "not\ncomputable", sprintf("%.2f\nn = %s", r, trimws(format(rows_used, big.mark = ",")))))
-title6 <- "Correlations among the numeric variables"
+title6 <- "System size had the strongest correlation with total cost, while third-party ownership was positively correlated with the post-cutoff period."
 p6 <- ggplot(t6, aes(x, y, fill = r)) + geom_tile(colour = "white", linewidth = 1) + geom_text(aes(label = txt), size = 3) +
   scale_fill_gradient2(low = project_colors[["div_low"]], mid = project_colors[["div_mid"]], high = project_colors[["div_high"]],
                        midpoint = 0, limits = c(-1, 1), na.value = "grey88", name = "Pearson r") +

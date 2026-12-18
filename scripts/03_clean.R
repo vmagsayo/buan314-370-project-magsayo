@@ -210,7 +210,9 @@ lines <- c("# Wrangling log", "",
   sprintf("| %s | %s | %s | %s | %s | %s |", log$step, log$what, log$why,
           format(log$before, big.mark = ","), format(log$after, big.mark = ","), script), "",
   paste0("Final file: ", format(nrow(d), big.mark = ","), " rows, ", ncol(d), " columns; ",
-         format(co_with_cost, big.mark = ","), " customer-owned rows (tpo = 0) with a Total System Cost."))
+         format(co_with_cost, big.mark = ","), " customer-owned rows (tpo = 0) with a Total System Cost."),
+  "", "## Review notes (no change to the data)", "",
+  "- 2026-12-17, scripts/06_checks.R (checks 6c and 7c): rush-filter bug found in review. The March-April 2023 flags also caught April 15-30 rows, which are after the cutoff (41 rows in 6c, 48 in 7c), so the \"March and April 2023 only\" rows mixed periods and \"Before, all months\" did not equal \"excluding\" plus \"only\". Fixed by restricting both flags to after_cutoff = 0; the \"excluding\" rows were unaffected. The processed data file was not changed.")
 writeLines(lines, log_file)
 
 cat("\nAccounting:\n")

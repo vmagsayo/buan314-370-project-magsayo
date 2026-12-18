@@ -1,6 +1,6 @@
 # Wrangling log
 
-Written by scripts/03_clean.R on 2026-12-17 22:32 EST. Raw file: `data/raw/SDGE_Interconnection_Applications_Dataset_Historical-Oct2026.csv` (414,579 lines read = 414,578 data rows + 1 footer). Processed file: `data/processed/sdge_residential_nem_pv_clean.csv`.
+Written by scripts/03_clean.R on 2026-12-17 22:58 EST. Raw file: `data/raw/SDGE_Interconnection_Applications_Dataset_Historical-Oct2026.csv` (414,579 lines read = 414,578 data rows + 1 footer). Processed file: `data/processed/sdge_residential_nem_pv_clean.csv`.
 
 | Step | What changed | Why | Rows before | Rows after | Script |
 |---|---|---|---|---|---|
@@ -25,3 +25,7 @@ Written by scripts/03_clean.R on 2026-12-17 22:32 EST. Raw file: `data/raw/SDGE_
 | 19 | Set total_system_cost and cost_per_watt_ac to missing on customer-owned rows with cost per watt AC below $1 (1862) or above $15 (959); rows kept | Approved (19A): unrealistic prices could skew my regression, but the ownership data is still useful. | 127,548 | 127,548 | scripts/03_clean.R |
 
 Final file: 127,548 rows, 11 columns; 90,477 customer-owned rows (tpo = 0) with a Total System Cost.
+
+## Review notes (no change to the data)
+
+- 2026-12-17, scripts/06_checks.R (checks 6c and 7c): rush-filter bug found in review. The March-April 2023 flags also caught April 15-30 rows, which are after the cutoff (41 rows in 6c, 48 in 7c), so the "March and April 2023 only" rows mixed periods and "Before, all months" did not equal "excluding" plus "only". Fixed by restricting both flags to after_cutoff = 0; the "excluding" rows were unaffected. The processed data file was not changed.
