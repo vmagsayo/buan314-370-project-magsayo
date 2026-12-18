@@ -14,6 +14,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
 \usepackage{caption}
+% Two-line, right-aligned table header cell (no extra package needed)
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}r@{}}#1\end{tabular}}
 \captionsetup{font=small,labelfont=bf}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \graphicspath{{figures/}}
@@ -48,7 +50,7 @@ Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{s
 
 The data are the SDG\&E portion of the \emph{Interconnected Applications Data Set}, current as of October 31, 2026, published on California Distributed Generation Statistics (California DG Stats) by Energy Solutions for the California Public Utilities Commission under Decision D.14-11-001 \citep{dgstats2026}. Each row is one interconnection application. The raw SDG\&E file has 414,578 data rows, one footer line and 122 columns. The file, the Data Key and the Read Me were downloaded by \texttt{scripts/01\_download.R}; their checksums are recorded in \texttt{documentation/raw\_files\_manifest.csv}.
 
-\paragraph{License note.} The data source was scored \emph{Concern} on license. The 2016 terms of use restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001 \citep{dgstatsterms}. In response, the raw and processed files are not stored in the project repository, a download script fetches them, and the interactive report is planned to contain only aggregated tables. The publisher provides no citation format; the citation used here was constructed from the file name, publisher and download date.
+\paragraph{License note.} The data source was scored \emph{Concern} on license. The 2016 terms of use restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001 \citep{dgstatsterms}. In response, the raw and processed files are not stored in the project repository, a download script fetches them, and the interactive report (\url{https://vmagsayo.github.io/buan314-370-project-magsayo/}) contains only aggregated tables. The publisher provides no citation format; the citation used here was constructed from the file name, publisher and download date.
 
 % ---------------------------------------------------------------------------------
 \section{Data preparation}\label{sec:prep}
@@ -155,7 +157,7 @@ Four checks were run by \texttt{scripts/06\_checks.R} to test alternative explan
 \label{tab:checks}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Group & Customer-owned rows with a cost & Median \$/W AC & All rows & Third-party share \\
+Group & \hd{Customer-owned\\rows with a cost} & \hd{Median\\\$/W AC} & \hd{All\\rows} & \hd{Third-party\\share} \\
 \midrule
 Before, all months & 70,767 & 4.40 & 91,056 & 19.89\% \\
 Before, excluding Mar--Apr 2023 & 45,641 & 4.42 & 59,423 & 21.63\% \\
