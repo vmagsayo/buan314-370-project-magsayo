@@ -1,0 +1,35 @@
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# macOS
+.DS_Store
+
+# Raw data stays out of the repository (scripts/ downloads it instead)
+data/raw/*
+!data/raw/.gitkeep
+
+# Scratch work
+scratch/
+
+# OS clutter
+._*
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# Secrets
+.env
+.env.*
+.Renviron
+.httr-oauth
+*.pem
+*.key
+credentials*
+secrets*
+
+# Large files: .gitignore cannot filter by size, so a local pre-commit
+# hook (.git/hooks/pre-commit) blocks any staged file over 50 MB.
+*.zip
