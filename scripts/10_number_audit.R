@@ -64,9 +64,13 @@ add_d("17", "identifies only 17", "Derived: 5,759 / 33,923 = 16.98% of third-par
 add_d("23,500", "23,500", "Derived: Model 1 95% prediction-interval half-widths are 23,448, 23,454 and 23,459 (model_scenarios.csv); the analyst's sentence says roughly $23,500.")
 add_d("3.5", "about 3.5", "Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients).")
 add_d("73.40", "73.40", "Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04).")
-add_d("17,000", "\\$17,000 to", "Analyst's rounding of the 25th percentile of customer-owned total cost, $17,213 (table_01).")
+add_d("17,000", "\\$17,000 to", paste("Sentence in main.tex (Exploratory findings, item 1): 'The median system cost was $25,333, with the middle half ranging from $17,000 to $36,000, which matched my expectations.'",
+  "Source document: documentation/eda_plan.md, What I found, sub-question 1 (analyst's wording).",
+  "Derived from: output/tables/table_01_total_system_cost_spread.csv, 25th percentile of customer-owned total system cost = $17,213 (n = 90,477); the sentence rounds it to $17,000."))
 add_d("3,000", "around 3,000 per month", "Analyst's 'around 3,000 per month': monthly applications before 2023 ranged 2,046 to 3,665 (table_09).")
-add_d("6.00", "6\\.00 within four months", "Analyst's 'around $6.00': monthly median $/W was 5.99 in August 2023 (table_08).")
+add_d("6.00", "6\\.00 within four months", paste("Sentence in main.tex (Exploratory findings, item 8): 'I expected a gradual increase in cost per watt, but it rose from around $4.40 to $6.00 within four months of the cutoff, although early application counts were low.'",
+  "Source document: documentation/eda_plan.md, What I found, sub-question 8 (analyst's wording).",
+  "Derived from: output/tables/table_08_cost_per_watt_ac_by_month.csv, monthly median cost per watt AC for customer-owned systems = $5.99 in August 2023 (n = 326), the fourth full month after the cutoff; $4.40 is the before-period median (table_06_cost_per_watt_ac_by_period.csv, n = 70,767). The sentence rounds 5.99 to $6.00."))
 add_d("-0.4398", "0\\.4398", "Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table.")
 add_d("90,190", "90,190", "Derived: sum of before and after rows in the 12 bands with 30+ rows in both periods (check_6a_cost_per_watt_by_size_band_period.csv); also printed by 06_checks.R.")
 add_d("125,522", "125,522", "Derived: sum of before and after rows for the 89 unflagged ZIPs (table_12_by_zip_and_period.csv).")

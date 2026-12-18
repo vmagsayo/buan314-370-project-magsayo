@@ -1,6 +1,6 @@
 # Number audit for report/main.tex
 
-Written by scripts/10_number_audit.R on 2026-12-18 11:19 EST. Every number in the body of report/main.tex is listed with the saved output(s) that contain it.
+Written by scripts/10_number_audit.R on 2026-12-18 11:21 EST. Every number in the body of report/main.tex is listed with the saved output(s) that contain it.
 
 **Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so approximate wording in the analyst's sentences is flagged with a note instead. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
 
@@ -19,9 +19,9 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | Line | Number | Note |
 |---|---|---|
 | 33 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 102 | 17,000 | Analyst's rounding of the 25th percentile of customer-owned total cost, $17,213 (table_01). |
+| 102 | 17,000 | Sentence in main.tex (Exploratory findings, item 1): 'The median system cost was $25,333, with the middle half ranging from $17,000 to $36,000, which matched my expectations.' Source document: documentation/eda_plan.md, What I found, sub-question 1 (analyst's wording). Derived from: output/tables/table_01_total_system_cost_spread.csv, 25th percentile of customer-owned total system cost = $17,213 (n = 90,477); the sentence rounds it to $17,000. |
 | 107 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 109 | 6.00 | Analyst's 'around $6.00': monthly median $/W was 5.99 in August 2023 (table_08). |
+| 109 | 6.00 | Sentence in main.tex (Exploratory findings, item 8): 'I expected a gradual increase in cost per watt, but it rose from around $4.40 to $6.00 within four months of the cutoff, although early application counts were low.' Source document: documentation/eda_plan.md, What I found, sub-question 8 (analyst's wording). Derived from: output/tables/table_08_cost_per_watt_ac_by_month.csv, monthly median cost per watt AC for customer-owned systems = $5.99 in August 2023 (n = 326), the fourth full month after the cutoff; $4.40 is the before-period median (table_06_cost_per_watt_ac_by_period.csv, n = 70,767). The sentence rounds 5.99 to $6.00. |
 | 110 | 3,000 | Analyst's 'around 3,000 per month': monthly applications before 2023 ranged 2,046 to 3,665 (table_09). |
 | 130 | 90,190 | Derived: sum of before and after rows in the 12 bands with 30+ rows in both periods (check_6a_cost_per_watt_by_size_band_period.csv); also printed by 06_checks.R. |
 | 140 | 125,522 | Derived: sum of before and after rows for the 89 unflagged ZIPs (table_12_by_zip_and_period.csv). |
@@ -31,11 +31,11 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 270 | 17 | Derived: 5,759 / 33,923 = 16.98% of third-party rows predicted third-party (model_2_classification_0_5.csv); rounds to 17%. |
 | 272 | 23,500 | Derived: Model 1 95% prediction-interval half-widths are 23,448, 23,454 and 23,459 (model_scenarios.csv); the analyst's sentence says roughly $23,500. |
 | 278 | 28 | Derived: (5.62 - 4.40) / 4.40 = 27.7%, from table_06 medians; the analyst's sentence rounds to 28%. |
-| 292 | 3.5 | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
-| 293 | -0.4398 | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
-| 294 | 75.02 | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 294 | 95,683 | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 294 | 73.40 | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
+| 294 | 3.5 | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
+| 295 | -0.4398 | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
+| 296 | 75.02 | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
+| 296 | 95,683 | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
+| 296 | 73.40 | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
 
 ## All numbers
 
@@ -127,7 +127,7 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 95 | 43.32 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv |  |
 | 95 | 36,492 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; codebook.md; +1 more |  |
 | 102 | 25,333 | match | table_01_total_system_cost_spread.csv |  |
-| 102 | 17,000 | FLAGGED (derived) | table_05_total_system_cost_by_period.csv | Analyst's rounding of the 25th percentile of customer-owned total cost, $17,213 (table_01). |
+| 102 | 17,000 | FLAGGED (derived) | table_05_total_system_cost_by_period.csv | Sentence in main.tex (Exploratory findings, item 1): 'The median system cost was $25,333, with the middle half ranging from $17,000 to $36,000, which matched my expectations.' Source document: documentation/eda_plan.md, What I found, sub-question 1 (analyst's wording). Derived from: output/tables/table_01_total_system_cost_spread.csv, 25th percentile of customer-owned total system cost = $17,213 (n = 90,477); the sentence rounds it to $17,000. |
 | 102 | 36,000 | match | check_7a_third_party_share_by_installer.csv; table_01_total_system_cost_spread.csv |  |
 | 103 | 4.61 | match | table_02_cost_per_watt_ac_spread.csv; table_08_cost_per_watt_ac_by_month.csv; table_12_by_zip_and_period.csv; +1 more |  |
 | 103 | 3.77 | match | model_1_total_system_cost_coefficients.csv; table_02_cost_per_watt_ac_spread.csv; codebook.md |  |
@@ -147,7 +147,7 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 108 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
 | 108 | 23.4 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +2 more |  |
 | 109 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; table_06_cost_per_watt_ac_by_period.csv |  |
-| 109 | 6.00 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_08_cost_per_watt_ac_by_month.csv; +8 more | Analyst's 'around $6.00': monthly median $/W was 5.99 in August 2023 (table_08). |
+| 109 | 6.00 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; model_expectations_vs_estimates.csv; table_08_cost_per_watt_ac_by_month.csv; +8 more | Sentence in main.tex (Exploratory findings, item 8): 'I expected a gradual increase in cost per watt, but it rose from around $4.40 to $6.00 within four months of the cutoff, although early application counts were low.' Source document: documentation/eda_plan.md, What I found, sub-question 8 (analyst's wording). Derived from: output/tables/table_08_cost_per_watt_ac_by_month.csv, monthly median cost per watt AC for customer-owned systems = $5.99 in August 2023 (n = 326), the fourth full month after the cutoff; $4.40 is the before-period median (table_06_cost_per_watt_ac_by_period.csv, n = 70,767). The sentence rounds 5.99 to $6.00. |
 | 110 | 3,000 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; table_11_total_system_cost_by_size_band_period.csv; data_provenance.md; +1 more | Analyst's 'around 3,000 per month': monthly applications before 2023 ranged 2,046 to 3,665 (table_09). |
 | 110 | 18,028 | match | table_09_third_party_share_by_month.csv |  |
 | 110 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_scenarios.csv; +13 more |  |
@@ -366,21 +366,21 @@ Flagged: 18. Each flagged number is listed below with an explanation where it is
 | 278 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; table_07_third_party_share_by_period.csv; table_12_by_zip_and_period.csv |  |
 | 280 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
 | 280 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; table_09_third_party_share_by_month.csv; +3 more |  |
-| 287 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 291 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 291 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
-| 291 | -8,608 | match | model_scenarios.csv |  |
-| 292 | 3.5 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +1 more | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
-| 292 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
-| 292 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
-| 293 | 1,455 | match | model_2_fitted_range.csv |  |
-| 293 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +25 more | Small whole number (count, label, threshold or date part); matches trivially. |
-| 293 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
-| 293 | -0.4398 | FLAGGED (derived) |  | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
-| 294 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
-| 294 | 75.02 | FLAGGED (derived) |  | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 294 | 95,683 | FLAGGED (derived) |  | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
-| 294 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
-| 294 | 73.40 | FLAGGED (derived) | table_04_third_party_share.csv | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
-| 294 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
-| 294 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
+| 289 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +11 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 293 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +13 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 293 | 95 | match | model_2_tpo_lpm_coefficients.csv; table_12_by_zip_and_period.csv |  |
+| 293 | -8,608 | match | model_scenarios.csv |  |
+| 294 | 3.5 | FLAGGED (derived) | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; model_1_total_system_cost_coefficients.csv; +1 more | Derived: 45.28 / 12.90 = 3.51 (robust vs usual SE on size, model_1 coefficients). |
+| 294 | 45.28 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv |  |
+| 294 | 12.90 | match | model_1_total_system_cost_coefficients.csv; model_expectations_vs_estimates.csv; table_12_by_zip_and_period.csv |  |
+| 295 | 1,455 | match | model_2_fitted_range.csv |  |
+| 295 | 0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +25 more | Small whole number (count, label, threshold or date part); matches trivially. |
+| 295 | 1.14 | match | model_1_total_system_cost_coefficients.csv; model_2_fitted_range.csv |  |
+| 295 | -0.4398 | FLAGGED (derived) |  | Minimum Model 2 fitted value, printed by scripts/08_models.R ('Fitted range: -0.4398 to 0.8676') but not saved in a table. |
+| 296 | 0.5 | match | check_6a_cost_per_watt_by_size_band_period.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +3 more |  |
+| 296 | 75.02 | FLAGGED (derived) |  | Derived: 95,683 / 127,548 = 75.02% (model_2_classification_0_5.csv); printed by 08_models.R. |
+| 296 | 95,683 | FLAGGED (derived) |  | Derived: 89,924 + 5,759 correctly classified rows (model_2_classification_0_5.csv); printed by 08_models.R. |
+| 296 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |
+| 296 | 73.40 | FLAGGED (derived) | table_04_third_party_share.csv | Derived: 93,625 / 127,548 = 73.40% (customer-owned share; counts in model_2_classification_0_5.csv and table_04). |
+| 296 | 93,625 | match | model_2_classification_0_5.csv; table_03_system_size_spread.csv; table_04_third_party_share.csv; +1 more |  |
+| 296 | 127,548 | match | model_2_classification_0_5.csv; model_fit_stats.csv; model_scenarios.csv; +7 more |  |

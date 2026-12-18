@@ -16,6 +16,10 @@ Sales managers should strengthen their leasing and PPA offerings and tailor thei
 
 Cost data is only reported for customer-owned systems, so I cannot compare the cost of leasing with purchasing. The data only covers SDG&E's service territory, which limits how well the findings apply to other markets. The before-and-after comparisons also do not prove that NEM 3.0 caused the observed changes.
 
+## Prescriptive question
+
+The leasing model helps identify which markets may be more receptive to third-party ownership, while the cost model provides a rough pricing benchmark for customer-owned systems. To determine how reps should allocate their time, a company would need to combine these findings with its own close rates, gross profit per deal, and sales hours required for each financing option. It could then estimate expected gross profit per sales hour and allocate rep time accordingly across markets and financing options.
+
 ## AI use
 
 I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in `prompt_log.md`.
