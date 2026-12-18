@@ -1,0 +1,36 @@
+# Replication log
+
+## 2026-12-18: fresh-copy test (Part 9)
+
+**Setup.**
+- Cloned https://github.com/vmagsayo/buan314-370-project-magsayo at commit 547ab82 into a temporary folder outside the project.
+- Added `run_all.R`, which was not yet committed.
+- Moved the committed `output/tables` and `output/figures` aside so every output had to be regenerated.
+- `data/raw` and `data/processed` started empty.
+- Packages came from the project's existing renv library (linked, not reinstalled), so `renv::restore()` itself was not exercised. `renv::status()` in the project reported no issues.
+
+**Run.** `Rscript run_all.R` finished with no errors in **2.4 minutes**.
+
+| Step | Time |
+|---|---|
+| 00_setup.R | 3.4 s |
+| 01_download.R (full download from DG Stats) | 47.0 s |
+| 02_audit.R | 58.6 s |
+| 03_clean.R | 12.2 s |
+| 04_validate.R | 2.0 s, **All 17 tests passed** |
+| 05_explore.R | 1.9 s |
+| 06_checks.R | 2.8 s |
+| fig_style.R | 1.4 s |
+| 07_figures.R | 4.5 s |
+| 08_models.R | 7.3 s |
+| 09_html_data.R | skipped (planned, not written yet) |
+
+**Comparison with the project copy.**
+
+| Item | Result |
+|---|---|
+| CSV tables in output/tables | 27 produced; **all 27 byte-identical** to the project's copies |
+| Figures | all 12 produced (6 PNG + 6 PDF); the 6 PNGs are byte-identical; the 6 PDFs differ only in their embedded creation/modification date |
+| Processed data file | byte-identical (127,548 rows) |
+| Raw files | all 8 downloaded files byte-identical; checksums match the manifest |
+| Tracked documents rewritten by the run | data_audit.md, data_provenance.md, raw_files_manifest.csv and wrangling_log.md differ only in run/download timestamps |
