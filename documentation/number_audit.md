@@ -1,6 +1,6 @@
 # Number audit for report/static/main.tex
 
-Written by scripts/10_number_audit.R on 2026-12-18 13:57 EST. Every number in the body of report/static/main.tex is listed with the saved output(s) that contain it.
+Written by scripts/10_number_audit.R on 2026-12-18 14:22 EST. Every number in the body of report/static/main.tex is listed with the saved output(s) that contain it.
 
 **Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so numbers computed from saved outputs (ratios, sums, and values the analyst's sentences round) are marked "derived (sourced)" and cite output/tables/report_derived_numbers.csv, which records the exact value, formula and source. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
 
