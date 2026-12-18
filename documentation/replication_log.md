@@ -66,3 +66,13 @@
 | Figure PNGs (6) | all byte-identical |
 | Figure PDFs (6) | differ only in their embedded creation date |
 | Tracked documents rewritten by the run | data_audit.md, data_provenance.md, wrangling_log.md and number_audit.md differ only in run timestamps; these were restored to the committed versions |
+
+## Rerun after closing the build-work gaps (2026-12-18)
+
+**Run.** `Rscript run_all.R` (now including `scripts/11_report_appendix.R`) finished with no errors in **2.3 minutes**. The raw files were already downloaded.
+
+- Validation: All 17 tests passed.
+- Number audit: 391 numbers checked, 371 match, 20 derived (each sourced in `output/tables/report_derived_numbers.csv`), 0 flagged.
+- `docs/index.html`, all CSVs in `output/tables/` and the generated `.tex` files in `report/static/`: 41 files, byte-identical before and after the run (SHA-256).
+- The live GitHub Pages copy is byte-identical to `docs/index.html`.
+- Files that changed only in their timestamp were restored with `git checkout`: the four documentation files that record a run time, and the figure PDFs, which embed a creation date.

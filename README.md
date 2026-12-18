@@ -47,21 +47,21 @@ Run the numbered scripts in order to reproduce both.
 
 Run in this order by `run_all.R`. Each script's role and files are taken from its header and the paths it reads and writes.
 
-| Script | What it does | Reads | Writes |
-|---|---|---|---|
-| `scripts/00_setup.R` | Loads the packages the project uses | — | — |
-| `scripts/01_download.R` | Downloads the DG Stats data set, Data Key and Read Me; records sizes, SHA-256 checksums, rows and columns | californiadgstats.ca.gov | `data/raw/`, `documentation/data_provenance.md`, `documentation/raw_files_manifest.csv` |
-| `scripts/02_audit.R` | Profiles every column of the raw SDG&E file and lists problems with counts (changes nothing) | `data/raw/` | `documentation/data_audit.md` |
-| `scripts/03_clean.R` | Applies the approved cleaning steps, checking each row count against the plan | `data/raw/` | `data/processed/sdge_residential_nem_pv_clean.csv`, `documentation/wrangling_log.md` |
-| `scripts/04_validate.R` | 17 tests of the processed file against the codebook and wrangling log | `data/processed/`, `documentation/codebook.md`, `documentation/wrangling_log.md` | — |
-| `scripts/05_explore.R` | Summary table for each exploration sub-question, plus the correlation matrix | `data/processed/`, `documentation/codebook.md` | `output/tables/table_*.csv` |
-| `scripts/06_checks.R` | Checks 6a, 6c, 7c, 7a and M (missing values) | `data/processed/`, `data/raw/` (read-only) | `output/tables/check_*.csv` |
-| `scripts/fig_style.R` | Figure style and fixed category colors | — | `docs/project_colors.css` |
-| `scripts/07_figures.R` | Figures 1–6 (PNG and PDF) | `data/processed/`, `output/tables/`, `documentation/codebook.md` | `output/figures/fig_01`–`fig_06` |
-| `scripts/08_models.R` | Models 1–2: coefficients, fit, equations, checks, scenarios with range flags, figures 7–9, derived numbers quoted in the report | `data/processed/` | `output/tables/model_*.csv`, `output/figures/fig_07`–`fig_09` |
-| `scripts/09_html_data.R` | Aggregated tables (no group under 30 rows) written into the interactive report | `data/processed/`, `output/tables/`, `docs/project_colors.css`, `documentation/codebook.md` | `docs/index.html` (data and color blocks only) |
-| `scripts/11_report_appendix.R` | Key-variable table and Appendices A–B (codebook, wrangling log) for the LaTeX report | `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/key_variables.tex`, `appendix_codebook.tex`, `appendix_wrangling.tex` |
-| `scripts/10_number_audit.R` | Checks every number in the LaTeX report against the saved outputs (runs last) | `report/static/main.tex`, `output/tables/`, `documentation/` | `documentation/number_audit.md` |
+| Script | What it does | Reads | Writes | Packages |
+|---|---|---|---|---|
+| `scripts/00_setup.R` | Loads the packages the project uses | — | — | tidyverse, plotly, janitor |
+| `scripts/01_download.R` | Downloads the DG Stats data set, Data Key and Read Me; records sizes, SHA-256 checksums, rows and columns | californiadgstats.ca.gov | `data/raw/`, `documentation/data_provenance.md`, `documentation/raw_files_manifest.csv` | readr, openssl |
+| `scripts/02_audit.R` | Profiles every column of the raw SDG&E file and lists problems with counts (changes nothing) | `data/raw/` | `documentation/data_audit.md` | readr, dplyr, readxl |
+| `scripts/03_clean.R` | Applies the approved cleaning steps, checking each row count against the plan | `data/raw/` | `data/processed/sdge_residential_nem_pv_clean.csv`, `documentation/wrangling_log.md` | readr, dplyr |
+| `scripts/04_validate.R` | 17 tests of the processed file against the codebook and wrangling log | `data/processed/`, `documentation/codebook.md`, `documentation/wrangling_log.md` | — | readr |
+| `scripts/05_explore.R` | Summary table for each exploration sub-question, plus the correlation matrix | `data/processed/`, `documentation/codebook.md` | `output/tables/table_*.csv` | readr, dplyr, tidyr |
+| `scripts/06_checks.R` | Checks 6a, 6c, 7c, 7a and M (missing values) | `data/processed/`, `data/raw/` (read-only) | `output/tables/check_*.csv` | readr, dplyr, tidyr |
+| `scripts/fig_style.R` | Figure style and fixed category colors | — | `docs/project_colors.css` | ggplot2 |
+| `scripts/07_figures.R` | Figures 1–6 (PNG and PDF) | `data/processed/`, `output/tables/`, `documentation/codebook.md` | `output/figures/fig_01`–`fig_06` | readr, dplyr, ggplot2, scales |
+| `scripts/08_models.R` | Models 1–2: coefficients, fit, equations, checks, scenarios with range flags, figures 7–9, derived numbers quoted in the report | `data/processed/` | `output/tables/model_*.csv`, `output/figures/fig_07`–`fig_09` | readr, dplyr, ggplot2 (via fig_style.R), scales |
+| `scripts/09_html_data.R` | Aggregated tables (no group under 30 rows) written into the interactive report | `data/processed/`, `output/tables/`, `docs/project_colors.css`, `documentation/codebook.md` | `docs/index.html` (data and color blocks only) | readr, dplyr, jsonlite |
+| `scripts/11_report_appendix.R` | Key-variable table and Appendices A–B (codebook, wrangling log) for the LaTeX report | `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/key_variables.tex`, `appendix_codebook.tex`, `appendix_wrangling.tex` | base R only |
+| `scripts/10_number_audit.R` | Checks every number in the LaTeX report against the saved outputs (runs last) | `report/static/main.tex`, `output/tables/`, `documentation/` | `documentation/number_audit.md` | base R only |
 
 ## Folder map
 
