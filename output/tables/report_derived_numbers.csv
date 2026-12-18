@@ -13,5 +13,7 @@ $6.00,5.99,"median cost per watt AC, August 2023 (fourth full month after the cu
 about 3.5x,3.51,Model 1 size coefficient: robust SE / usual SE,model_1_total_system_cost_coefficients.csv,90477
 -0.4398,-0.4398,minimum Model 2 fitted value,scripts/08_models.R (model fit),127548
 73.40%,73.4,customer-owned rows / all rows x 100 (accuracy of always predicting customer-owned),model_2_classification_0_5.csv,127548
+1.2 percentage point decrease,1.16,-100 x Model 2 size coefficient (percentage points per kW AC),model_2_tpo_lpm_coefficients.csv,127548
+about 59% of the variation,59.14,100 x Model 1 R-squared,model_fit_stats.csv,90477
 "82,002 of 90,477 rows shown",82002,rows in the Figure 7 bins with at least 30 rows,model_fig07_bins.csv,90477
 "127,363 of 127,548 rows shown",127363,rows in the Figure 9 bins with at least 30 rows,model_fig09_bins.csv,127548

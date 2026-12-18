@@ -59,10 +59,10 @@ nums$decimals <- ifelse(grepl("\\.", nums$shown), nchar(sub(".*\\.", "", nums$sh
 # output/tables/report_derived_numbers.csv; each applies only on report lines matching
 # its pattern, and is marked "derived (sourced)" with that table's entry as the note.
 drv <- read.csv(file.path("output", "tables", "report_derived_numbers.csv"), check.names = FALSE)
-pat <- data.frame(shown = c("28", "17,000", "6.00", "3,000", "90,190", "125,522", "112.07", "95,683", "75.02", "17", "23,500", "3.5", "-0.4398", "73.40", "82,002", "127,363"),
+pat <- data.frame(shown = c("28", "17,000", "6.00", "3,000", "90,190", "125,522", "112.07", "95,683", "75.02", "17", "23,500", "3.5", "-0.4398", "73.40", "82,002", "127,363", "1.2", "59"),
   pattern = c("increased by 28|about 28", "\\$17,000 to", "6\\.00 within four months", "around 3,000 per month", "90,190", "125,522", "112\\.07",
-              "95,683", "75\\.02", "identifies only 17", "23,500", "about 3.5", "0\\.4398", "73.40", "82,002 of", "127,363 of"),
-  key = c("28%", "$17,000", "$6.00", "around 3,000 per month", "90,190", "125,522", "112.07", "95,683", "75.02%", "17%", "roughly $23,500", "about 3.5x", "-0.4398", "73.40%", "82,002 of 90,477 rows shown", "127,363 of 127,548 rows shown"))
+              "95,683", "75\\.02", "identifies only 17", "23,500", "about 3.5", "0\\.4398", "73.40", "82,002 of", "127,363 of", "1.2 percentage point decrease", "about 59\\\\% of the variation"),
+  key = c("28%", "$17,000", "$6.00", "around 3,000 per month", "90,190", "125,522", "112.07", "95,683", "75.02%", "17%", "roughly $23,500", "about 3.5x", "-0.4398", "73.40%", "82,002 of 90,477 rows shown", "127,363 of 127,548 rows shown", "1.2 percentage point decrease", "about 59% of the variation"))
 stopifnot(all(pat$key %in% drv[["Report shows"]]))
 derived <- data.frame(shown = pat$shown, pattern = pat$pattern, note = sapply(pat$key, function(k) {
   r <- drv[drv[["Report shows"]] == k, ]

@@ -69,7 +69,7 @@ Checks run by scripts/06_checks.R; tables in output/tables/check_*.csv. "What I 
 | 6c | check_6c_cost_per_watt_before_without_rush.csv | Excluding the March–April rush only increased the before-period median from $4.40 to $4.42/W, so the rush had little effect on the cost comparison. |
 | 7c | check_7c_third_party_share_before_without_rush.csv | Leasing increased from 21.6% before the cutoff, excluding the rush, to 43.3% afterward, or 42.2% when including unknown ownership in the denominator, so the increase holds under both adjustments. |
 | 7a | check_7a_third_party_share_by_installer.csv, check_7a_within_between_decomposition.csv | About 52% of the increase came from changes in leasing rates within installer groups and 44% from changes in installer market share, suggesting that sales managers should pay attention to both their financing options and their competitors. |
-| M (missing values) | check_m_missing_values_where.csv, check_m_missing_values_effect.csv | |
+| M (missing values) | check_m_missing_values_where.csv, check_m_missing_values_effect.csv | The cost-per-watt gap in Check M was $1.29 compared to $1.22 in the main analysis, a difference of only $0.07/W, suggesting that the finding was relatively stable under this check. |
 
 ## Next steps
 

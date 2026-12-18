@@ -84,4 +84,4 @@ renv/, renv.lock          pinned R package versions
 
 ## AI use statement
 
-I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in `prompt_log.md`.
+I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in `prompt_log.md`. I also used ChatGPT to help evaluate my analytical decisions and draft and refine the wording of my findings, model expectations and interpretations, recommendations, limitations, introduction, executive summary, next steps, and project reflections. I made the final decisions and reviewed the AI-assisted drafts for accuracy.

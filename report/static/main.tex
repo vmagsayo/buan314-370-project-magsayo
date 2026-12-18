@@ -48,7 +48,7 @@ Recording: & waived per Dr.\ Levkoff \\
 % ---------------------------------------------------------------------------------
 \section*{Executive summary}
 
-\textbf{[TODO: Vince]} (at most 250 words: the problem, the data, the three main findings with numbers, what the models can and cannot predict, and the recommendation)
+This report examines changes in residential solar pricing and ownership patterns across SDG\&E's service territory following the April 14, 2023 NEM 3.0 cutoff, using 127,548 interconnected applications. Median cost per watt for customer-owned systems increased by 28\%, from \$4.40 to \$5.62, while third-party ownership increased from 19.9\% to 43.3\%. Cost per watt was higher after the cutoff in all 12 sufficiently populated size bands, and the increase in third-party ownership remained substantial after excluding the application rush before the deadline. Holding system size and ZIP code constant, the regression models estimated that systems received after the cutoff cost \$6,668 more and were 21.5 percentage points more likely to be third-party owned. However, both models are better suited for market-level planning than individual customer decisions given their prediction errors and limited classification performance. Solar sales managers should strengthen their leasing and PPA offerings, tailor their sales strategies by ZIP code, and monitor changes in competitor financing offerings. These findings are limited to SDG\&E's service territory and do not establish that NEM 3.0 caused the observed changes. Further model testing and internal sales and profitability data would help managers determine how to allocate sales resources more effectively.
 
 \newpage
 
@@ -59,7 +59,7 @@ NEM 3.0 reduced the credits homeowners receive for exporting solar power to the 
 
 After the cutoff, median cost per watt for customer-owned systems increased by 28\%, from \$4.40 to \$5.62, while third-party ownership increased from 19.9\% to 43.3\%.
 
-\textbf{[TODO: Vince]} (which two of the three problem statements this report takes up)
+This report addresses the descriptive and predictive problem statements by examining how residential solar costs and ownership patterns changed after the April 14, 2023 cutoff and modeling both outcomes using system size, application period, and ZIP code.
 
 Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{sec:data} and~\ref{sec:prep} describe the data and its preparation, Section~\ref{sec:eda} reports the exploratory findings, Section~\ref{sec:models} the two regression models, and Sections~\ref{sec:conclusions}--\ref{sec:next} the conclusions, limitations and next steps. The appendices give the codebook, the wrangling log and the AI use statement.
 
@@ -76,6 +76,8 @@ Section~\ref{sec:statements} gives the three problem statements, Sections~\ref{s
 \section{Data and provenance}\label{sec:data}
 
 The data are the SDG\&E portion of the \emph{Interconnected Applications Data Set}, current as of October 31, 2026, published on California Distributed Generation Statistics (California DG Stats) by Energy Solutions for the California Public Utilities Commission under Decision D.14-11-001 \citep{dgstats2026}. Each row is one interconnection application. The raw SDG\&E file has 414,578 data rows, one footer line and 122 columns. The file, the Data Key and the Read Me were downloaded by \texttt{scripts/01\_download.R}; their checksums are recorded in \texttt{documentation/raw\_files\_manifest.csv}.
+
+Of the 127,548 rows, 127,467 have Application Status `Interconnected', 73 are decommissioned (which the publisher includes), and 8 are `APPROVED'.
 
 Table~\ref{tab:keyvars} lists the variables the statements and models use.
 
@@ -235,7 +237,7 @@ The fitted equations (saved in \texttt{output/tables/model\_equations.csv}) are:
 \end{align*}
 where After cutoff is 1 for applications received after April 14, 2023 and 0 otherwise, and the ZIP effect is 0 for the reference ZIP code 91901 and the ZIP code's coefficient otherwise (101 other ZIP groups in Model~1 and 104 in Model~2; all are in the coefficient tables in \texttt{output/tables}).
 
-\textbf{[TODO: Vince]} (interpretation of the Model~2 size slope)
+Holding ZIP code and period constant, each additional kW of system size is associated with a 1.2 percentage point decrease in the estimated probability of third-party ownership.
 
 
 \begin{table}[H]
@@ -324,7 +326,7 @@ Figures~\ref{fig:m1pred}--\ref{fig:m2prob} show the fit. Figures~\ref{fig:m1pred
 
 \paragraph{Checks.} Three checks were run by \texttt{scripts/08\_models.R}. First, the prediction for the first row of each model's data was recomputed by hand from the coefficients (intercept, size term, after-cutoff term and ZIP term) and equals the script's prediction: \$43,938.03 for Model~1 and 0.1614 for Model~2 (\texttt{model\_check\_worked\_prediction.csv}). Second, Model~2's average predicted probability, 0.265963, equals the share of third-party rows, 0.265963 (33,923 of 127,548; \texttt{model\_check\_mean\_probability.csv}). Third, none of the three scenarios in Table~\ref{tab:scen} is outside the range of system sizes in the data, overall or for its ZIP code and period (\texttt{model\_scenarios.csv}).
 
-\textbf{[TODO: Vince]} (sentence on fit being judged on the same rows the models were fitted to)
+The cost model explains about 59\% of the variation in total system cost, while the ownership model has 75\% accuracy compared to a baseline of 73.4\%, although both results are based on in-sample performance.
 
 The analyst's conclusions from the models, as recorded:
 \begin{itemize}\setlength\itemsep{1pt}
@@ -352,7 +354,7 @@ The leasing model helps identify which markets may be more receptive to third-pa
 
 Cost data is only reported for customer-owned systems, so I cannot compare the cost of leasing with purchasing. The data only covers SDG\&E's service territory, which limits how well the findings apply to other markets. The before-and-after comparisons also do not prove that NEM 3.0 caused the observed changes.
 
-\textbf{[TODO: Vince]} (limitations additions: who is missing from the data, measurement, and that each model was judged on the rows it was fitted to)
+The dataset excludes applications that did not result in interconnected systems, so it does not represent everyone who considered installing solar. Reported system costs may also vary in terms of what equipment and installation expenses they include. Both models were evaluated using the same data they were fitted on, so their performance on new observations remains unknown.
 
 The following model notes are factual notes compiled by Claude Code:
 \begin{itemize}\setlength\itemsep{1pt}
@@ -365,7 +367,7 @@ The following model notes are factual notes compiled by Claude Code:
 % ---------------------------------------------------------------------------------
 \section{Next steps}\label{sec:next}
 
-\textbf{[TODO: Vince]} (how the predictions could be tested and improved in BUAN 381; the prescriptive statement again: the decision, the objective, the constraint, and the further data it would need)
+In BUAN 381, I would evaluate both models using held-out data to determine how well they perform on new observations. The next step for the prescriptive problem would be to determine how sales reps should split their time between customer-owned and third-party offers. The objective would be to maximize expected gross profit subject to a fixed number of available sales hours. This would require company-specific data on close rates, gross profit per deal, and sales hours required for each financing option.
 
 \bibliographystyle{apalike}
 \bibliography{references}
@@ -379,7 +381,7 @@ The following model notes are factual notes compiled by Claude Code:
 
 \section{AI use statement}\label{sec:ai}
 
-I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in \texttt{prompt\_log.md}.
+I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in \texttt{prompt\_log.md}. I also used ChatGPT to help evaluate my analytical decisions and draft and refine the wording of my findings, model expectations and interpretations, recommendations, limitations, introduction, executive summary, next steps, and project reflections. I made the final decisions and reviewed the AI-assisted drafts for accuracy.
 
 The analysis was run in R \citep{rcore} with readr, dplyr, tidyr and ggplot2 \citep{readr,dplyr,tidyr,ggplot2}; package versions are pinned with renv \citep{renv} and listed in \texttt{documentation/versions.md}. The full analysis reruns from a fresh copy of the repository with \texttt{run\_all.R}.
 

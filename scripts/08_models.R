@@ -288,6 +288,10 @@ drv <- data.frame(
   `Rows (n)` = c(sum(t06[[2]]), t01[1, 2], aug[[3]], sum(pre[[3]]), sum(k6a[[2]] + k6a[[4]]), sum(k12[[2]] + k12[[5]]), nrow(d1),
                  cls[3, 4], cls[3, 4], cls[2, 4], nrow(d1), nrow(d1), nrow(d2), cls[3, 4]),
   check.names = FALSE)
+drv <- rbind(drv, data.frame(`Report shows` = c("1.2 percentage point decrease", "about 59% of the variation"),
+  Computed = c(round(-100 * g(m2, "system_size_ac_kw")$estimate, 2), round(100 * m1$fit$r_squared, 2)),
+  Formula = c("-100 x Model 2 size coefficient (percentage points per kW AC)", "100 x Model 1 R-squared"),
+  Source = c("model_2_tpo_lpm_coefficients.csv", "model_fit_stats.csv"), `Rows (n)` = c(nrow(d2), nrow(d1)), check.names = FALSE))
 drv <- rbind(drv, data.frame(`Report shows` = c("82,002 of 90,477 rows shown", "127,363 of 127,548 rows shown"),
   Computed = c(sum(shown7$rows), sum(f9$rows)),
   Formula = c("rows in the Figure 7 bins with at least 30 rows", "rows in the Figure 9 bins with at least 30 rows"),

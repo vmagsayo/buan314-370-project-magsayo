@@ -1,0 +1,8 @@
+Application Status,Rows (n),Share of processed rows (%),Group
+APPROVED,8,0.01,APPROVED
+DECOMMISSIONED-DEACTIVATED,5,0,Decommissioned (included by the publisher)
+DECOMMISSIONED-DESTROYED,1,0,Decommissioned (included by the publisher)
+DECOMMISSIONED-REMOVED,67,0.05,Decommissioned (included by the publisher)
+Interconnected,127467,99.94,Interconnected
+All decommissioned statuses,73,,Decommissioned (included by the publisher)
+All processed rows,127548,100,

@@ -22,4 +22,28 @@ The leasing model helps identify which markets may be more receptive to third-pa
 
 ## AI use
 
-I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in `prompt_log.md`.
+I used Claude Code to write R scripts, generate figures, run statistical models, and maintain documentation. I used Claude to help plan prompts, evaluate decisions, check results, identify errors, and develop and review my interpretations. My AI interactions are documented in `prompt_log.md`. I also used ChatGPT to help evaluate my analytical decisions and draft and refine the wording of my findings, model expectations and interpretations, recommendations, limitations, introduction, executive summary, next steps, and project reflections. I made the final decisions and reviewed the AI-assisted drafts for accuracy.
+
+## Executive summary
+
+This report examines changes in residential solar pricing and ownership patterns across SDG&E's service territory following the April 14, 2023 NEM 3.0 cutoff, using 127,548 interconnected applications. Median cost per watt for customer-owned systems increased by 28%, from $4.40 to $5.62, while third-party ownership increased from 19.9% to 43.3%. Cost per watt was higher after the cutoff in all 12 sufficiently populated size bands, and the increase in third-party ownership remained substantial after excluding the application rush before the deadline. Holding system size and ZIP code constant, the regression models estimated that systems received after the cutoff cost $6,668 more and were 21.5 percentage points more likely to be third-party owned. However, both models are better suited for market-level planning than individual customer decisions given their prediction errors and limited classification performance. Solar sales managers should strengthen their leasing and PPA offerings, tailor their sales strategies by ZIP code, and monitor changes in competitor financing offerings. These findings are limited to SDG&E's service territory and do not establish that NEM 3.0 caused the observed changes. Further model testing and internal sales and profitability data would help managers determine how to allocate sales resources more effectively.
+
+## Problem statements addressed
+
+This report addresses the descriptive and predictive problem statements by examining how residential solar costs and ownership patterns changed after the April 14, 2023 cutoff and modeling both outcomes using system size, application period, and ZIP code.
+
+## Model 2 size slope
+
+Holding ZIP code and period constant, each additional kW of system size is associated with a 1.2 percentage point decrease in the estimated probability of third-party ownership.
+
+## In-sample fit
+
+The cost model explains about 59% of the variation in total system cost, while the ownership model has 75% accuracy compared to a baseline of 73.4%, although both results are based on in-sample performance.
+
+## Additional limitations
+
+The dataset excludes applications that did not result in interconnected systems, so it does not represent everyone who considered installing solar. Reported system costs may also vary in terms of what equipment and installation expenses they include. Both models were evaluated using the same data they were fitted on, so their performance on new observations remains unknown.
+
+## Next steps
+
+In BUAN 381, I would evaluate both models using held-out data to determine how well they perform on new observations. The next step for the prescriptive problem would be to determine how sales reps should split their time between customer-owned and third-party offers. The objective would be to maximize expected gross profit subject to a fixed number of available sales hours. This would require company-specific data on close rates, gross profit per deal, and sales hours required for each financing option.

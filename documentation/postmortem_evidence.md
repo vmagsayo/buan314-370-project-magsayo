@@ -1,5 +1,7 @@
 # Postmortem evidence (Prompt 13.1)
 
+> ChatGPT was also used outside this project folder to help evaluate analytical decisions and refine wording (see the AI-use statement). Those conversations are not in prompt_log.md, so the counts below cover Claude Code and the Claude coaching chat only.
+
 Compiled by Claude Code on 2026-12-18 from `documentation/prompt_log.md`, `documentation/wrangling_log.md` and the commit history (`git log`). These are counts and quotes from the record only: no ratings, no explanations, no drafting. Where the record is silent the cell says "no record."
 
 **How to read it.**

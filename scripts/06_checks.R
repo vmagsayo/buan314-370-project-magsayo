@@ -57,7 +57,7 @@ stopifnot(c6c[[2]][1] == c6c[[2]][2] + c6c[[2]][3])
 raw_file <- list.files(file.path("data", "raw"), pattern = "^SDGE_.*\\.csv$", full.names = TRUE)
 raw <- suppressWarnings(read_csv(raw_file, na = "", show_col_types = FALSE, progress = FALSE,
   col_select = c(`Application Id`, `Customer Sector`, `Technology Type`, Utility, `App Received Date`,
-                 `System Size AC`, `Third Party Owned`, `Installer Name`, `Total System Cost`),
+                 `System Size AC`, `Third Party Owned`, `Installer Name`, `Total System Cost`, `Application Status`),
   col_types = cols(.default = col_character(), `System Size AC` = col_double(), `Total System Cost` = col_double(), `App Received Date` = col_date(format = "%Y-%m-%d"))))
 
 # ---- 7c: before share without March-April 2023; after share with blank rows as unknown -----
@@ -157,3 +157,16 @@ cme <- e %>% tidyr::pivot_wider(id_cols = version, names_from = after_cutoff, va
             `Change in median cost per watt AC` = r2(med_cpw_1 - med_cpw_0),
             `Before: median system size (kW AC)` = r2(med_size_0), `After: median system size (kW AC)` = r2(med_size_1))
 show(cme, "check_m_missing_values_effect.csv", "Check M (effect): customer-owned medians with and without the values set missing")
+
+# ---- Application Status of the processed rows (raw file, read-only; no rows dropped) ----------
+st <- d %>% select(application_id, after_cutoff) %>%
+  left_join(raw %>% select(application_id = `Application Id`, status = `Application Status`), by = "application_id")
+stopifnot(nrow(st) == nrow(d), !anyNA(st$status))
+cst <- st %>% count(`Application Status` = status, name = "Rows (n)") %>%
+  mutate(`Share of processed rows (%)` = round(100 * `Rows (n)` / nrow(d), 2),
+         `Group` = ifelse(grepl("^DECOMMISSIONED", `Application Status`), "Decommissioned (included by the publisher)", `Application Status`))
+cst <- bind_rows(cst,
+  tibble(`Application Status` = "All decommissioned statuses", `Rows (n)` = sum(cst$`Rows (n)`[grepl("^DECOMMISSIONED", cst$`Application Status`)]),
+         `Share of processed rows (%)` = NA, Group = "Decommissioned (included by the publisher)"),
+  tibble(`Application Status` = "All processed rows", `Rows (n)` = nrow(d), `Share of processed rows (%)` = 100, Group = ""))
+show(cst, "check_s_application_status.csv", "Application Status of the processed rows (raw file, read-only)")
