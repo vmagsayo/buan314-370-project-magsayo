@@ -164,3 +164,58 @@ names(t12) <- c(L("service_zip"),
 save(t12, 12, "by_zip_and_period", "Third-party share and median cost per watt AC by ZIP and period")
 
 cat("\nBefore = received on or before 2023-04-14 (after_cutoff = 0); after = received after 2023-04-14 (after_cutoff = 1).\n")
+
+# ---- Prompt 6.4: correlation matrix of the numeric variables ------------------------
+# Included: every numeric variable in the processed data, with tpo and after_cutoff
+# as stored (0/1). Left out: application_id and service_zip (identifier and code
+# columns), received_year and received_month (calendar fields that duplicate the
+# date), and app_received_date (a date, not a number).
+# Pearson correlation, pairwise: each pair uses every row where both values are
+# present. total_system_cost and cost_per_watt_ac exist only on customer-owned rows
+# (tpo = 0), so their correlation with tpo cannot be computed (tpo is constant there).
+suppressMessages(library(ggplot2))
+fig_dir <- file.path("output", "figures")
+dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+
+num_vars <- c("total_system_cost", "cost_per_watt_ac", "system_size_ac_kw", "tpo", "after_cutoff")
+m <- as.matrix(d[, num_vars])
+pair_n <- crossprod(!is.na(m))                              # rows used for each pair
+r <- suppressWarnings(cor(m, use = "pairwise.complete.obs"))
+r[pair_n < 3 | is.na(r)] <- NA
+
+labs <- sapply(num_vars, L)
+t13 <- data.frame(Variable = labs, round(r, 3), check.names = FALSE); names(t13)[-1] <- labs
+save(t13, 13, "correlation_matrix", "Correlation matrix (Pearson, pairwise)")
+t13n <- data.frame(Variable = labs, pair_n, check.names = FALSE); names(t13n)[-1] <- labs
+write_csv(t13n, file.path(out_dir, "table_13_correlation_matrix_rows_used.csv"))
+cat("Rows used per pair saved: output/tables/table_13_correlation_matrix_rows_used.csv\n")
+print(t13n, row.names = FALSE)
+
+# Pairs with |r| >= 0.2, strongest first
+pr <- which(upper.tri(r), arr.ind = TRUE)
+pairs <- data.frame(`Variable 1` = labs[pr[, 1]], `Variable 2` = labs[pr[, 2]],
+                    r = round(r[pr], 3), `Rows used (n)` = pair_n[pr], check.names = FALSE)
+t14 <- pairs %>% filter(!is.na(r), abs(r) >= 0.2) %>% arrange(desc(abs(r)))
+save(t14, 14, "correlation_pairs_abs_0_2", "Pairs with correlation of 0.2 or more in absolute value")
+cat("Pairs not computable:", sum(is.na(r[pr])), "\n")
+
+# Heat map: codebook labels, colour scale centred on zero, value in each cell
+wrap <- function(x) sapply(x, function(s) paste(strwrap(s, 28), collapse = "\n"))
+hm <- expand.grid(i = seq_along(num_vars), j = seq_along(num_vars))
+hm$r <- r[cbind(hm$i, hm$j)]; hm$n <- pair_n[cbind(hm$i, hm$j)]
+hm$x <- factor(wrap(labs)[hm$j], levels = wrap(labs))
+hm$y <- factor(wrap(labs)[hm$i], levels = rev(wrap(labs)))
+hm$txt <- ifelse(is.na(hm$r), "not\ncomputable", sprintf("%.2f\nn = %s", hm$r, format(hm$n, big.mark = ",")))
+p <- ggplot(hm, aes(x, y, fill = r)) +
+  geom_tile(colour = "white", linewidth = 0.8) +
+  geom_text(aes(label = txt), size = 3.2) +
+  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 0,
+                       limits = c(-1, 1), na.value = "grey85", name = "Pearson r") +
+  labs(title = "Correlation matrix of numeric variables",
+       subtitle = "Pearson r, pairwise complete rows; n = rows used for each pair",
+       caption = "Source: CA DG Stats, SDG&E residential NEM PV applications, Sep 2021 - Jul 2026 (processed, 127,548 rows)",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1), panel.grid = element_blank())
+ggsave(file.path(fig_dir, "fig_13_correlation_heatmap.png"), p, width = 9, height = 7.5, dpi = 200, bg = "white")
+cat("Saved: output/figures/fig_13_correlation_heatmap.png\n")

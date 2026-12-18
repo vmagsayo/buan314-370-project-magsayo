@@ -1,0 +1,5 @@
+Variable 1,Variable 2,r,Rows used (n)
+Total system cost reported by the applicant (customer-owned systems),System size in kilowatts AC,0.751,90477
+Total system cost reported by the applicant (customer-owned systems),Total system cost per watt AC (customer-owned systems),0.461,90477
+Total system cost per watt AC (customer-owned systems),"Received after April 14, 2023 (1 = yes, 0 = no)",0.272,90477
+"Third-party owned (1 = yes, 0 = no)","Received after April 14, 2023 (1 = yes, 0 = no)",0.24,127548
