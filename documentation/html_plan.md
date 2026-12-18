@@ -1,6 +1,6 @@
 # Plan for the interactive HTML report (Part 7.5)
 
-Built in Part 11 (2026-12-18): `docs/index.html` (1,661,337 bytes) with its data written by `scripts/09_html_data.R`. GitHub Pages is not turned on yet (step 4 below needs your approval).
+Built in Part 11 (2026-12-18): `docs/index.html` (1,661,337 bytes) with its data written by `scripts/09_html_data.R`. Published with GitHub Pages from `/docs` on main (turned on 2026-12-18 with your approval): https://vmagsayo.github.io/buan314-370-project-magsayo/
 
 ## Purpose
 

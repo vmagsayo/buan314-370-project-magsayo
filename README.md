@@ -5,7 +5,7 @@
 ## Reports
 
 - Static report: _[link to static report — to be added]_
-- Interactive report: _[link to interactive report — to be added]_
+- Interactive report: https://vmagsayo.github.io/buan314-370-project-magsayo/ (source: `docs/index.html`)
 
 Recorded presentation waived per Dr. Levkoff.
 
