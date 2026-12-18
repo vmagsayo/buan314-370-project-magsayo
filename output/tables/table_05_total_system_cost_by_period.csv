@@ -1,0 +1,4 @@
+"Received after April 14, 2023 (1 = yes, 0 = no)",Rows (n),Total system cost reported by the applicant (customer-owned systems) - 25th percentile,Total system cost reported by the applicant (customer-owned systems) - median,Total system cost reported by the applicant (customer-owned systems) - 75th percentile,Fewer than 30 rows
+0 = on or before 2023-04-14,70767,16995.5,24000,34409.5,
+1 = after 2023-04-14,19710,20000,30000,42118.5,
+Difference (after minus before),,,6000,,

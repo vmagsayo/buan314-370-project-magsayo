@@ -26,7 +26,8 @@ script   <- "scripts/03_clean.R"
 # because 6 of those 80 rows were received in August 2026 and leave in step 2.
 expect <- list(raw_rows = 414579, step1 = 414578, step2 = 128669,
                step3_values = 74, step4_values = 53, step5 = 128490,
-               step6 = 127548, co_with_cost = 93298,
+               step6 = 127548, co_with_cost = 90477,
+               step19_low = 1862, step19_high = 959,
                before_cutoff = 91056, after_cutoff = 36492)
 
 log_rows <- list()
@@ -179,6 +180,18 @@ d <- d %>% select(-cost_per_watt)
 record("18", paste0("Dropped the publisher's cost_per_watt column (columns ", n0c, " -> ", ncol(d), ")"),
        "Approved (18A): redundant with cost_per_watt_ac, and it includes values computed from costs I rejected and, for third-party rows, from the tax-credit cost basis.",
        nrow(d), nrow(d))
+
+# ---- Step 19: customer-owned cost per watt AC outside $1-$15 -> missing (19A) --
+n0 <- nrow(d)
+low  <- d$tpo == 0 & !is.na(d$cost_per_watt_ac) & d$cost_per_watt_ac < 1
+high <- d$tpo == 0 & !is.na(d$cost_per_watt_ac) & d$cost_per_watt_ac > 15
+check("step 19 (below $1 per watt)", sum(low), expect$step19_low)
+check("step 19 (above $15 per watt)", sum(high), expect$step19_high)
+d$total_system_cost[low | high] <- NA
+d$cost_per_watt_ac[low | high]  <- NA
+record("19", paste0("Set total_system_cost and cost_per_watt_ac to missing on customer-owned rows with cost per watt AC below $1 (",
+                    sum(low), ") or above $15 (", sum(high), "); rows kept"),
+       "Approved (19A): unrealistic prices could skew my regression, but the ownership data is still useful.", n0, nrow(d))
 
 co_with_cost <- sum(d$tpo == 0 & !is.na(d$total_system_cost))
 check("final customer-owned rows with a cost", co_with_cost, expect$co_with_cost)

@@ -1,0 +1,4 @@
+"Received after April 14, 2023 (1 = yes, 0 = no)",Rows (n),"Third-party owned (1 = yes, 0 = no) - rows with 1 (n)","Third-party owned (1 = yes, 0 = no) - share with 1 (%)",Fewer than 30 rows
+0 = on or before 2023-04-14,91056,18113,19.89,
+1 = after 2023-04-14,36492,15810,43.32,
+"Difference (after minus before), percentage points",,,23.43,

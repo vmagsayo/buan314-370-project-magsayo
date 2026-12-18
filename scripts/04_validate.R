@@ -108,6 +108,11 @@ for (v in names(d)) {
 mismatch <- results$test[grepl("missing count matches", results$test)]
 if (!length(mismatch)) add("Missing counts match the codebook for every column", TRUE, "all 11 columns match")
 
+# ---- Test 6b: cost and cost per watt are missing on the same rows (step 19) ---------
+pair_bad <- sum(is.na(d$total_system_cost) != is.na(d$cost_per_watt_ac))
+add("total_system_cost and cost_per_watt_ac missing on the same rows", pair_bad == 0,
+    paste0(pair_bad, " rows where only one of the two is missing"))
+
 # ---- Test 7: wrangling log accounting adds up -------------------------------------------
 wl <- md_table(readLines(log_file, warn = FALSE))
 before <- as.numeric(gsub(",", "", wl$`Rows before`)); after <- as.numeric(gsub(",", "", wl$`Rows after`))

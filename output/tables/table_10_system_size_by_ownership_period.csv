@@ -1,0 +1,5 @@
+"Third-party owned (1 = yes, 0 = no)","Received after April 14, 2023 (1 = yes, 0 = no)",Rows (n),System size in kilowatts AC - 25th percentile,System size in kilowatts AC - median,System size in kilowatts AC - 75th percentile,Fewer than 30 rows
+0,0 = on or before 2023-04-14,72943,3.96,5.4,7.36,
+0,1 = after 2023-04-14,20682,3.29,4.99,7.15,
+1,0 = on or before 2023-04-14,18113,3.28,4.38,6.05,
+1,1 = after 2023-04-14,15810,3.24,4.35,5.99,
