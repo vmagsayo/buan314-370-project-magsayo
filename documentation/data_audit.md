@@ -1,4 +1,4 @@
 # Data audit
 
-| Criterion | Score (pass / concern / fail) | Evidence | What would resolve it |
-|---|---|---|---|
+| Column | Type | Share missing | Distinct values | Min / Median / Mean / Max (numeric) | Most common values (categorical) | Problems found |
+|---|---|---|---|---|---|---|

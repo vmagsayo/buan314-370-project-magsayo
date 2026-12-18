@@ -1,4 +1,38 @@
 # Proposal
 
-| Statement | Decision-maker | Decision or need | Outcome measure (units) | Scope (one row, population, place, period) | Value |
-|---|---|---|---|---|---|
+**Project:** How NEM 3.0 changed residential solar costs and ownership in SDG&E territory
+**Author:** Vince Magsayo
+**Decision:** GO
+
+## Problem statements
+
+### 1. Descriptive
+A residential solar sales manager wants to compare median system costs ($ and $ per watt AC) for customer-owned systems and third-party ownership rates (%) for applications received on or before April 14, 2023 vs. after, to set quoted prices closer to the market median and decide which financing option to lead with. The data covers SDG&E territory (San Diego and southern Orange County) from September 2021 to August 2026 by received date, with one row per approved residential PV interconnection application.
+
+### 2. Predictive
+A residential solar sales manager wants to predict the total cost ($) of a customer-owned system and the probability (0 to 1) of third-party ownership based on system size (kW AC), application received date, and ZIP code, so sales reps can set prices closer to predicted market costs and determine which financing option to present first when preparing a quote. The data covers SDG&E territory (San Diego and southern Orange County) from September 2021 to August 2026 by received date, with one row per approved residential PV interconnection application.
+
+### 3. Prescriptive
+A residential solar sales manager wants to determine how many sales rep hours per week to allocate toward customer-owned versus third-party-owned offers to maximize monthly gross profit ($), given available rep hours and a target payback period in years for customer-owned systems. This would use data from SDG&E territory (San Diego and southern Orange County) from September 2021 to August 2026 by received date, with one row per approved residential PV interconnection application, alongside internal company data on close rates, gross profit per deal, and rep hours per deal.
+
+## Sources considered
+
+| Source | Address | Status |
+|---|---|---|
+| California DG Stats, Interconnected Applications data set (SDG&E portion) | https://www.californiadgstats.ca.gov/downloads/ | Chosen |
+
+## Data source scorecard
+
+| Criterion | Score | Evidence | Resolution |
+|---|---|---|---|
+| Access | Pass | | |
+| License | Concern | The 2016 terms of use restrict extraction to NEM purposes, but the files are publicly posted under CPUC Decision D.14-11-001. | Emailed dgstats@energy-solution.com on 12/17/2026 to confirm academic use; the raw file stays out of the repository and a download script replaces it. |
+| Relevance | Pass | | |
+| Granularity | Pass | | |
+| Size | Pass | 128,225 rows in scope. | |
+| Variable mix | Pass | | |
+| Correlation | Pass | Total System Cost vs System Size AC r = 0.662 (n = 93,383, customer-owned rows); Third Party Owned vs after cutoff r = 0.238 (n = 127,332). | |
+| Documentation | Concern | The Read Me dates from 2020; the NBT and Interconnection Program codes are undefined. | Use the current Data Key and ask the support address. |
+| Provenance | Pass | | |
+| Privacy and ethics | Concern | The file includes installer phone, city, zip and CSLB number. | These columns are dropped at load. |
+| Room to grow | Concern | Rep hours, close rates and gross profit per deal are not in the data. | They would come from the installer's own records. |

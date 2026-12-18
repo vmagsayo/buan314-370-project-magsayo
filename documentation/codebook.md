@@ -1,4 +1,4 @@
 # Codebook
 
-| Variable | Source column | Type | Units | Definition (from the data dictionary, or UNDOCUMENTED) | Created / renamed / recoded in |
-|---|---|---|---|---|---|
+| Name | Label | Type | Units | Allowed values or range | Share missing | From (raw column) | Transformation | Notes |
+|---|---|---|---|---|---|---|---|---|
