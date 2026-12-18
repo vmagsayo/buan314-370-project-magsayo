@@ -1,35 +1,56 @@
-# R session files
+# R session and temporary files
 .Rhistory
 .RData
+.Ruserdata
 .Rproj.user/
+*.tmp
+*.temp
+*~
+*.swp
+*.bak
 
-# macOS
-.DS_Store
+# LaTeX build files (the report is compiled in Overleaf)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
 
-# Raw data stays out of the repository (scripts/ downloads it instead)
-data/raw/*
-!data/raw/.gitkeep
-
-# Scratch work
+# Scratch folder for quick trials
 scratch/
 
 # OS clutter
+.DS_Store
 ._*
-Thumbs.db
-desktop.ini
 .Spotlight-V100
 .Trashes
+Thumbs.db
+desktop.ini
 
-# Secrets
+# Passwords, keys and other secrets
 .env
 .env.*
 .Renviron
 .httr-oauth
+.netrc
 *.pem
 *.key
-credentials*
-secrets*
+*.p12
+*.pfx
+id_rsa*
+*password*
+*passwd*
+*secret*
+*credential*
+*token*
 
-# Large files: .gitignore cannot filter by size, so a local pre-commit
-# hook (.git/hooks/pre-commit) blocks any staged file over 50 MB.
+# Raw data stays out of the repository (a download script fetches it)
+data/raw/*
+!data/raw/.gitkeep
+
+# Large files: .gitignore cannot filter by size. A local check
+# (.git/hooks/pre-commit) blocks any commit containing a file over 50 MB.
+# The raw download is a zip, so zips are excluded too.
 *.zip

@@ -1,3 +1,4 @@
 # Data provenance
 
-_To be completed: who collected the data, how, publisher, download date, terms of use and the academic-use confirmation request._
+| Item | Detail | Source (address) | Date checked |
+|---|---|---|---|

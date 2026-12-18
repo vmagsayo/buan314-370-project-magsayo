@@ -1,6 +1,4 @@
 # Codebook
 
-Definitions come from the publisher's Interconnected Applications Data Key, or are marked UNDOCUMENTED.
-
-| Variable | Type | Definition | Source | Created / renamed / recoded in |
-|---|---|---|---|---|
+| Variable | Source column | Type | Units | Definition (from the data dictionary, or UNDOCUMENTED) | Created / renamed / recoded in |
+|---|---|---|---|---|---|
