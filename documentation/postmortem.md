@@ -18,7 +18,7 @@
 | 12 | Version control and GitHub | Left more to be desired | 12/17, 21:47: Previously deleted prompt-log entries were restored. | Claude Code identified and reconstructed the missing prompt-log entries. I did not independently catch the loss. |
 | 13 | The replication package | Strong partner | 12/18, 11:02: The fresh-copy test reproduced outputs byte for byte, but package restoration was not tested. | I retained the limitation in the postmortem rather than claiming that reproducibility was fully established. |
 | 14 | The static report in LaTeX | Useful with supervision | 12/18, 11:39: An overfull table was identified. The final number audit checked 413 numbers, and LaTeX compilation errors required correction. | I reviewed the AI-assisted report text and identified the overfull warning in the Overleaf log. |
-| 15 | Preparing the presentation | Waived per Dr. Levkoff | N/A | N/A |
+| 15 | Preparing the presentation | Waived per Dr. Levkoff | 12/18: Recorded presentation waived per Dr. Levkoff. Slides were designed in the Claude coaching chat from my figures and exported to presentation/slides.pdf. | I chose to include slides as a backup in case the waiver covered only the recording, and reviewed the deck. |
 
 ## SIX ANSWERS
 
