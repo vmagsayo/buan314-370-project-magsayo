@@ -1,6 +1,6 @@
 # Number audit for report/static/main.tex
 
-Written by scripts/10_number_audit.R on 2026-12-18 14:22 EST. Every number in the body of report/static/main.tex is listed with the saved output(s) that contain it.
+Written by scripts/10_number_audit.R on 2026-12-18 22:44 EST. Every number in the body of report/static/main.tex is listed with the saved output(s) that contain it.
 
 **Rule.** A number matches when a value in a source file, rounded to the decimals shown, equals it (proportions are also compared as percents). Whole numbers that match only after rounding to the nearest 10, 100 or 1,000 are marked "rounded". A match shows the value exists in a saved output; it does not prove it is the value the sentence refers to, so numbers computed from saved outputs (ratios, sums, and values the analyst's sentences round) are marked "derived (sourced)" and cite output/tables/report_derived_numbers.csv, which records the exact value, formula and source. Anything else is FLAGGED. Sources: all CSVs in output/tables, plus wrangling_log.md, codebook.md, cleaning_plan.md, data_provenance.md and raw_files_manifest.csv.
 
@@ -36,7 +36,7 @@ Flagged: 0. Each flagged number is listed below with an explanation where it is 
 | 53 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
 | 53 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 53 | 127,548 | match | check_m_missing_values_where.csv; check_s_application_status.csv; model_2_classification_0_5.csv; +13 more |  |
-| 53 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 53 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +5 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
 | 53 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
 | 53 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
 | 53 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
@@ -48,7 +48,7 @@ Flagged: 0. Each flagged number is listed below with an explanation where it is 
 | 60 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 60 | 14 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 60 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
-| 62 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 62 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +5 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
 | 62 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
 | 62 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
 | 62 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
@@ -152,7 +152,7 @@ Flagged: 0. Each flagged number is listed below with an explanation where it is 
 | 143 | 2023 | match | check_6c_cost_per_watt_before_without_rush.csv; check_7c_third_party_share_before_without_rush.csv; model_equations.csv; +15 more |  |
 | 144 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
 | 144 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
-| 144 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 144 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +5 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
 | 145 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
 | 145 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
 | 145 | 23.4 | match | check_7a_third_party_share_by_installer.csv; check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; +2 more |  |
@@ -254,7 +254,7 @@ Flagged: 0. Each flagged number is listed below with an explanation where it is 
 | 226 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
 | 226 | 42.2 | match | check_7c_third_party_share_before_without_rush.csv |  |
 | 227 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
-| 227 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +7 more |  |
+| 227 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +8 more |  |
 | 233 | 1 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_7a_third_party_share_by_installer.csv; +34 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 233 | 90,477 | match | check_m_missing_values_where.csv; model_equations.csv; model_fit_stats.csv; +9 more |  |
 | 233 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
@@ -411,13 +411,13 @@ Flagged: 0. Each flagged number is listed below with an explanation where it is 
 | 341 | 3 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_7c_third_party_share_before_without_rush.csv; +17 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 342 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |
 | 342 | 23,500 | derived (sourced) | report_derived_numbers.csv; table_12_by_zip_and_period.csv | Derived (report_derived_numbers.csv): mean half-width of the three scenario 95% prediction intervals (23,448, 23,454, 23,459) = 23,454 from model_scenarios.csv (n = 90,477); the report shows roughly $23,500. |
-| 348 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +6 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
+| 348 | 28 | derived (sourced) | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_where.csv; model_1_total_system_cost_coefficients.csv; +5 more | Derived (report_derived_numbers.csv): (after median - before median) / before median x 100, cost per watt AC = 27.73 from table_06_cost_per_watt_ac_by_period.csv (n = NA); the report shows 28%. |
 | 348 | 4.40 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; +1 more |  |
 | 348 | 5.62 | match | check_6c_cost_per_watt_before_without_rush.csv; check_m_missing_values_effect.csv; table_06_cost_per_watt_ac_by_period.csv; +1 more |  |
 | 348 | 19.9 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; model_2_tpo_lpm_coefficients.csv; +1 more |  |
 | 348 | 43.3 | match | check_7c_third_party_share_before_without_rush.csv; check_m_missing_values_where.csv; table_07_third_party_share_by_period.csv; +1 more |  |
 | 350 | 52 | match | check_7a_within_between_decomposition.csv; model_1_total_system_cost_coefficients.csv; model_2_tpo_lpm_coefficients.csv; +4 more |  |
-| 350 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +7 more |  |
+| 350 | 44 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_within_between_decomposition.csv; check_m_missing_values_where.csv; +8 more |  |
 | 359 | 3.0 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_m_missing_values_effect.csv; check_m_missing_values_where.csv; +14 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 365 | 2 | match | check_6a_cost_per_watt_by_size_band_period.csv; check_7a_third_party_share_by_installer.csv; check_m_missing_values_where.csv; +18 more | Small whole number (count, label, threshold or date part); matches trivially. |
 | 365 | 95 | match | model_2_tpo_lpm_coefficients.csv; model_fig07_bins.csv; model_fig08_bins.csv; +2 more |  |

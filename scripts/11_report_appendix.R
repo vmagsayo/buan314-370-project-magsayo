@@ -65,10 +65,11 @@ write_tex(c("\\begin{table}[H]", "\\centering\\small",
   "\\bottomrule", "\\end{tabularx}", "\\end{table}"), "key_variables.tex")
 
 head_cb <- "Name & Label & Type & Units & Allowed values or range & Missing & Transformation \\\\"
-rows_cb <- sprintf("\\texttt{%s} & %s & %s & %s & %s & %s & %s \\\\", tex(cb$Name),
+# Names may break after an underscore so they never run into the Label column.
+rows_cb <- sprintf("\\texttt{%s} & %s & %s & %s & %s & %s & %s \\\\", gsub("\\_", "\\_\\allowbreak{}", tex(cb$Name), fixed = TRUE),
                    tex(cb$Label), tex(cb$Type), tex(cb$Units), tex(cb$`Allowed values or range`), tex(cb$`Share missing`), tex(cb$Transformation))
 write_tex(c("{\\scriptsize\\setlength{\\tabcolsep}{3pt}",
-  longtab("@{}p{0.11\\textwidth}p{0.15\\textwidth}p{0.07\\textwidth}p{0.15\\textwidth}p{0.17\\textwidth}p{0.07\\textwidth}p{0.18\\textwidth}@{}",
+  longtab("@{}p{0.15\\textwidth}p{0.12\\textwidth}p{0.07\\textwidth}p{0.15\\textwidth}p{0.17\\textwidth}p{0.07\\textwidth}p{0.17\\textwidth}@{}",
           head_cb, rows_cb, "Codebook for the processed file (127,548 rows, 11 columns), from \\texttt{documentation/codebook.md}. Definitions quoted from the Data Key, with sheet rows, are in that file's Notes column.", "tab:codebook"),
   "}"), "appendix_codebook.tex")
 
