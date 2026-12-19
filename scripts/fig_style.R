@@ -55,6 +55,8 @@ save_fig <- function(p, num, name, height, title_width = 52, caption_width = 105
   base <- file.path("output", "figures", sprintf("fig_%02d_%s", num, name))
   ggsave(paste0(base, ".png"), p, width = fig_width_in, height = height, units = "in", dpi = 300, bg = "white")
   ggsave(paste0(base, ".pdf"), p, width = fig_width_in, height = height, units = "in", bg = "white", device = grDevices::pdf, encoding = "WinAnsi.enc")
+  # The plot object is also kept (gitignored, it holds row-level data) so 12_slides.R can redraw it
+  saveRDS(p, paste0(base, ".rds"))
   cat("Saved:", paste0(base, c(".png", ".pdf")), sep = "\n  ")
 }
 

@@ -59,3 +59,6 @@ data/raw/*
 # License concern open). scripts/03_clean.R rebuilds it from data/raw.
 data/processed/*
 !data/processed/.gitkeep
+
+# Figure plot objects used by scripts/12_slides.R (contain row-level data)
+output/figures/*.rds

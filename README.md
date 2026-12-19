@@ -15,7 +15,7 @@
 - Static report: [report/main.pdf](report/main.pdf) (compiled in Overleaf from `report/static/main.tex`)
 - Interactive report: https://vmagsayo.github.io/buan314-370-project-magsayo/ (source: `docs/index.html`)
 
-Recorded presentation waived per Dr. Levkoff.
+Slides: [presentation/slides.pdf](presentation/slides.pdf). Recorded presentation waived per Dr. Levkoff.
 
 ## Data
 
@@ -57,10 +57,11 @@ Run in this order by `run_all.R`. Each script's role and files are taken from it
 | `scripts/05_explore.R` | Summary table for each exploration sub-question, plus the correlation matrix | `data/processed/`, `documentation/codebook.md` | `output/tables/table_*.csv` | readr, dplyr, tidyr |
 | `scripts/06_checks.R` | Checks 6a, 6c, 7c, 7a and M (missing values) | `data/processed/`, `data/raw/` (read-only) | `output/tables/check_*.csv` | readr, dplyr, tidyr |
 | `scripts/fig_style.R` | Figure style and fixed category colors | — | `docs/project_colors.css` | ggplot2 |
-| `scripts/07_figures.R` | Figures 1–6 (PNG and PDF) | `data/processed/`, `output/tables/`, `documentation/codebook.md` | `output/figures/fig_01`–`fig_06` | readr, dplyr, ggplot2, scales |
+| `scripts/07_figures.R` | Figures 1–6 (PNG and PDF; plot objects as .rds, not committed, for the slides) | `data/processed/`, `output/tables/`, `documentation/codebook.md` | `output/figures/fig_01`–`fig_06` | readr, dplyr, ggplot2, scales |
 | `scripts/08_models.R` | Models 1–2: coefficients, fit, equations, checks, scenarios with range flags, figures 7–9, derived numbers quoted in the report | `data/processed/` | `output/tables/model_*.csv`, `output/figures/fig_07`–`fig_09` | readr, dplyr, ggplot2 (via fig_style.R), scales |
 | `scripts/09_html_data.R` | Aggregated tables (no group under 30 rows) written into the interactive report | `data/processed/`, `output/tables/`, `docs/project_colors.css`, `documentation/codebook.md` | `docs/index.html` (data and color blocks only) | readr, dplyr, jsonlite |
 | `scripts/11_report_appendix.R` | Key-variable table and Appendices A–B (codebook, wrangling log) for the LaTeX report | `documentation/codebook.md`, `documentation/wrangling_log.md` | `report/static/key_variables.tex`, `appendix_codebook.tex`, `appendix_wrangling.tex` | base R only |
+| `scripts/12_slides.R` | Slide deck: title slide, the three problem statements, Figures 1–9 and the recommendation, with wording copied from the project documents | `output/figures/fig_*.rds`, `documentation/proposal.md`, `documentation/report_text.md` | `presentation/slides.pdf` | ggplot2, grid |
 | `scripts/10_number_audit.R` | Checks every number in the LaTeX report against the saved outputs (runs last) | `report/static/main.tex`, `output/tables/`, `documentation/` | `documentation/number_audit.md` | base R only |
 
 ## Folder map
@@ -78,7 +79,7 @@ docs/                     interactive report (index.html), published with GitHub
 documentation/            proposal, provenance, audit, cleaning plan, codebook, wrangling log,
                           EDA, model and HTML plans, number audit, replication log, versions,
                           prompt log, postmortem and its evidence, final audit
-presentation/             presentation folder (Part 12 waived per Dr. Levkoff)
+presentation/             slides.pdf (recording waived per Dr. Levkoff)
 renv/, renv.lock          pinned R package versions
 ```
 

@@ -17,7 +17,8 @@ steps <- c(
   "scripts/08_models.R",     # models 1-2, equations, checks, scenarios, figures 7-9
   "scripts/09_html_data.R",  # aggregated tables written into docs/index.html
   "scripts/11_report_appendix.R", # key-variable and appendix tables for report/static/main.tex
-  "scripts/10_number_audit.R" # checks every number in report/static/main.tex against the outputs
+  "scripts/10_number_audit.R", # checks every number in report/static/main.tex against the outputs
+  "scripts/12_slides.R"       # presentation/slides.pdf from the figures and documented wording
 )
 
 rscript <- file.path(R.home("bin"), "Rscript")
