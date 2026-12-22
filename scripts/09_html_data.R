@@ -3,6 +3,7 @@
 # as JSON, into docs/index.html between the marked lines (figures 1-9, model tables and
 # the explorer; figure 1 uses the monthly counts in fig2_monthly_share). Also copies the project
 # colors (docs/project_colors.css) into the page between their own markers.
+# It also writes the source line under the explorer (between its own markers).
 # Everything else in docs/index.html is written by hand.
 #
 # Data rule (documentation/html_plan.md): aggregated tables only, no row-level data
@@ -144,6 +145,22 @@ replace_between <- function(h, start_pat, end_pat, block) {
 }
 h <- replace_between(h, "<!-- BEGIN DATA 09_html_data.R -->", "<!-- END DATA -->", data_block)
 h <- replace_between(h, "/* BEGIN COLORS 09_html_data.R", "/* END COLORS */", color_block)
+
+# Source line under the explorer, the same text as the figure captions (the page's SOURCE constant).
+# First run: inserted just before the explorer section closes; later runs: rewritten between its markers.
+src <- regmatches(h, regexpr('const SOURCE = "[^"]+"', h))
+stopifnot(length(src) == 1)
+src <- sub('^const SOURCE = "(.*)"$', "\\1", src)
+src_block <- c("  <!-- BEGIN EXPLORER SOURCE 09_html_data.R -->",
+  paste0('  <p class="sub" style="font-size:0.85rem">', gsub("&", "&amp;", src, fixed = TRUE), "</p>"),
+  "  <!-- END EXPLORER SOURCE -->")
+if (any(grepl("<!-- BEGIN EXPLORER SOURCE 09_html_data.R -->", h, fixed = TRUE))) {
+  h <- replace_between(h, "<!-- BEGIN EXPLORER SOURCE 09_html_data.R -->", "<!-- END EXPLORER SOURCE -->", src_block)
+} else {
+  s0 <- grep('<section id="explorer"', h, fixed = TRUE); stopifnot(length(s0) == 1)
+  e0 <- s0 + which(h[(s0 + 1):length(h)] == "</section>")[1]
+  h <- c(h[seq_len(e0 - 1)], src_block, h[e0:length(h)])
+}
 con <- file(html_file, open = "wb"); writeLines(enc2utf8(h), con, useBytes = TRUE); close(con)
 
 cat(sprintf("fig2_monthly_share: %d rows x %d columns\n", nrow(fig2), ncol(fig2)))
