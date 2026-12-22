@@ -38,3 +38,5 @@ A residential solar sales manager wants to determine how many sales rep hours pe
 | Room to grow | Concern | Rep hours, close rates and gross profit per deal are not in the data. | They would come from the installer's own records. |
 
 Note (Dec 18): Installer Name was used in check 7a but not kept in the processed data; final correlations are r = 0.751 (cost–size, n = 90,477) and r = 0.240 (tpo–after_cutoff, n = 127,548).
+
+Note (Dec 22): DG Stats approved academic use on Dec 21, 2026, given proper citation and dating; see data_provenance.md.
